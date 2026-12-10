@@ -1,0 +1,1150 @@
+{
+  "stats": {
+    "requested": 360,
+    "recorded": 360,
+    "tracked": 345,
+    "passed": 249,
+    "landed": 356,
+    "matched": 92,
+    "retries": 0,
+    "retries_passed": 0
+  },
+  "rows": [
+    {
+      "geometry": "hermite",
+      "geometry_name": "Hermite",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 30,
+        "passed": 23,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.711015 s": 1,
+          "实测状态采样间隔异常 0.153003 s": 1,
+          "实测状态采样间隔异常 0.180004 s": 1,
+          "实测状态采样间隔异常 0.141003 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 2,
+          "实测状态采样间隔异常 0.117002 s": 1
+        },
+        "planning_median_s": 0.09458505000202422,
+        "matched_tracking_median_s": 12.909275392000001,
+        "matched_peak_speed_median_mps": 1.621542200142493,
+        "matched_peak_tilt_median_deg": 9.478408389724056
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 27,
+        "passed": 17,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "实测状态采样间隔异常 0.105002 s": 1,
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.147003 s": 1,
+          "实测状态采样间隔异常 0.186004 s": 1,
+          "实测状态采样间隔异常 0.162003 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 2,
+          "参考起始样本未达到位置、速度和偏航准备容差": 2,
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.129003 s": 1
+        },
+        "planning_median_s": 23.528720249999424,
+        "matched_tracking_median_s": 12.208760448,
+        "matched_peak_speed_median_mps": 1.6251164343306541,
+        "matched_peak_tilt_median_deg": 9.40481354545146
+      },
+      "matched": 14,
+      "faster": 9,
+      "reference_saved_median_s": 0.27193272145116865,
+      "tracking_saved_median_s": 0.2850060799999996,
+      "saving_rate_median_pct": 2.0594198765844998,
+      "planning_added_median_s": 19.654929999999922,
+      "total_added_median_s": 19.548427727999922,
+      "total_faster": 0,
+      "efficiency_median": 0.005917121076193725
+    },
+    {
+      "geometry": "hermite",
+      "geometry_name": "Hermite",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 10,
+        "planning_rejected": 0,
+        "failure_counts": {},
+        "planning_median_s": 0.052649900000233174,
+        "matched_tracking_median_s": 11.049235712000002,
+        "matched_peak_speed_median_mps": 1.622124561094755,
+        "matched_peak_tilt_median_deg": 9.478408389724056
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "实测状态采样间隔异常 0.105002 s": 1
+        },
+        "planning_median_s": 13.030330799999774,
+        "matched_tracking_median_s": 10.771729792000002,
+        "matched_peak_speed_median_mps": 1.6361286710674294,
+        "matched_peak_tilt_median_deg": 9.40481354545146
+      },
+      "matched": 8,
+      "faster": 5,
+      "reference_saved_median_s": 0.09759270430029865,
+      "tracking_saved_median_s": 0.10950233599999937,
+      "saving_rate_median_pct": 1.0139247282765833,
+      "planning_added_median_s": 12.977655199999845,
+      "total_added_median_s": 12.212638879999844,
+      "total_faster": 0,
+      "efficiency_median": 0.00629241584457897
+    },
+    {
+      "geometry": "bezier",
+      "geometry_name": "Bézier",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 30,
+        "passed": 19,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.162003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 2,
+          "实测状态采样间隔异常 0.165004 s": 2,
+          "实测状态采样间隔异常 0.156003 s": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.120003 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.135003 s": 1
+        },
+        "planning_median_s": 0.10432144999958837,
+        "matched_tracking_median_s": 12.315262720000002,
+        "matched_peak_speed_median_mps": 1.6212575558334146,
+        "matched_peak_tilt_median_deg": 9.48328184902956
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 28,
+        "passed": 22,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.156003 s": 1,
+          "实测状态采样间隔异常 0.336007 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差": 1,
+          "所选方法规划超过180秒，记录超时并降落": 1,
+          "实测状态采样间隔异常 0.162003 s": 1
+        },
+        "planning_median_s": 26.75488515000052,
+        "matched_tracking_median_s": 11.508245504000001,
+        "matched_peak_speed_median_mps": 1.6233695336684557,
+        "matched_peak_tilt_median_deg": 9.467829978394745
+      },
+      "matched": 17,
+      "faster": 13,
+      "reference_saved_median_s": 0.19518542556180307,
+      "tracking_saved_median_s": 0.19200409600000157,
+      "saving_rate_median_pct": 1.7917133258678755,
+      "planning_added_median_s": 24.119482099999914,
+      "total_added_median_s": 23.927478003999912,
+      "total_faster": 0,
+      "efficiency_median": 0.00717604896866235
+    },
+    {
+      "geometry": "bezier",
+      "geometry_name": "Bézier",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 10,
+        "planning_rejected": 0,
+        "failure_counts": {},
+        "planning_median_s": 0.05687564999971073,
+        "matched_tracking_median_s": 10.716228608000002,
+        "matched_peak_speed_median_mps": 1.624622539400312,
+        "matched_peak_tilt_median_deg": 9.48328184902956
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.156003 s": 1
+        },
+        "planning_median_s": 16.574365899999975,
+        "matched_tracking_median_s": 10.524224512,
+        "matched_peak_speed_median_mps": 1.6233695336684557,
+        "matched_peak_tilt_median_deg": 9.467829978394745
+      },
+      "matched": 9,
+      "faster": 8,
+      "reference_saved_median_s": 0.19518542556180307,
+      "tracking_saved_median_s": 0.19200409600000157,
+      "saving_rate_median_pct": 1.7917133258678755,
+      "planning_added_median_s": 16.69002029999956,
+      "total_added_median_s": 16.351131436000223,
+      "total_faster": 0,
+      "efficiency_median": 0.007960539749732116
+    },
+    {
+      "geometry": "bspline",
+      "geometry_name": "七次 B 样条",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 30,
+        "passed": 23,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.114002 s": 1,
+          "解除解锁后未获得已落地状态。；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.183004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 2
+        },
+        "planning_median_s": 0.32451270000001387,
+        "matched_tracking_median_s": 14.040299520000001,
+        "matched_peak_speed_median_mps": 1.6608007021031734,
+        "matched_peak_tilt_median_deg": 8.859791694694426
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 29,
+        "passed": 24,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.126003 s": 1,
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "参考执行期间观测到新的碰撞": 1,
+          "实测状态采样间隔异常 0.129003 s": 1
+        },
+        "planning_median_s": 17.19541870000012,
+        "matched_tracking_median_s": 13.614290432,
+        "matched_peak_speed_median_mps": 1.6628364547135168,
+        "matched_peak_tilt_median_deg": 8.961712859839913
+      },
+      "matched": 19,
+      "faster": 17,
+      "reference_saved_median_s": 0.8106744386417457,
+      "tracking_saved_median_s": 0.8190174719999987,
+      "saving_rate_median_pct": 6.4712005551700384,
+      "planning_added_median_s": 14.39185919999909,
+      "total_added_median_s": 13.839847423999089,
+      "total_faster": 0,
+      "efficiency_median": 0.038355834943134756
+    },
+    {
+      "geometry": "bspline",
+      "geometry_name": "七次 B 样条",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 10,
+        "planning_rejected": 0,
+        "failure_counts": {},
+        "planning_median_s": 0.19239595000021836,
+        "matched_tracking_median_s": 11.9252544,
+        "matched_peak_speed_median_mps": 1.6544803870412428,
+        "matched_peak_tilt_median_deg": 8.859791694694426
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.102002 s": 1
+        },
+        "planning_median_s": 11.087337200000093,
+        "matched_tracking_median_s": 11.106236928000001,
+        "matched_peak_speed_median_mps": 1.6622011157984575,
+        "matched_peak_tilt_median_deg": 8.867057298978501
+      },
+      "matched": 9,
+      "faster": 8,
+      "reference_saved_median_s": 0.8106744386417457,
+      "tracking_saved_median_s": 0.8190174719999987,
+      "saving_rate_median_pct": 6.867924528301876,
+      "planning_added_median_s": 11.264119500000106,
+      "total_added_median_s": 11.258119372000106,
+      "total_faster": 0,
+      "efficiency_median": 0.046518816323466376
+    },
+    {
+      "geometry": "minimum-snap",
+      "geometry_name": "四次 B 样条最小 snap",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 29,
+        "passed": 18,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.165004 s": 1,
+          "实测状态采样间隔异常 0.132003 s": 1,
+          "实测状态采样间隔异常 0.147003 s": 1,
+          "实测状态采样间隔异常 0.123003 s": 2,
+          "实测状态采样间隔异常 0.192004 s": 1,
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.150003 s": 1,
+          "准备结束到参考起始的实测采样间隔异常 0.126003 s": 1
+        },
+        "planning_median_s": 0.4914594499996383,
+        "matched_tracking_median_s": 12.642269696000001,
+        "matched_peak_speed_median_mps": 1.4681725483921175,
+        "matched_peak_tilt_median_deg": 6.6655278256449
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 26,
+        "passed": 16,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "参考起始样本未达到位置、速度和偏航准备容差": 3,
+          "实测状态采样间隔异常 0.207004 s": 1,
+          "实测状态采样间隔异常 0.135003 s": 2,
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.132003 s": 2,
+          "实测状态采样间隔异常 0.117002 s": 2,
+          "实测状态采样间隔异常 0.129003 s": 1,
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "实测状态采样间隔异常 0.123003 s": 1
+        },
+        "planning_median_s": 32.254028199999084,
+        "matched_tracking_median_s": 11.493245184000001,
+        "matched_peak_speed_median_mps": 1.537699053558491,
+        "matched_peak_tilt_median_deg": 7.582290993692036
+      },
+      "matched": 11,
+      "faster": 11,
+      "reference_saved_median_s": 1.1401444177173605,
+      "tracking_saved_median_s": 1.1490245120000004,
+      "saving_rate_median_pct": 9.088751779781683,
+      "planning_added_median_s": 11.536508499999854,
+      "total_added_median_s": 10.672490067999854,
+      "total_faster": 0,
+      "efficiency_median": 0.07962621715205505
+    },
+    {
+      "geometry": "minimum-snap",
+      "geometry_name": "四次 B 样条最小 snap",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.165004 s": 1
+        },
+        "planning_median_s": 0.28563975000042774,
+        "matched_tracking_median_s": 12.070757504,
+        "matched_peak_speed_median_mps": 1.4704700861685511,
+        "matched_peak_tilt_median_deg": 6.657087333209816
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "参考起始样本未达到位置、速度和偏航准备容差": 1
+        },
+        "planning_median_s": 10.6773632000004,
+        "matched_tracking_median_s": 10.884232192,
+        "matched_peak_speed_median_mps": 1.5387713261281781,
+        "matched_peak_tilt_median_deg": 7.452348494062939
+      },
+      "matched": 8,
+      "faster": 8,
+      "reference_saved_median_s": 1.0711631066890153,
+      "tracking_saved_median_s": 1.0785230080000003,
+      "saving_rate_median_pct": 8.657395934602894,
+      "planning_added_median_s": 8.715379799999482,
+      "total_added_median_s": 7.549854935999482,
+      "total_faster": 0,
+      "efficiency_median": 0.12789044289229898
+    },
+    {
+      "geometry": "ph-quintic",
+      "geometry_name": "三维 C² 五次 PH 样条",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 30,
+        "passed": 22,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.129003 s": 1,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1
+        },
+        "planning_median_s": 0.32388024999954723,
+        "matched_tracking_median_s": 12.460765824000001,
+        "matched_peak_speed_median_mps": 1.562460199866315,
+        "matched_peak_tilt_median_deg": 9.404077026044188
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 27,
+        "passed": 20,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "所选方法规划超过180秒，记录超时并降落": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差": 1,
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.111002 s": 2,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.114002 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1
+        },
+        "planning_median_s": 37.38697589999947,
+        "matched_tracking_median_s": 12.460765824000001,
+        "matched_peak_speed_median_mps": 1.5609226906697273,
+        "matched_peak_tilt_median_deg": 9.4089553429695
+      },
+      "matched": 14,
+      "faster": 8,
+      "reference_saved_median_s": 0.0,
+      "tracking_saved_median_s": 0.00300006400000008,
+      "saving_rate_median_pct": 0.022808218387092044,
+      "planning_added_median_s": 41.90349110000079,
+      "total_added_median_s": 41.90499113200079,
+      "total_faster": 0,
+      "efficiency_median": 5.4339572411831025e-05
+    },
+    {
+      "geometry": "ph-quintic",
+      "geometry_name": "三维 C² 五次 PH 样条",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.123003 s": 1
+        },
+        "planning_median_s": 0.20083744999988085,
+        "matched_tracking_median_s": 10.458223104,
+        "matched_peak_speed_median_mps": 1.5450846646557639,
+        "matched_peak_tilt_median_deg": 9.489077038567451
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 8,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "所选方法规划超过180秒，记录超时并降落": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差": 1
+        },
+        "planning_median_s": 21.551793799999814,
+        "matched_tracking_median_s": 10.464223232,
+        "matched_peak_speed_median_mps": 1.5457180905038597,
+        "matched_peak_tilt_median_deg": 9.491861082759737
+      },
+      "matched": 7,
+      "faster": 3,
+      "reference_saved_median_s": 0.0,
+      "tracking_saved_median_s": -0.00300006400000008,
+      "saving_rate_median_pct": -0.02534854245880929,
+      "planning_added_median_s": 18.937966599999527,
+      "total_added_median_s": 18.949966855999527,
+      "total_faster": 0,
+      "efficiency_median": -0.0001329718202157406
+    },
+    {
+      "geometry": "alternating-peak",
+      "geometry_name": "交替峰值优化",
+      "waypoint_count": "all",
+      "route_count": 30,
+      "ordinary": {
+        "recorded": 30,
+        "tracked": 30,
+        "passed": 25,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "实测状态采样间隔异常 0.141003 s": 1,
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.123003 s；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.144003 s": 1
+        },
+        "planning_median_s": 0.5030432499997914,
+        "matched_tracking_median_s": 11.454244352,
+        "matched_peak_speed_median_mps": 1.6958478003984283,
+        "matched_peak_tilt_median_deg": 9.733253216181193
+      },
+      "toppquad": {
+        "recorded": 30,
+        "tracked": 29,
+        "passed": 20,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.159003 s": 1,
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "实测状态采样间隔异常 0.114002 s；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1
+        },
+        "planning_median_s": 25.0387795000006,
+        "matched_tracking_median_s": 10.959233792000001,
+        "matched_peak_speed_median_mps": 1.7186756645373498,
+        "matched_peak_tilt_median_deg": 10.043703409704234
+      },
+      "matched": 17,
+      "faster": 17,
+      "reference_saved_median_s": 0.19051966391070252,
+      "tracking_saved_median_s": 0.1920040959999998,
+      "saving_rate_median_pct": 1.813758018137576,
+      "planning_added_median_s": 25.23741449999943,
+      "total_added_median_s": 24.769404515999433,
+      "total_faster": 0,
+      "efficiency_median": 0.008686547930707682
+    },
+    {
+      "geometry": "alternating-peak",
+      "geometry_name": "交替峰值优化",
+      "waypoint_count": "3",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 10,
+        "planning_rejected": 0,
+        "failure_counts": {},
+        "planning_median_s": 0.30410230000006777,
+        "matched_tracking_median_s": 9.474202112,
+        "matched_peak_speed_median_mps": 1.6916162626470777,
+        "matched_peak_tilt_median_deg": 9.868605099402762
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 9,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1
+        },
+        "planning_median_s": 13.38097370000014,
+        "matched_tracking_median_s": 9.27019776,
+        "matched_peak_speed_median_mps": 1.711164119513639,
+        "matched_peak_tilt_median_deg": 10.134468038315646
+      },
+      "matched": 9,
+      "faster": 9,
+      "reference_saved_median_s": 0.1583135682102217,
+      "tracking_saved_median_s": 0.16200345600000077,
+      "saving_rate_median_pct": 1.8567639257294475,
+      "planning_added_median_s": 12.50976619999983,
+      "total_added_median_s": 12.200759607999832,
+      "total_faster": 0,
+      "efficiency_median": 0.018748279393834708
+    },
+    {
+      "geometry": "hermite",
+      "geometry_name": "Hermite",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.711015 s": 1,
+          "实测状态采样间隔异常 0.153003 s": 1,
+          "实测状态采样间隔异常 0.180004 s": 1,
+          "实测状态采样间隔异常 0.141003 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 1
+        },
+        "planning_median_s": 0.10741839999991498,
+        "matched_tracking_median_s": 14.508309504000001,
+        "matched_peak_speed_median_mps": 1.6213897047823647,
+        "matched_peak_tilt_median_deg": 9.548854555994465
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.147003 s": 1,
+          "实测状态采样间隔异常 0.186004 s": 1,
+          "实测状态采样间隔异常 0.162003 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1
+        },
+        "planning_median_s": 43.169857549999506,
+        "matched_tracking_median_s": 14.517309696000002,
+        "matched_peak_speed_median_mps": 1.6046294512444272,
+        "matched_peak_tilt_median_deg": 9.562562959492976
+      },
+      "matched": 3,
+      "faster": 2,
+      "reference_saved_median_s": 0.6146607489415867,
+      "tracking_saved_median_s": 0.5970127359999999,
+      "saving_rate_median_pct": 4.424188528234771,
+      "planning_added_median_s": 61.790352500000154,
+      "total_added_median_s": 61.19333976400016,
+      "total_faster": 0,
+      "efficiency_median": 0.009661908564124123
+    },
+    {
+      "geometry": "bezier",
+      "geometry_name": "Bézier",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.162003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.165004 s": 2
+        },
+        "planning_median_s": 0.10525344999950903,
+        "matched_tracking_median_s": 14.923818368000001,
+        "matched_peak_speed_median_mps": 1.63618043143454,
+        "matched_peak_tilt_median_deg": 8.831461834239107
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 6,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.336007 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 1
+        },
+        "planning_median_s": 56.7146265500005,
+        "matched_tracking_median_s": 14.808315904,
+        "matched_peak_speed_median_mps": 1.6370291028808535,
+        "matched_peak_tilt_median_deg": 8.823159286687723
+      },
+      "matched": 4,
+      "faster": 2,
+      "reference_saved_median_s": 0.4265614163564697,
+      "tracking_saved_median_s": 0.433509248,
+      "saving_rate_median_pct": 3.0369903320722993,
+      "planning_added_median_s": 60.45490460000019,
+      "total_added_median_s": 60.02289538400019,
+      "total_faster": 0,
+      "efficiency_median": 0.006972882518842403
+    },
+    {
+      "geometry": "bspline",
+      "geometry_name": "七次 B 样条",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.114002 s": 1
+        },
+        "planning_median_s": 0.38237355000001116,
+        "matched_tracking_median_s": 14.715313920000002,
+        "matched_peak_speed_median_mps": 1.6645600179255122,
+        "matched_peak_tilt_median_deg": 9.138899881734307
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.126003 s": 1,
+          "实测状态采样间隔异常 0.168004 s": 1
+        },
+        "planning_median_s": 20.46802415000002,
+        "matched_tracking_median_s": 14.373306624000001,
+        "matched_peak_speed_median_mps": 1.664673329865593,
+        "matched_peak_tilt_median_deg": 9.153583660095933
+      },
+      "matched": 7,
+      "faster": 6,
+      "reference_saved_median_s": 0.5463292731187082,
+      "tracking_saved_median_s": 0.5520117760000005,
+      "saving_rate_median_pct": 3.517491875358443,
+      "planning_added_median_s": 20.93538559999979,
+      "total_added_median_s": 20.917385215999794,
+      "total_faster": 0,
+      "efficiency_median": 0.031426308257573365
+    },
+    {
+      "geometry": "minimum-snap",
+      "geometry_name": "四次 B 样条最小 snap",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.132003 s": 1,
+          "实测状态采样间隔异常 0.147003 s": 1,
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.192004 s": 1,
+          "实测状态采样间隔异常 0.168004 s": 1
+        },
+        "planning_median_s": 0.4936203999995996,
+        "matched_tracking_median_s": 16.458351104000002,
+        "matched_peak_speed_median_mps": 1.5195411117475328,
+        "matched_peak_tilt_median_deg": 6.953698406888773
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 4,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.207004 s": 1,
+          "实测状态采样间隔异常 0.135003 s": 2,
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.132003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1
+        },
+        "planning_median_s": 31.22730594999939,
+        "matched_tracking_median_s": 14.623811968000002,
+        "matched_peak_speed_median_mps": 1.5572270730703637,
+        "matched_peak_tilt_median_deg": 7.598740546643514
+      },
+      "matched": 2,
+      "faster": 2,
+      "reference_saved_median_s": 1.8399429004447674,
+      "tracking_saved_median_s": 1.834539136,
+      "saving_rate_median_pct": 11.139498851311643,
+      "planning_added_median_s": 30.681886499999564,
+      "total_added_median_s": 28.847347363999564,
+      "total_faster": 0,
+      "efficiency_median": 0.05969963653835891
+    },
+    {
+      "geometry": "ph-quintic",
+      "geometry_name": "三维 C² 五次 PH 样条",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.129003 s": 1
+        },
+        "planning_median_s": 0.33578989999932674,
+        "matched_tracking_median_s": 13.423786368000002,
+        "matched_peak_speed_median_mps": 1.5103705965784213,
+        "matched_peak_tilt_median_deg": 9.151744332075175
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 6,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差；落地失败：解除解锁后未获得已落地状态。": 1
+        },
+        "planning_median_s": 54.68421694999961,
+        "matched_tracking_median_s": 13.419286272,
+        "matched_peak_speed_median_mps": 1.5091302503496298,
+        "matched_peak_tilt_median_deg": 9.145036634208058
+      },
+      "matched": 4,
+      "faster": 3,
+      "reference_saved_median_s": 0.0,
+      "tracking_saved_median_s": 0.00300006400000008,
+      "saving_rate_median_pct": 0.022808218387092044,
+      "planning_added_median_s": 62.99741255000026,
+      "total_added_median_s": 62.99741255000026,
+      "total_faster": 0,
+      "efficiency_median": 5.4339572411831025e-05
+    },
+    {
+      "geometry": "alternating-peak",
+      "geometry_name": "交替峰值优化",
+      "waypoint_count": "4",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "实测状态采样间隔异常 0.141003 s": 1
+        },
+        "planning_median_s": 0.5470054500010519,
+        "matched_tracking_median_s": 12.265761664000001,
+        "matched_peak_speed_median_mps": 1.707965503482876,
+        "matched_peak_tilt_median_deg": 9.941964815020466
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 6,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.159003 s": 1,
+          "实测状态采样间隔异常 0.102002 s": 1
+        },
+        "planning_median_s": 22.738269800000126,
+        "matched_tracking_median_s": 11.913254144,
+        "matched_peak_speed_median_mps": 1.7526039178979043,
+        "matched_peak_tilt_median_deg": 10.386827369344779
+      },
+      "matched": 4,
+      "faster": 4,
+      "reference_saved_median_s": 0.21215063738240936,
+      "tracking_saved_median_s": 0.2145045760000004,
+      "saving_rate_median_pct": 1.803236886277603,
+      "planning_added_median_s": 29.296280199999728,
+      "total_added_median_s": 28.96627315999973,
+      "total_faster": 0,
+      "efficiency_median": 0.010429233767100032
+    },
+    {
+      "geometry": "hermite",
+      "geometry_name": "Hermite",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 8,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.177004 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1
+        },
+        "planning_median_s": 0.11334610000085377,
+        "matched_tracking_median_s": 16.677355776000002,
+        "matched_peak_speed_median_mps": 1.6216946955026215,
+        "matched_peak_tilt_median_deg": 8.848334059584046
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 8,
+        "passed": 4,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "参考起始样本未达到位置、速度和偏航准备容差": 2,
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.129003 s": 1
+        },
+        "planning_median_s": 52.620165300000735,
+        "matched_tracking_median_s": 16.377349376,
+        "matched_peak_speed_median_mps": 1.6307164935330873,
+        "matched_peak_tilt_median_deg": 8.832070051439088
+      },
+      "matched": 3,
+      "faster": 2,
+      "reference_saved_median_s": 0.34868003430174,
+      "tracking_saved_median_s": 0.35700761600000064,
+      "saving_rate_median_pct": 2.133381140193621,
+      "planning_added_median_s": 42.92427889999817,
+      "total_added_median_s": 42.50727000399817,
+      "total_faster": 0,
+      "efficiency_median": 0.0021723335882633276
+    },
+    {
+      "geometry": "bezier",
+      "geometry_name": "Bézier",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 4,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.156003 s": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.120003 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.135003 s": 1
+        },
+        "planning_median_s": 0.13553980000051524,
+        "matched_tracking_median_s": 16.116343808,
+        "matched_peak_speed_median_mps": 1.5424966078865345,
+        "matched_peak_tilt_median_deg": 9.638274262167432
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 8,
+        "passed": 7,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "参考起始样本未达到位置、速度和偏航准备容差": 1,
+          "所选方法规划超过180秒，记录超时并降落": 1,
+          "实测状态采样间隔异常 0.162003 s": 1
+        },
+        "planning_median_s": 41.91841999999997,
+        "matched_tracking_median_s": 15.718835328,
+        "matched_peak_speed_median_mps": 1.557705814451972,
+        "matched_peak_tilt_median_deg": 9.61765333760008
+      },
+      "matched": 4,
+      "faster": 3,
+      "reference_saved_median_s": 0.2049732356891738,
+      "tracking_saved_median_s": 0.20850444799999934,
+      "saving_rate_median_pct": 1.2519534498315983,
+      "planning_added_median_s": 22.268982849999702,
+      "total_added_median_s": 22.2674828179997,
+      "total_faster": 0,
+      "efficiency_median": 0.003700357157244859
+    },
+    {
+      "geometry": "bspline",
+      "geometry_name": "七次 B 样条",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "解除解锁后未获得已落地状态。；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.183004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 2
+        },
+        "planning_median_s": 0.3881881000006615,
+        "matched_tracking_median_s": 17.292368896000003,
+        "matched_peak_speed_median_mps": 1.6608007021031734,
+        "matched_peak_tilt_median_deg": 7.9390804829376
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 7,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "参考执行期间观测到新的碰撞": 1,
+          "实测状态采样间隔异常 0.129003 s": 1
+        },
+        "planning_median_s": 24.374976650000463,
+        "matched_tracking_median_s": 16.545352960000002,
+        "matched_peak_speed_median_mps": 1.6628364547135168,
+        "matched_peak_tilt_median_deg": 8.213896532972951
+      },
+      "matched": 3,
+      "faster": 3,
+      "reference_saved_median_s": 1.1252138224661898,
+      "tracking_saved_median_s": 1.1190238720000032,
+      "saving_rate_median_pct": 6.4712005551700384,
+      "planning_added_median_s": 16.039525199998025,
+      "total_added_median_s": 14.920501327998021,
+      "total_faster": 0,
+      "efficiency_median": 0.06976664571094293
+    },
+    {
+      "geometry": "minimum-snap",
+      "geometry_name": "四次 B 样条最小 snap",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 9,
+        "passed": 4,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.150003 s": 1,
+          "准备结束到参考起始的实测采样间隔异常 0.126003 s": 1
+        },
+        "planning_median_s": 0.606810399999631,
+        "matched_tracking_median_s": 18.321390848,
+        "matched_peak_speed_median_mps": 1.4511009552937206,
+        "matched_peak_tilt_median_deg": 6.492235090066641
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 7,
+        "passed": 3,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.132003 s": 1,
+          "实测状态采样间隔异常 0.129003 s": 1,
+          "规划失败，详见planner.log：Traceback (most recent call last):\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 119, in serve\n    with redirect_stdout(sys.stderr):path=generate_selected(Path(job['output']),job['request'])\n  File \"D:\\foraisimTOPPQuad\\python\\prepared_route_planner.py\", line 85, in generate_selected\n    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 387, in make_plan\n    blocks = frozen_blocks(plan, source) if source else solve_blocks(decode(plan), dynamics_model)\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in solve_blocks\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\fast_reference.py\", line 178, in <listcomp>\n    return [(block, solve_motion(block, limits[\"max_speed_mps\"], limits[\"max_slew_mps2\"], dynamics_model,\n  File \"D:\\foraisimTOPPQuad\\python\\route_timing.py\", line 152, in solve_motion\n    raise RuntimeError(\"TOPPQuad 未能求得运动段解\")\nRuntimeError: TOPPQuad 未能求得运动段解\n": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.123003 s": 1,
+          "参考起始样本未达到位置、速度和偏航准备容差": 2
+        },
+        "planning_median_s": 67.01962229999845,
+        "matched_tracking_median_s": 16.359348992,
+        "matched_peak_speed_median_mps": 1.5091007100713685,
+        "matched_peak_tilt_median_deg": 7.153967532684791
+      },
+      "matched": 1,
+      "faster": 1,
+      "reference_saved_median_s": 1.9696247743995414,
+      "tracking_saved_median_s": 1.962041855999999,
+      "saving_rate_median_pct": 10.709022433273288,
+      "planning_added_median_s": 59.0158749000002,
+      "total_added_median_s": 57.0538330440002,
+      "total_faster": 0,
+      "efficiency_median": 0.03324600133988681
+    },
+    {
+      "geometry": "ph-quintic",
+      "geometry_name": "三维 C² 五次 PH 样条",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.171004 s": 1,
+          "实测状态采样间隔异常 0.177004 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1,
+          "实测状态采样间隔异常 0.102002 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1
+        },
+        "planning_median_s": 0.42148024999914924,
+        "matched_tracking_median_s": 14.766315008000001,
+        "matched_peak_speed_median_mps": 1.5902236769067,
+        "matched_peak_tilt_median_deg": 9.457577382522155
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 6,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.111002 s": 1,
+          "实测状态采样间隔异常 0.138003 s": 1,
+          "实测状态采样间隔异常 0.114002 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1
+        },
+        "planning_median_s": 66.60245915000087,
+        "matched_tracking_median_s": 14.760314880000001,
+        "matched_peak_speed_median_mps": 1.5870056063624072,
+        "matched_peak_tilt_median_deg": 9.551301365715924
+      },
+      "matched": 3,
+      "faster": 2,
+      "reference_saved_median_s": 0.0,
+      "tracking_saved_median_s": 0.00600012800000016,
+      "saving_rate_median_pct": 0.04063388866314614,
+      "planning_added_median_s": 68.44400119999773,
+      "total_added_median_s": 68.43800107199773,
+      "total_faster": 0,
+      "efficiency_median": 8.766477550702221e-05
+    },
+    {
+      "geometry": "alternating-peak",
+      "geometry_name": "交替峰值优化",
+      "waypoint_count": "5",
+      "route_count": 10,
+      "ordinary": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 7,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.174004 s": 1,
+          "实测状态采样间隔异常 0.123003 s；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.144003 s": 1
+        },
+        "planning_median_s": 0.5422405499994056,
+        "matched_tracking_median_s": 13.305283840000001,
+        "matched_peak_speed_median_mps": 1.6882283552405823,
+        "matched_peak_tilt_median_deg": 9.719935394228301
+      },
+      "toppquad": {
+        "recorded": 10,
+        "tracked": 10,
+        "passed": 5,
+        "planning_rejected": 0,
+        "failure_counts": {
+          "实测状态采样间隔异常 0.168004 s": 1,
+          "实测状态采样间隔异常 0.114002 s；落地失败：解除解锁后未获得已落地状态。": 1,
+          "实测状态采样间隔异常 0.144003 s": 1,
+          "实测状态采样间隔异常 0.117002 s": 1,
+          "实测状态采样间隔异常 0.108002 s": 1
+        },
+        "planning_median_s": 65.07362224999815,
+        "matched_tracking_median_s": 13.129780096000001,
+        "matched_peak_speed_median_mps": 1.7153026006797876,
+        "matched_peak_tilt_median_deg": 9.952055511456678
+      },
+      "matched": 4,
+      "faster": 4,
+      "reference_saved_median_s": 0.17596611897067937,
+      "tracking_saved_median_s": 0.17550374400000024,
+      "saving_rate_median_pct": 1.3092703634031215,
+      "planning_added_median_s": 72.9773925999998,
+      "total_added_median_s": 72.8018888559998,
+      "total_faster": 0,
+      "efficiency_median": 0.003637848086848415
+    }
+  ]
+}

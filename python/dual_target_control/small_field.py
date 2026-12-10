@@ -9,6 +9,14 @@ from scipy.spatial.transform import Rotation, Slerp
 POSITION_ROUNDOFF_M = 1e-9
 POINT_PROTOCOL_REVISION = 17
 BODY_PROTOCOL_REVISION = 18
+COLLISION_PROTOCOL_REVISION = 19
+
+
+def centered_vehicle_bounds(dimensions_m):
+    size = np.asarray(dimensions_m, dtype=float)
+    if size.shape != (3,) or not np.isfinite(size).all() or np.any(size <= 0.):
+        raise ValueError("机体尺寸须为三项正数，单位为米")
+    return np.stack((-size / 2, size / 2)).tolist()
 
 
 def scaled_vehicle_bounds(visual):
@@ -21,11 +29,15 @@ def scaled_vehicle_bounds(visual):
     return bounds.tolist()
 
 
+def acceptance_box(rules):
+    return None if rules.get("target_distance_mode") == "center" else rules.get("vehicle_bounds_frd_m")
+
+
 def target_distance(positions, target, rules, orientation_ned_xyzw=None):
-    """Distance from a target point to the rotated visible vehicle box."""
+    """Distance using the target geometry frozen for the run."""
     delta_zup = np.asarray(target) - np.asarray(positions)
-    bounds = rules.get("vehicle_bounds_frd_m")
-    if bounds is None:  # Frozen point-based records.
+    bounds = acceptance_box(rules)
+    if bounds is None:
         return np.linalg.norm(delta_zup, axis=-1)
     if orientation_ned_xyzw is None:
         raise ValueError("机身外框判定需要同一时刻的姿态四元数")
@@ -76,6 +88,14 @@ def reference_checks(curve):
                 inside_field=in_bounds, terminal_reference_at_rest=at_rest)
 
 
+def reference_clock_factor(spec, extrema, rules):
+    position_only = spec.get("waypoint_acceptance") == "position_only"
+    headroom = 1 - 1e-7 if position_only else .99
+    return max(0. if position_only else 1.,
+               extrema["peak_speed_mps"] / (headroom * rules["reference_speed_mps"]),
+               np.sqrt(extrema["peak_acceleration_mps2"] / (headroom * rules["reference_acceleration_mps2"])))
+
+
 def total_tilt_deg(quaternion_xyzw):
     x, y, z, w = quaternion_xyzw
     norm_squared = x*x + y*y + z*z + w*w
@@ -92,8 +112,9 @@ def ordered_waypoints(times, positions, speeds, spec, orientation_ned_xyzw=None)
     for index, point in enumerate(spec["waypoints"][:-1]):
         distances = target_distance(positions, point, rules, orientation_ned_xyzw)
         eligible = distances[cursor:] <= rules["waypoint_radius_m"]
-        if spec["policy"] == "pass":
-            eligible &= speeds[cursor:] >= rules["minimum_pass_speed_mps"]
+        minimum_speed = rules.get("minimum_pass_speed_mps")
+        if spec["policy"] == "pass" and minimum_speed is not None:
+            eligible &= speeds[cursor:] >= minimum_speed
         candidates = np.flatnonzero(eligible)
         hit = cursor + int(candidates[0]) if candidates.size else None
         results.append(dict(index=index, point=point, minimum_distance_m=float(distances.min()),
@@ -104,10 +125,40 @@ def ordered_waypoints(times, positions, speeds, spec, orientation_ned_xyzw=None)
     return results
 
 
+def _settling_hold(result, times, valid, duration, rules):
+    """Allow a fresh hold after a position or speed excursion."""
+    at_end = result["reference_end_passed"]
+    gaps = np.diff(times, prepend=duration)
+    missing = np.flatnonzero(gaps > rules["max_sample_gap_s"] + 1e-9)
+    excursions = np.flatnonzero(~valid)
+    result["end_passed"] = bool(valid[-1])
+    if not at_end:
+        result["first_failed_time_s"] = duration
+    elif excursions.size or missing.size:
+        first = min(excursions[0] if excursions.size else len(times),
+                    missing[0] if missing.size else len(times))
+        result["first_failed_time_s"] = float(times[first])
+
+    hold_start = None
+    if result["end_passed"] and not missing.size:
+        if excursions.size:
+            hold_start = float(times[excursions[-1] + 1])
+        else:
+            hold_start = duration if at_end else float(times[0])
+    result["hold_start_time_s"] = hold_start
+    result["settling_delay_s"] = None if hold_start is None else hold_start - duration
+    if hold_start is not None:
+        result["continuous_s"] = float(times[-1] - hold_start)
+        hold_complete = hold_start + rules["terminal_hold_s"]
+        deadline = duration + rules["terminal_timeout_s"]
+        result["passed"] = bool(hold_complete <= min(times[-1], deadline) + 1e-9)
+    return result
+
+
 def terminal_hold(times, positions, velocities, goal, duration, rules, orientation_ned_xyzw=None):
     index = int(np.searchsorted(times, duration))
     limit_p, limit_v = rules["terminal_position_m"], rules["terminal_speed_mps"]
-    use_vehicle_box = "vehicle_bounds_frd_m" in rules
+    use_vehicle_box = acceptance_box(rules) is not None
     distances = target_distance(positions, goal, rules, orientation_ned_xyzw)
     last_distance = float(distances[-1] if use_vehicle_box else np.linalg.norm(positions[-1] - goal))
     last_speed = float(np.linalg.norm(velocities[-1]))
@@ -116,6 +167,17 @@ def terminal_hold(times, positions, velocities, goal, duration, rules, orientati
                   minimum_distance_m=float(distances.min()),
                   reference_end_passed=False, end_passed=last_distance <= limit_p and last_speed <= limit_v,
                   first_failed_time_s=None, passed=False)
+    if "terminal_hold_s" not in rules:
+        result["sample_time_s"] = None
+        if index == len(times):
+            return result
+        distance = float(distances[index])
+        speed = float(np.linalg.norm(velocities[index]))
+        passed = distance <= limit_p and speed <= limit_v
+        result.update(sample_time_s=float(times[index]), reference_end_position_error_m=distance,
+                      reference_end_speed_mps=speed, reference_end_passed=passed, passed=passed,
+                      first_failed_time_s=None if passed else float(times[index]))
+        return result
     if not 0 < index < len(times) or times[index] - times[index-1] > rules["max_sample_gap_s"] + 1e-9:
         return result
     weight = (duration - times[index-1]) / (times[index] - times[index-1])
@@ -129,6 +191,9 @@ def terminal_hold(times, positions, velocities, goal, duration, rules, orientati
     speed = float(np.linalg.norm(velocity))
     at_end = distance <= limit_p and speed <= limit_v
     result.update(reference_end_position_error_m=distance, reference_end_speed_mps=speed, reference_end_passed=at_end)
+    if "terminal_timeout_s" in rules:
+        valid = (distances[index:] <= limit_p) & (np.linalg.norm(velocities[index:], axis=1) <= limit_v)
+        return _settling_hold(result, times[index:], valid, duration, rules)
     if not at_end:
         result["first_failed_time_s"] = duration
         return result
@@ -180,6 +245,6 @@ def flight_metrics(states, curve, fault=None):
                 peak_tilt_deg=max(tilts), measured_peak_speed_mps=peak_speed,
                 max_position_error_m=float(errors.max()), rmse_position_m=float(np.sqrt(np.mean(errors**2))),
                 tracking_time_s=float(times[-1]))
-    if "vehicle_bounds_frd_m" in rules:
+    if acceptance_box(rules) is not None:
         metrics["acceptance_vehicle_bounds_frd_m"] = rules["vehicle_bounds_frd_m"]
     return metrics

@@ -111,6 +111,26 @@ class SegmentRetimingTests(unittest.TestCase):
             np.testing.assert_allclose(curve.sample([0,curve.duration_s],1),0.,atol=1.e-9)
         np.testing.assert_allclose(decode(fixed).ends,decode(segmented).ends,atol=1.e-10)
 
+    def test_minimum_snap_retiming_preserves_waypoints_across_internal_spans(self):
+        from fast_panel import configuration
+
+        task = configuration("pass", "minimum-snap", "toppquad")["preparation"]["task"]
+        spec = prepared_spec(**task)
+        base = ordinary_plan(spec, "minimum-snap")
+        seed = decode(base)
+        anchors = np.linspace(0., seed.duration_s, 30)
+        solution = dict(anchors=anchors.tolist(), h=np.full(len(anchors), 1.44).tolist())
+        knots = [0., *[event["arrival_time_s"] for event in seed.waypoint_times[:-1]], seed.duration_s]
+        profile = SegmentTimeMap(solution, knots, np.ones(len(knots)))
+        plan = retimed(base, [(seed.segments, solution)], profile=profile)
+        curve = decode(plan)
+        self.assertGreater(len(seed.segments), len(seed.waypoint_times))
+        self.assertEqual(plan["base_timed_segments"], base["timed_segments"])
+        arrival_times = [event["arrival_time_s"] for event in curve.waypoint_times]
+        np.testing.assert_allclose(arrival_times, np.asarray(knots[1:]) / 1.2)
+        np.testing.assert_allclose(curve.sample(arrival_times), spec["waypoints"], atol=1.e-9)
+        np.testing.assert_allclose(curve.sample([0., curve.duration_s], 1), 0., atol=1.e-9)
+
     def test_search_returns_fastest_checked_feasible_profile(self):
         def evaluate(w):
             return dict(model_feasible=w[1] <= .25, duration_s=10. - sum(w), fractions=w)

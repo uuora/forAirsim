@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import hashlib
+import math
 import os
 from pathlib import Path
 import socket
@@ -11,6 +12,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 OVERVIEW_MAP = '/Game/DroneControlOverview/Maps/DroneControlOverview'
 SMALL_FIELD_MAP = '/Game/DroneControlSmallField/Maps/DroneControlSmallField'
+SMALL_FIELD_PAWN_KEY = 'SmallFieldQuadrotor'
 
 
 def workspace_path(value):
@@ -62,20 +64,42 @@ def ensure_mouse_observer(config, map_file, runtime_dir, environment, publish):
         raise RuntimeError('鼠标观察组件安装失败，请检查 Blocks 模块编译与安装日志。')
 
 
-def ensure_small_field_visuals(config, project, editor, runtime_dir, environment, publish):
-    visual = config.get('ue_visualization')
-    if visual is None:
-        return
+def small_field_pawn_assets(config):
     recipe = ROOT / '.runtime/small_field_visuals.json'
-    if recipe.is_file():
-        receipt = json.loads(recipe.read_text(encoding='utf-8'))
-        assets = [slot['scaled'] for slots in receipt['components'].values() for slot in slots]
-        if receipt['scale'] == visual['drone_scale'] and all(
-            (project.parent / 'Content' / (asset.removeprefix('/Game/').split('.')[0] + '.uasset')).is_file()
-            for asset in assets
-        ):
-            return
-    publish('BUILDING', '正在准备小场地的无人机显示材质。')
+    builder = ROOT / 'scripts/unreal/build_small_field_visuals.py'
+    content = workspace_path(config['airsim']['project']).parent / 'Content'
+    dimensions = config['small_field']['vehicle_dimensions_m']
+    try:
+        receipt = json.loads(recipe.read_bytes())
+        collision = receipt['collision']
+        assets = receipt['asset_sha256']
+        if (receipt['dimensions_m'] != dimensions
+                or receipt['builder_sha256'] != hashlib.sha256(builder.read_bytes()).hexdigest()
+                or len(collision['ray_faces_cm']) != 3 or collision['shape'] != 'box'
+                or collision['root'] != 'BodyMesh'
+                or collision['mesh'] not in assets
+                or collision['pawn_class'].removesuffix('_C') not in assets):
+            raise ValueError('机体配置与资产回执不一致')
+        for faces, dimension in zip(collision['ray_faces_cm'], dimensions):
+            if len(faces) != 2 or not all(math.isclose(face, side * 50 * dimension, abs_tol=.01)
+                                           for face, side in zip(faces, (-1, 1))):
+                raise ValueError('碰撞实测面与机体尺寸不一致')
+        for asset, digest in assets.items():
+            path = content / (asset.removeprefix('/Game/').split('.')[0] + '.uasset')
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError('机体资产校验失败')
+        return receipt
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise RuntimeError('小场地机体资产或碰撞尺寸回执无效。') from error
+
+
+def ensure_small_field_pawn(config, project, editor, runtime_dir, environment, publish):
+    try:
+        small_field_pawn_assets(config)
+        return
+    except RuntimeError:
+        pass
+    publish('BUILDING', '正在生成小场地无人机与碰撞体。')
     result = subprocess.run([
         str(editor.with_name('UE4Editor-Cmd.exe')), str(project),
         '-ExecutePythonScript=' + str(ROOT / 'scripts/unreal/build_small_field_visuals.py'),
@@ -84,11 +108,12 @@ def ensure_small_field_visuals(config, project, editor, runtime_dir, environment
         '-UserDir=' + str(runtime_dir / 'visual_builder'),
     ], cwd=ROOT, env=environment, timeout=120, stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT, **hidden_process_options())
-    if result.returncode or not recipe.is_file() or json.loads(recipe.read_bytes())['scale'] != visual['drone_scale']:
-        raise RuntimeError('无人机显示材质生成失败，请查看 logs/small_field_visuals_ue.log。')
+    if result.returncode:
+        raise RuntimeError('无人机资产生成失败，请查看 logs/small_field_visuals_ue.log。')
+    small_field_pawn_assets(config)
 
 
-def small_field_map_matches(report, map_file, builder, bounds, padding):
+def small_field_map_matches(report, map_file, builder, bounds, padding, launch):
     try:
         built = json.loads(report.read_bytes())
         lower, upper = bounds
@@ -96,6 +121,7 @@ def small_field_map_matches(report, map_file, builder, bounds, padding):
                         grid_spacing_m=1.0, floor_padding_m=padding)
         return (built['status'] == 'PASS' and built['map'] == SMALL_FIELD_MAP
                 and built['geometry'] == geometry
+                and built['launch_zup_m'] == launch
                 and built['map_sha256'] == hashlib.sha256(map_file.read_bytes()).hexdigest()
                 and built['builder_sha256'] == hashlib.sha256(builder.read_bytes()).hexdigest())
     except (OSError, ValueError, KeyError):
@@ -130,7 +156,8 @@ def launch_simulator(config, publish):
     if small_field:
         bounds = config['small_field']['bounds_zup_m']
         padding = config['ue_visualization']['floor_padding_m']
-        needs_build = not small_field_map_matches(report, map_file, builder, bounds, padding)
+        launch = config['small_field']['launch']
+        needs_build = not small_field_map_matches(report, map_file, builder, bounds, padding, launch)
     else:
         needs_build = not map_file.exists()
     if needs_build:
@@ -144,12 +171,13 @@ def launch_simulator(config, publish):
             '-UserDir=' + str(runtime_dir / 'builder')
         ], cwd=ROOT, env=build_environment, timeout=180, stdout=subprocess.DEVNULL,
             stderr=subprocess.STDOUT, **hidden_process_options())
-        ready = (small_field_map_matches(report, map_file, builder, bounds, padding) if small_field else
+        ready = (small_field_map_matches(report, map_file, builder, bounds, padding, launch) if small_field else
                  report.exists() and json.loads(report.read_text()).get('status') == 'PASS')
         if result.returncode != 0 or not ready:
             raise RuntimeError('最小场景创建失败，查看 logs/dual_target_control_build_ue.log。')
     ensure_mouse_observer(config, map_file, runtime_dir, environment, publish)
-    ensure_small_field_visuals(config, project, editor, runtime_dir, environment, publish)
+    if small_field:
+        ensure_small_field_pawn(config, project, editor, runtime_dir, environment, publish)
     if a.get('require_fresh') and port_open(a['host'], a['port']):
         raise RuntimeError('独立试验端口在场景准备期间被占用。')
     publish('LAUNCHING', '正在启动后台 AirSim；连接后可点击“查看 UE4 场景”。')

@@ -6,7 +6,7 @@ import hashlib,json,os,sys,time,traceback
 from contextlib import redirect_stdout
 from pathlib import Path
 import numpy as np
-from dual_target_control.route_curve import minimum_jerk_via_velocities, route_spec
+from dual_target_control.route_curve import initial_segment_durations, minimum_jerk_via_velocities, route_spec
 
 
 def prepared_spec(points,policy='stop',seed=1201,*,start=(0.,0.,5.),position_error_limit_m=None,tracking=None,retiming=None,position_only_pass=False,small_field=None,**settings):
@@ -25,23 +25,26 @@ def prepared_spec(points,policy='stop',seed=1201,*,start=(0.,0.,5.),position_err
             raise ValueError('准备点和航点须位于实验区内，相邻点坐标须不同')
         if not np.array_equal(s, small_field['start']) or not np.array_equal(p, small_field['waypoints']):
             raise ValueError('小场地实验须使用统一准备点和航点')
-        spec.update(small_field=small_field, waypoint_radius_m=small_field['waypoint_radius_m'],
-                    minimum_pass_speed_mps=small_field['minimum_pass_speed_mps'])
+        spec.update(small_field=small_field, waypoint_radius_m=small_field['waypoint_radius_m'])
+        if not position_only_pass:
+            spec['minimum_pass_speed_mps'] = small_field['minimum_pass_speed_mps']
     if position_only_pass and policy != 'pass':
         raise ValueError('只验位置模式仅适用于连续过点')
     velocities=np.zeros_like(p)
-    if policy=='pass':
+    if policy=='pass' and not position_only_pass:
         for i in range(len(p)-1):
             a=delta[i]/np.linalg.norm(delta[i]);b=delta[i+1]/np.linalg.norm(delta[i+1])
             if a@b<-.85:raise ValueError('连续过点暂不接受近原地掉头，请增大转弯空间')
-            if not position_only_pass:
-                velocities[i]=(a+b)/np.linalg.norm(a+b)*spec['pass_speed_mps']
+            velocities[i]=(a+b)/np.linalg.norm(a+b)*spec['pass_speed_mps']
     if position_only_pass:
-        velocities=minimum_jerk_via_velocities(chain,spec['time_scale'])[1:]
         spec.pop('pass_speed_mps')
         spec.pop('minimum_pass_speed_mps')
         spec['future_optimization'].pop('pass_speed_scale')
         spec.update(waypoint_acceptance='position_only', waypoint_velocity_source='minimum_jerk_free_interior')
+        velocities=minimum_jerk_via_velocities(chain,initial_segment_durations(chain,spec))[1:]
+        if small_field is not None:
+            spec.pop('dwell_s')
+            spec.pop('stop_speed_limit_mps')
     spec.update(start=s.tolist(),waypoints=p.tolist(),waypoint_velocities=velocities.tolist())
     if position_error_limit_m is not None:
         if not 0 < position_error_limit_m <= .5:
@@ -56,7 +59,7 @@ def prepared_spec(points,policy='stop',seed=1201,*,start=(0.,0.,5.),position_err
     if retiming is not None:
         if retiming.get('nominal_bound_basis', 'bernstein') not in ('bernstein', 'minvo'):
             raise ValueError('未知名义指令上界基函数')
-        if not all(0 < retiming[key] <= 1 for key in ('nominal_speed_fraction', 'nominal_slew_fraction')):
+        if not all(0 < retiming.get(key, 1.) <= 1 for key in ('nominal_speed_fraction', 'nominal_slew_fraction')):
             raise ValueError('名义速度与变化率占比须在 (0, 1] 内')
         if retiming.get('continuous_waypoint_speed', 'fixed') not in ('fixed', 'optimize'):
             raise ValueError('连续过点速度模式无效')
@@ -79,7 +82,8 @@ def prepared_spec(points,policy='stop',seed=1201,*,start=(0.,0.,5.),position_err
 
 def generate_selected(output, request):
     from fast_reference import make_plan
-    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'])
+    return make_plan(output, prepared_spec(**request['task']), request['method'], request['dynamics_model'],
+                     reference_limit_diagnostic=request.get('reference_limit_diagnostic'))
 
 
 def warm_common(method):

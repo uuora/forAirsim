@@ -1,4 +1,4 @@
-"""TOPPQuad with the selected forAirsim route's speed, slew and passage conditions."""
+"""TOPPQuad with the selected forAirsim route's reference and dynamics constraints."""
 from functools import lru_cache
 import hashlib
 import importlib.util
@@ -51,7 +51,8 @@ def path_sample(segments, ends, phase, order):
 
 
 def solve_motion(segments, speed, acceleration, dynamics_model, *, fixed_waypoint_speed=True,
-                 feedforward_s=(.9, .9, .9), reference_speed=None, reference_acceleration=None):
+                 feedforward_s=(.9, .9, .9), reference_speed=None, reference_acceleration=None,
+                 via_phases=None, enforce_nominal_command=True):
     """Optimize motion only. Constant dwell is inserted by the route decoder."""
     base, digest = author_solver()
     import casadi as ca
@@ -59,11 +60,11 @@ def solve_motion(segments, speed, acceleration, dynamics_model, *, fixed_waypoin
     ends = np.cumsum([p.duration_s for p in segments])
     grid = np.linspace(0., ends[-1], GRID)
     ds = float(grid[1])
-    via_phases = ends[:-1]
+    if via_phases is None:
+        via_phases = ends[:-1]
     fixed_via_phases = via_phases if fixed_waypoint_speed else ()
     # The baseline uses north/east/height. The author uses east/north/up.
     enu = [path_sample(segments, ends, grid, d)[:, [1, 0, 2]] for d in range(5)]
-    ff_enu = ca.repmat(ca.DM(np.asarray(feedforward_s)[[1, 0, 2]]), 1, GRID)
     zero = np.zeros((GRID, 3))
 
     class RouteTOPPQuad(base):
@@ -117,14 +118,16 @@ def solve_motion(segments, speed, acceleration, dynamics_model, *, fixed_waypoin
             def scaled(values, scalar):
                 return ca.DM(values.T) * ca.repmat(scalar.T, 3, 1)
             acc = scaled(enu[2], h) + scaled(enu[1], hp/2)
-            jerk_over_rate = scaled(enu[3], h) + scaled(enu[2], 1.5*hp) + scaled(enu[1], hpp/2)
             opti.subject_to(ca.sum1(acc**2) <= (acceleration if reference_acceleration is None else reference_acceleration)**2)
-            opti.subject_to(ca.sum1(jerk_over_rate**2) * h.T <= 30.**2)
-            rate = ca.sqrt(h)
-            nominal_command = scaled(enu[1],rate) + ff_enu*acc
-            nominal_slew = acc + ff_enu*jerk_over_rate*ca.repmat(rate.T,3,1)
-            opti.subject_to(ca.sum1(nominal_command**2) <= speed**2)
-            opti.subject_to(ca.sum1(nominal_slew**2) <= acceleration**2)
+            if enforce_nominal_command:
+                ff_enu = ca.repmat(ca.DM(np.asarray(feedforward_s)[[1, 0, 2]]), 1, GRID)
+                jerk_over_rate = scaled(enu[3], h) + scaled(enu[2], 1.5*hp) + scaled(enu[1], hpp/2)
+                opti.subject_to(ca.sum1(jerk_over_rate**2) * h.T <= 30.**2)
+                rate = ca.sqrt(h)
+                nominal_command = scaled(enu[1],rate) + ff_enu*acc
+                nominal_slew = acc + ff_enu*jerk_over_rate*ca.repmat(rate.T,3,1)
+                opti.subject_to(ca.sum1(nominal_command**2) <= speed**2)
+                opti.subject_to(ca.sum1(nominal_slew**2) <= acceleration**2)
 
     solver = RouteTOPPQuad(enu[0][[0,-1]], n=GRID, vmax=speed if reference_speed is None else reference_speed)
     if dynamics_model["model"] != "GenericQuadX":
@@ -157,6 +160,7 @@ def solve_motion(segments, speed, acceleration, dynamics_model, *, fixed_waypoin
     raw_via_speed *= np.sqrt(spline(via_phases))
     return dict(anchors=grid.tolist(), h=h.tolist(), solver_s=float(seconds),
                 nominal_feedforward_neu_s=list(feedforward_s),
+                nominal_command_constraints_enforced=enforce_nominal_command,
                 fixed_waypoint_speed=fixed_waypoint_speed,
                 raw_waypoint_speeds_mps=raw_via_speed.tolist(),
                 discrete_duration_s=float(result["t"][-1]), source_sha256=digest,

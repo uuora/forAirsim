@@ -22,6 +22,8 @@ class PreparedRouteRuntime(RouteLiveRuntime):
         Path(__file__), Path(__file__).with_name('route_milestones.py'),
         Path(__file__).with_name('prepared_worker_client.py'),
         ROOT / 'python/prepared_route_planner.py', ROOT / 'python/fast_reference.py',
+        ROOT / 'python/minimum_snap.py', ROOT / 'python/trajectory_research/minvo.py',
+        ROOT / 'python/polynomial_time_planning.py', ROOT / 'python/ph_quintic.py',
         Path(__file__).with_name('dynamics.py'),
         ROOT / 'python/route_timing.py', ROOT / 'python/segment_retiming.py',
         ROOT / 'python/trajectory_research/route_evaluation.py',
@@ -37,6 +39,9 @@ class PreparedRouteRuntime(RouteLiveRuntime):
 
     def _task(self):return prepared_spec(**self.config['preparation']['task'])
     def _curve(self):return self.live_curve or SimpleNamespace(spec=self._task())
+
+    def _reference_limit_diagnostic(self, plan):
+        return False
 
     def _preview(self):
         self.route_index=0;self.live_curve=None;self.preview_curve=None
@@ -71,8 +76,6 @@ class PreparedRouteRuntime(RouteLiveRuntime):
         self.config['preparation']['dynamics_model'] = generic_quadx_model(self._dynamics)
         self._event('RUN_REQUESTED',task=self._task(),method=self.config['preparation']['method'])
         self.additional_source_paths = list(type(self).additional_source_paths)
-        if self.config['preparation']['task'].get('retiming', {}).get('nominal_bound_basis') == 'minvo':
-            self.additional_source_paths.append(ROOT/'python/trajectory_research/minvo.py')
         # Even failures before a trajectory exists remain identifiable as trials.
         sources=[Path(__file__).with_name(n) for n in ('curve_live.py','runtime.py','simulator.py','native_scene.py','overview.py')]
         sources+=self.additional_source_paths+[ROOT/'python/trajectory_research/curves.py',ROOT/'python/trajectory_research/parameterizations.py',ROOT/'python/velocity_command.py']
@@ -145,6 +148,9 @@ class PreparedRouteRuntime(RouteLiveRuntime):
         arrived=time.perf_counter()
         request = dict(task=deepcopy(self.config['preparation']['task']), method=self.config['preparation']['method'],
                        dynamics_model=self.config['preparation']['dynamics_model'])
+        diagnostic = self.config['preparation'].get('reference_limit_diagnostic')
+        if diagnostic is not None:
+            request['reference_limit_diagnostic'] = deepcopy(diagnostic)
         request_path=self._run_dir/'planning_request.json';request_path.write_text(json.dumps(request,ensure_ascii=False,indent=2),encoding='utf-8')
         self._publish('PLANNING','已抵达准备点，悬停并规划所选方法；参考时钟尚未启动。',running=True)
         begin=time.perf_counter();self._event('PLANNING_STARTED',output=str(output),request=request)
@@ -169,10 +175,14 @@ class PreparedRouteRuntime(RouteLiveRuntime):
             if len(document['plans'])!=1 or plan['group_id']!=request['method'] or plan['route']!=self._task():raise ValueError('规划回执与本次任务不一致')
             if plan.get('dynamics_model') != request['dynamics_model']:
                 raise ValueError('规划回执的动力模型与当前 AirSim 不一致')
-            if (plan.get('selection_provenance') or {}).get('model_feasible') is not True:
+            model_feasible = (plan.get('selection_provenance') or {}).get('model_feasible') is True
+            if not model_feasible and not self._reference_limit_diagnostic(plan):
                 self._event('PLANNING_REJECTED',reason='SELECTED_MODEL_VALIDATION_NOT_PASSED',plan_path=str(path),
                     selection_provenance=plan.get('selection_provenance'),retained_artifacts=True)
                 raise RuntimeError('所选路线未通过独立模型验证；保留规划回执并降落')
+            if not model_feasible:
+                self._event('REFERENCE_LIMIT_DIAGNOSTIC_REQUESTED', diagnostic=diagnostic,
+                            selection_provenance=plan.get('selection_provenance'))
             self.config['curve_experiment'].update(plan=plan,plans_file=str(path),plans_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             self._prepared_planning_timing=dict(parent_request_to_collect_s=wall,transport=reply['parent_timings'],
                 worker=reply['timings'],startup=worker.startup,
@@ -184,8 +194,12 @@ class PreparedRouteRuntime(RouteLiveRuntime):
             if any(hashlib.sha256(Path(p).read_bytes()).hexdigest()!=h for p,h in self.preparation_source_hashes.items()):raise RuntimeError('准备/规划期间源码变化，请保留本次失败并重新运行')
             self._initialize_reference()
             frozen = plan['route'].get('retiming', {}).get('frozen_source')
-            scope = ('Source-bound retiming and validation after real arrival; no optimizer rerun or AirSim objective calls'
-                     if frozen else 'Fresh selected-method planning after real arrival; no AirSim objective calls')
+            if diagnostic is not None:
+                scope = 'Frozen original TOPPQuad reference validated after arrival; no optimizer rerun or AirSim objective calls'
+            elif frozen:
+                scope = 'Source-bound retiming and validation after real arrival; no optimizer rerun or AirSim objective calls'
+            else:
+                scope = 'Fresh selected-method planning after real arrival; no AirSim objective calls'
             self.live_planning.update(parent_total_planning_wall_s=wall,pipeline_timings=self._prepared_planning_timing,
                 scope=scope)
             manifest_path=self._run_dir/'live_manifest.json';manifest=json.loads(manifest_path.read_text(encoding='utf-8'))

@@ -1,0 +1,1453 @@
+{
+  "requested": 360,
+  "recorded": 360,
+  "tracked": 345,
+  "passed": 249,
+  "landed": 356,
+  "matched": 92,
+  "retries": 0,
+  "retries_passed": 0,
+  "pairs": [
+    {
+      "route": "random-3via-01",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.01800038400000048,
+      "tracking_delta_pct": 0.1618996222342191
+    },
+    {
+      "route": "random-3via-01",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.053922890266919744
+    },
+    {
+      "route": "random-3via-01",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.05357621216180159
+    },
+    {
+      "route": "random-3via-01",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.864018432,
+      "tracking_delta_pct": -7.350689127105666
+    },
+    {
+      "route": "random-3via-01",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.05452562704471246
+    },
+    {
+      "route": "random-3via-01",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.13200281599999997,
+      "tracking_delta_pct": -1.403956604977664
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.7260154879999998,
+      "tracking_delta_pct": -6.431039064576135
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.7500160000000005,
+      "tracking_delta_pct": -6.6348195329087085
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.0230218240000006,
+      "tracking_delta_pct": -8.315045110948553
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.9420200960000003,
+      "tracking_delta_pct": -8.032744947556923
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.0656598818122145
+    },
+    {
+      "route": "random-3via-02",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.2580055039999998,
+      "tracking_delta_pct": -2.6908635794743407
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.21300454399999857,
+      "tracking_delta_pct": -1.9854586129753782
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.19200409600000157,
+      "tracking_delta_pct": -1.7917133258678755
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.431030527999999,
+      "tracking_delta_pct": -11.67400881057268
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.5090321919999994,
+      "tracking_delta_pct": -12.182126422862673
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "ph-quintic",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-03",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.30900659199999936,
+      "tracking_delta_pct": -3.2615579480683907
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.0,
+      "tracking_delta_pct": 0.0
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.0150003200000004,
+      "tracking_delta_pct": -0.13657470636438493
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.8190174719999987,
+      "tracking_delta_pct": -6.867924528301876
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.1490245120000004,
+      "tracking_delta_pct": -9.088751779781683
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.01200025600000032,
+      "tracking_delta_pct": 0.10749798441279512
+    },
+    {
+      "route": "random-3via-04",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.16200345600000077,
+      "tracking_delta_pct": -1.660006148170927
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "hermite",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.771016448000001,
+      "tracking_delta_pct": -7.477451265638647
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.01200025600000032,
+      "tracking_delta_pct": 0.11148272017837531
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.1940254719999999,
+      "tracking_delta_pct": -10.59073975518893
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00600012800000016,
+      "tracking_delta_pct": 0.05737234652897456
+    },
+    {
+      "route": "random-3via-05",
+      "geometry": "alternating-peak",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.04239084357778833
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.305027840000001,
+      "tracking_delta_pct": -8.747235069374629
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.0200217600000006,
+      "tracking_delta_pct": -7.477457664394109
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-06",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.495010559999999,
+      "tracking_delta_pct": -4.321634363541112
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.006000127999998384,
+      "tracking_delta_pct": 0.05932957579351709
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00300006400000008,
+      "tracking_delta_pct": -0.02962962962963042
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.5190110719999996,
+      "tracking_delta_pct": -5.213984327908374
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00600012800000016,
+      "tracking_delta_pct": 0.06666666666666844
+    },
+    {
+      "route": "random-3via-07",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.12000255999999965,
+      "tracking_delta_pct": -1.4414414414414372
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.5370114560000001,
+      "tracking_delta_pct": -5.429178040643009
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.5400115200000002,
+      "tracking_delta_pct": -5.459508644222021
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.504010752000001,
+      "tracking_delta_pct": -5.2352757868494955
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.9150195199999995,
+      "tracking_delta_pct": -8.67956744450768
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-08",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.14700313600000037,
+      "tracking_delta_pct": -1.8567639257294475
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.8040171520000001,
+      "tracking_delta_pct": -6.5238558909445
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.8070172160000002,
+      "tracking_delta_pct": -6.552984165651645
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.9300198399999999,
+      "tracking_delta_pct": -7.246376811594201
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.1370242560000001,
+      "tracking_delta_pct": -8.635224424698109
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00300006400000008,
+      "tracking_delta_pct": 0.02534854245880929
+    },
+    {
+      "route": "random-3via-09",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.21000448000000027,
+      "tracking_delta_pct": -2.049180327868855
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00600012800000016,
+      "tracking_delta_pct": 0.05901445854234444
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.06167129201356933
+    },
+    {
+      "route": "random-3via-10",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.10800230399999933,
+      "tracking_delta_pct": -1.2987012987012907
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.5970127359999999,
+      "tracking_delta_pct": -4.424188528234771
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.018000383999998704,
+      "tracking_delta_pct": -0.12925463162429057
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00300006400000008,
+      "tracking_delta_pct": -0.022691173133651613
+    },
+    {
+      "route": "random-4via-01",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.1920040959999998,
+      "tracking_delta_pct": -1.6601815823605688
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -2.5200537599999997,
+      "tracking_delta_pct": -13.242944978716693
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.9800422399999995,
+      "tracking_delta_pct": -11.239782016348771
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-02",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00900019200000024,
+      "tracking_delta_pct": 0.06203473945409594
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.5520117760000005,
+      "tracking_delta_pct": -3.517491875358443
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.6890360320000006,
+      "tracking_delta_pct": -11.039215686274513
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00300006400000008,
+      "tracking_delta_pct": -0.022925263640532476
+    },
+    {
+      "route": "random-4via-03",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.46800998400000005,
+      "tracking_delta_pct": -3.7882467217095677
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.5210324479999997,
+      "tracking_delta_pct": -8.835831300104564
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.5390328320000002,
+      "tracking_delta_pct": -8.937282229965158
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.04403346543373081
+    },
+    {
+      "route": "random-4via-04",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.0780016640000003,
+      "tracking_delta_pct": -0.6053550640279418
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.0,
+      "tracking_delta_pct": 0.0
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.0150003200000004,
+      "tracking_delta_pct": -0.10084711577249159
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-05",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00300006400000008,
+      "tracking_delta_pct": 0.021367521367521937
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00900019200000024,
+      "tracking_delta_pct": 0.06265664160401169
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-06",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-07",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.9090193920000011,
+      "tracking_delta_pct": -6.4743589743589816
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00600012800000016,
+      "tracking_delta_pct": 0.04250797024442196
+    },
+    {
+      "route": "random-4via-08",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.237005056000001,
+      "tracking_delta_pct": -1.946292190194637
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-09",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.867018496,
+      "tracking_delta_pct": -6.073980664144599
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.0260218880000007,
+      "tracking_delta_pct": -6.972477064220188
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-4via-10",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "bspline",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-01",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.789016831999998,
+      "tracking_delta_pct": -4.897579143389186
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-02",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.08400179200000046,
+      "tracking_delta_pct": -0.6716238906212557
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.00300006400000008,
+      "tracking_delta_pct": 0.020136931131696064
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-03",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "minimum-snap",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-04",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.03721622627465674
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.0,
+      "tracking_delta_pct": 0.0
+    },
+    {
+      "route": "random-5via-05",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.10500224000000102,
+      "tracking_delta_pct": -0.8047827086686672
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.41700889600000224,
+      "tracking_delta_pct": -2.500449721172886
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.4110087679999985,
+      "tracking_delta_pct": -2.46669067338854
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.1190238720000032,
+      "tracking_delta_pct": -6.4712005551700384
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.7920168959999998,
+      "tracking_delta_pct": -5.4681027340513655
+    },
+    {
+      "route": "random-5via-06",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "bezier",
+      "same_geometry": null,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-07",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.6540139519999997,
+      "tracking_delta_pct": -4.290493997244634
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.35700761600000064,
+      "tracking_delta_pct": -2.133381140193621
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.0030000639999983036,
+      "tracking_delta_pct": -0.017445917655258804
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-08",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": 0.0,
+      "tracking_delta_pct": 0.0
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.6380349439999975,
+      "tracking_delta_pct": -9.008414453060537
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -1.962041855999999,
+      "tracking_delta_pct": -10.709022433273288
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-09",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "hermite",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "bezier",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "bspline",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "minimum-snap",
+      "same_geometry": true,
+      "same_tracking_conditions": null,
+      "tracking_delta_s": null,
+      "tracking_delta_pct": null
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "ph-quintic",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.00600012800000016,
+      "tracking_delta_pct": -0.04063388866314614
+    },
+    {
+      "route": "random-5via-10",
+      "geometry": "alternating-peak",
+      "same_geometry": true,
+      "same_tracking_conditions": true,
+      "tracking_delta_s": -0.24600524799999945,
+      "tracking_delta_pct": -1.813758018137576
+    }
+  ],
+  "retry_pairs": []
+}

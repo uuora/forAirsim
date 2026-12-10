@@ -6,7 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-from dual_target_control.small_field import (BODY_PROTOCOL_REVISION, POINT_PROTOCOL_REVISION, expected_dynamics,
+from dual_target_control.simulator import SMALL_FIELD_PAWN_KEY
+from dual_target_control.small_field import (BODY_PROTOCOL_REVISION, COLLISION_PROTOCOL_REVISION,
+                                              POINT_PROTOCOL_REVISION, centered_vehicle_bounds, expected_dynamics,
                                               flight_metrics, reference_checks, scaled_vehicle_bounds, total_tilt_deg)
 from fast_reference import decode
 
@@ -60,7 +62,9 @@ def audit_trial(directory):
     settings = manifest["conditions"].get("loaded_settings", {})
     dynamics = summary["dynamics"]
     body_geometry = "vehicle_bounds_frd_m" in rules
-    expected_protocol = BODY_PROTOCOL_REVISION if body_geometry else POINT_PROTOCOL_REVISION
+    live_geometry = "vehicle_dimensions_m" in rules
+    expected_protocol = (COLLISION_PROTOCOL_REVISION if live_geometry
+                         else BODY_PROTOCOL_REVISION if body_geometry else POINT_PROTOCOL_REVISION)
     checks = dict(
         reference_limits=reference["passed"],
         shared_clock=bool(np.allclose(time, [state["reference_elapsed_s"] for state in states], rtol=0., atol=1e-8)
@@ -87,8 +91,47 @@ def audit_trial(directory):
                            and summary["config"]["airsim"]["aim_camera"] is False,
     )
     if body_geometry:
-        checks["vehicle_bounds_match_visual_scale"] = (
-            rules["vehicle_bounds_frd_m"] == scaled_vehicle_bounds(summary["config"]["ue_visualization"]))
+        frozen_field = snapshots / "small_field.json"
+        field_snapshot = read(frozen_field) if frozen_field.is_file() else {}
+        if live_geometry:
+            frozen_bounds = centered_vehicle_bounds(field_snapshot['vehicle_dimensions_m'])
+        else:
+            frozen_bounds = field_snapshot.get("vehicle_bounds_frd_m")
+            if frozen_bounds is None:
+                frozen_bounds = scaled_vehicle_bounds(summary["config"]["ue_visualization"])
+        checks["vehicle_bounds_match_frozen_conditions"] = (
+            rules["vehicle_bounds_frd_m"] == frozen_bounds
+            == manifest["conditions"]["small_field"]["vehicle_bounds_frd_m"])
+    if live_geometry:
+        geometry_path = directory / 'vehicle_geometry.json'
+        geometry = read(geometry_path) if geometry_path.is_file() else {}
+        frozen = manifest['conditions'].get('small_field_pawn', {})
+        collision = geometry.get('collision', {})
+        actor = geometry.get('actor', '')
+        pawn_class = collision.get('pawn_class', '')
+        mesh = collision.get('mesh', '')
+        faces = np.asarray(collision.get('ray_faces_cm', []), dtype=float)
+        evidence = geometry.get('evidence', [])
+        vehicle_name = summary['config']['airsim']['vehicle']
+        checks['runtime_vehicle_geometry'] = bool(
+            geometry.get('pid') == dynamics.get('pid')
+            and geometry.get('actor_scale') == [1., 1., 1.]
+            and geometry.get('dimensions_m') == rules['vehicle_dimensions_m']
+            and all(geometry.get(key) == frozen.get(key)
+                    for key in ('dimensions_m', 'collision', 'asset_sha256'))
+            and collision.get('shape') == 'box' and collision.get('root') == 'BodyMesh'
+            and mesh in geometry.get('asset_sha256', {})
+            and pawn_class.removesuffix('_C') in geometry.get('asset_sha256', {})
+            and faces.shape == (3, 2)
+            and np.allclose(faces.T / 100., frozen_bounds, rtol=0., atol=.0001)
+            and settings.get('Vehicles', {}).get(vehicle_name, {}).get('PawnPath') == SMALL_FIELD_PAWN_KEY
+            and settings['Vehicles'][vehicle_name].get('EnableCollisions') is True
+            and settings.get('PawnPaths', {}).get(SMALL_FIELD_PAWN_KEY, {}).get('PawnBP') == f"Class'{pawn_class}'"
+            and actor.endswith(f':PersistentLevel.{vehicle_name}')
+            and any(row.endswith(f"{pawn_class.rsplit('.', 1)[-1]} {actor}.RootComponent = BodyMesh")
+                    for row in evidence)
+            and any(row.endswith(f"StaticMeshComponent {actor}.BodyMesh.StaticMesh = StaticMesh'{mesh}'")
+                    for row in evidence))
     if 'launch' in rules:
         field_frame = read(directory / 'field_frame.json')
         ground = field_frame.get('ground_start')
@@ -104,6 +147,10 @@ def audit_trial(directory):
             and all(np.linalg.norm(v) <= limits[1]
                     for v in (ground['velocity_zup_mps'], takeoff['velocity'])))
         received['measured_takeoff_zup_m'] = takeoff['position']
+        if live_geometry and ground and 'impact_point_zup_m' in ground:
+            # In an initial overlap UE can report an impact point inside the floor.
+            # The six collision rays verify dimensions independently of this contact.
+            received['ground_contact_zup_m'] = ground['impact_point_zup_m']
     return dict(received, checks=checks, measured_start_ned_m=position_ned, reference=reference, metrics=metrics,
                 condition_fingerprint=manifest["condition_fingerprint"],
                 passed=all(checks.values()) and safe and summary["outcome"] == "COMPLETED")

@@ -18,10 +18,21 @@ def distance_based_duration(length):
     return min(7., max(3., length/1.6 + 1.))
 
 
-def minimum_jerk_via_velocities(chain, time_scale):
+def initial_segment_durations(chain, spec):
+    """Seed each clock using the reference limits for position-only small-field tasks."""
+    lengths = np.linalg.norm(np.diff(chain, axis=0), axis=1)
+    field = spec.get("small_field")
+    if field is not None and spec.get("waypoint_acceptance") == "position_only":
+        # A straight rest-to-rest quintic has normalized speed and acceleration
+        # peaks of 15/8 and 10/sqrt(3). Each geometry fits its own curve from this seed.
+        return np.maximum((15 / 8) * lengths / field["reference_speed_mps"],
+                          np.sqrt((10 / np.sqrt(3)) * lengths / field["reference_acceleration_mps2"]))
+    return np.asarray([distance_based_duration(length) for length in lengths]) / spec["time_scale"]
+
+
+def minimum_jerk_via_velocities(chain, durations):
     """Free interior velocities; endpoint velocities and knot accelerations are zero."""
     delta = np.diff(chain, axis=0)
-    durations = [distance_based_duration(np.linalg.norm(d))/time_scale for d in delta]
     v = np.zeros_like(chain, dtype=float)
     if len(chain) <= 2:
         return v

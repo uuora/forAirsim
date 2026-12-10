@@ -146,10 +146,12 @@ def origin_axes(materials):
 
 
 try:
+    launch = (0.0, 0.0, 0.0)
     if SMALL_FIELD:
         field = json.loads((ROOT / 'configs/small_field.json').read_text(encoding='utf-8-sig'))
         (xmin, ymin, _), (xmax, ymax, _) = field['bounds_zup_m']
         spacing, padding = 1.0, field['ue_visualization']['floor_padding_m']
+        launch = field['launch']
     else:
         config = json.loads(CONFIG.read_text(encoding='utf-8-sig')) if CONFIG.exists() else {}
         control = config.get('control', {})
@@ -201,7 +203,9 @@ try:
     world.get_world_settings().set_editor_property('default_game_mode', mode)
     own(ue.EditorLevelLibrary.spawn_actor_from_class(ue.Actor, ue.Vector(0, 0, 0)),
         'DC_OverviewMarker')
-    own(ue.EditorLevelLibrary.spawn_actor_from_class(ue.PlayerStart, ue.Vector(0, 0, 100)),
+    launch_x, launch_y, launch_height = launch
+    player_start = own(ue.EditorLevelLibrary.spawn_actor_from_class(
+        ue.PlayerStart, ue.Vector(100 * launch_x, 100 * launch_y, 100 * (launch_height + 1.0))),
         'DC_PlayerStart')
     if SMALL_FIELD:
         observer = ue.load_class(None, '/Script/Blocks.DroneControlObserver')
@@ -280,9 +284,11 @@ try:
                    external_camera_required=True)
     if SMALL_FIELD:
         center, extent = deck.get_actor_bounds(False)
+        spawn = player_start.get_actor_location()
         map_file = ROOT / 'external/AirSim/Unreal/Environments/Blocks/Content' / (MAP[len('/Game/'):] + '.umap')
         receipt.update(visible_floor_cm=dict(center=[center.x, center.y, center.z],
                                              size=[2 * extent.x, 2 * extent.y, 2 * extent.z]),
+                       launch_zup_m=launch, player_start_cm=[spawn.x, spawn.y, spawn.z],
                        collision_floor_hidden=bool(floor.get_editor_property('hidden')),
                        map_sha256=hashlib.sha256(map_file.read_bytes()).hexdigest(),
                        builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

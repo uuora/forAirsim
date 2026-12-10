@@ -1,5 +1,8 @@
 """Real-time tracking acceptance for the small AirSim field."""
+from bisect import bisect_left
 import json
+from math import ceil
+from operator import itemgetter
 from pathlib import Path
 import time
 
@@ -7,18 +10,20 @@ import numpy as np
 
 from .prepared_route_live import PreparedRouteRuntime
 from .runtime import wrap_angle
-from .simulator import ROOT
-from .small_field import (BODY_PROTOCOL_REVISION, expected_dynamics, flight_metrics, inside_field,
-                          reference_checks, target_distance, total_tilt_deg)
+from .simulator import ROOT, SMALL_FIELD_PAWN_KEY, small_field_pawn_assets
+from .small_field import (COLLISION_PROTOCOL_REVISION, centered_vehicle_bounds, expected_dynamics,
+                          flight_metrics, inside_field, reference_checks, target_distance, terminal_hold, total_tilt_deg)
 
 
 class SmallFieldRuntime(PreparedRouteRuntime):
-    protocol_revision = BODY_PROTOCOL_REVISION
+    protocol_revision = COLLISION_PROTOCOL_REVISION
     _local_ground_origin_zup = np.zeros(3)
     additional_source_paths = PreparedRouteRuntime.additional_source_paths + [
         Path(__file__), Path(__file__).with_name("small_field.py"), ROOT / "configs/small_field.json",
-        ROOT / "python/fast_panel.py", ROOT / "configs/dual_target_airsim_settings.json",
+        ROOT / "python/fast_panel.py", ROOT / "configs/small_field_airsim_settings.json",
+        ROOT / "python/ph_original_toppquad.py",
         ROOT / "scripts/unreal/build_drone_control_overview.py",
+        ROOT / "scripts/unreal/build_small_field_visuals.py",
     ]
 
     @property
@@ -33,6 +38,48 @@ class SmallFieldRuntime(PreparedRouteRuntime):
             raise RuntimeError("本实验要求 SimpleFlight 并关闭自动录制")
         if not expected_dynamics(self._dynamics):
             raise RuntimeError("AirSim 实际动力回执与小场地配置不符")
+        self._verify_collision_body(settings, vehicle)
+
+    def _verify_collision_body(self, settings, vehicle):
+        recipe = small_field_pawn_assets(self.config)
+        collision = recipe['collision']
+        pawn_class = collision['pawn_class']
+        if (vehicle.get('PawnPath') != SMALL_FIELD_PAWN_KEY or vehicle.get('EnableCollisions') is not True
+                or settings.get('PawnPaths', {}).get(SMALL_FIELD_PAWN_KEY, {}).get('PawnBP') != f"Class'{pawn_class}'"
+                or self.rules['vehicle_bounds_frd_m'] != centered_vehicle_bounds(recipe['dimensions_m'])):
+            raise RuntimeError('当前 AirSim 未加载与航点验收一致的机体，请重新启动小场地仿真。')
+        level = self.config['airsim']['map']
+        pawn = f"{level}.{level.rsplit('/', 1)[-1]}:PersistentLevel.{self.vehicle_name}"
+        class_name = pawn_class.rsplit('.', 1)[-1]
+        commands = {
+            f'getall {class_name} RootComponent': f'{class_name} {pawn}.RootComponent = BodyMesh',
+            f'getall StaticMeshComponent StaticMesh outer={self.vehicle_name}':
+                f"StaticMeshComponent {pawn}.BodyMesh.StaticMesh = StaticMesh'{collision['mesh']}'",
+        }
+        log = Path(self._dynamics['log'])
+        offset = log.stat().st_size
+        for command in commands:
+            if not self._client.simRunConsoleCommand(command):
+                raise RuntimeError('UE 未接收机体根组件查询。')
+        scale = self._client.simGetObjectScale(self.vehicle_name)
+        scale_xyz = [scale.x_val, scale.y_val, scale.z_val]
+        if scale_xyz != [1., 1., 1.]:
+            raise RuntimeError('UE 正在运行的无人机缩放与机体资产不一致。')
+        deadline = time.monotonic() + 1.
+        while True:
+            with log.open('rb') as stream:
+                stream.seek(offset)
+                rows = stream.read().decode('utf-8', errors='replace').splitlines()
+            evidence = [row for row in rows if any(row.rstrip().endswith(value) for value in commands.values())]
+            if all(any(row.rstrip().endswith(value) for row in evidence) for value in commands.values()):
+                break
+            if time.monotonic() >= deadline:
+                raise RuntimeError('UE 正在运行的无人机根组件或碰撞网格未通过核验。')
+            time.sleep(.025)
+        self.config['small_field_pawn'] = dict(dimensions_m=recipe['dimensions_m'],
+                                              collision=collision, asset_sha256=recipe['asset_sha256'])
+        self._collision_receipt = dict(pid=self._dynamics['pid'], actor=pawn, actor_scale=scale_xyz,
+                                       evidence=evidence, **self.config['small_field_pawn'])
 
     def _calibrate_position_frame(self, state):
         floor = self._client.simGetObjectPose('DC_VisibleFloor').position
@@ -64,8 +111,8 @@ class SmallFieldRuntime(PreparedRouteRuntime):
                 if (state.landed_state != self._airsim.LandedState.Landed
                         or self._client.isApiControlEnabled(vehicle_name=self.vehicle_name)
                         or self._process is None or self._process.poll() is not None):
-                    raise RuntimeError('当前仿真无法在地面原点重新起飞。')
-                self._publish('LAUNCHING', '已落地，正在重开场景以从原点起飞。', connected=False)
+                    raise RuntimeError('当前仿真无法从设定起飞点重新起飞。')
+                self._publish('LAUNCHING', '已落地，正在重开场景以回到起飞点。', connected=False)
                 if self._scene is not None:
                     if not self._scene.close(timeout=8):
                         raise RuntimeError('观察线程尚未关闭。')
@@ -97,16 +144,21 @@ class SmallFieldRuntime(PreparedRouteRuntime):
                          and np.linalg.norm(v) <= limits['speed_mps'])
                 consecutive = consecutive + 1 if ready else 0
                 if consecutive >= limits['samples']:
+                    impact = self._position_zup(collision.impact_point)
                     self._ground_start = dict(sim_timestamp_ns=int(stamp), position_zup_m=p.tolist(),
-                                              velocity_zup_mps=v.tolist(), contact=collision.object_name)
+                                              velocity_zup_mps=v.tolist(), contact=collision.object_name,
+                                              impact_point_zup_m=impact.tolist(),
+                                              penetration_depth_m=float(collision.penetration_depth))
                     return
                 last_stamp = stamp
             time.sleep(1 / self.cfg.control_hz)
-        raise RuntimeError('未确认无人机在地面原点静止。')
+        raise RuntimeError('未确认无人机在起飞点静止接地。')
 
     def _begin_run(self):
         self.tracking_fault = None
         super()._begin_run()
+        (self._run_dir / 'vehicle_geometry.json').write_text(
+            json.dumps(self._collision_receipt, ensure_ascii=False, indent=2), encoding='utf-8')
         (self._run_dir / 'field_frame.json').write_text(json.dumps(dict(
             ground_origin_global_ned_m=self.ground_origin_global_ned.tolist(),
             ground_origin_local_zup_m=self._local_ground_origin_zup.tolist(),
@@ -115,12 +167,13 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         ), indent=2), encoding='utf-8')
 
     def _takeoff_goal(self, height):
-        x, y, _ = self.rules["start"]
+        x, y, _ = self.rules["launch"]
         return np.array([x, y, height])
 
     def _decode_reference(self, plan, factor):
         curve = super()._decode_reference(plan, factor)
-        if not reference_checks(curve)["passed"]:
+        checks = reference_checks(curve)
+        if not checks["passed"]:
             raise ValueError("冻结参考超出速度、加速度、边界或终速要求")
         return curve
 
@@ -168,8 +221,9 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         orientation = self.live_states[-1]["orientation_ned_xyzw"]
         distance = target_distance(p, points[self.route_index], self.rules, orientation)
         hit = distance <= self.rules["waypoint_radius_m"]
-        if self.live_curve.spec["policy"] == "pass":
-            hit = hit and np.linalg.norm(v) >= self.rules["minimum_pass_speed_mps"]
+        minimum_speed = self.rules.get("minimum_pass_speed_mps")
+        if self.live_curve.spec["policy"] == "pass" and minimum_speed is not None:
+            hit = hit and np.linalg.norm(v) >= minimum_speed
         if hit:
             self.route_index += 1
             self._publish(targets=self._target_queue(), hits=self.route_index)
@@ -179,12 +233,34 @@ class SmallFieldRuntime(PreparedRouteRuntime):
             confirmed_waypoint_distance_m=float(distance) if hit else None))
 
     def _finish_tracking(self, t, duration, p, v):
-        if t + 1e-9 < duration + self.rules["terminal_hold_s"]:
+        hold_s = self.rules.get("terminal_hold_s")
+        if hold_s is None:
+            elapsed = (self.live_states[-1]["sim_timestamp_ns"] - self.live_states[0]["sim_timestamp_ns"]) * 1e-9
+            if elapsed < duration:
+                return
+        elif t + 1e-9 < duration + hold_s:
             return
+        timeout = self.rules.get("terminal_timeout_s")
+        if timeout is not None and t + 1e-9 < duration + timeout:
+            # Only the samples around and after reference end are needed on each control tick.
+            first_stamp = self.live_states[0]["sim_timestamp_ns"]
+            index = bisect_left(self.live_states, first_stamp + ceil(duration * 1e9),
+                                key=itemgetter("sim_timestamp_ns"))
+            samples = self.live_states[max(0, index - 2):]
+            stamps = np.asarray([sample["sim_timestamp_ns"] for sample in samples], dtype=np.int64)
+            hold = terminal_hold((stamps - first_stamp) * 1e-9,
+                                 np.asarray([sample["position_zup_m"] for sample in samples]),
+                                 np.asarray([sample["velocity_zup_mps"] for sample in samples]),
+                                 self.live_curve.spec["waypoints"][-1], duration, self.rules,
+                                 np.asarray([sample["orientation_ned_xyzw"] for sample in samples]))
+            if not hold["passed"]:
+                return
         metrics = self._compute_metrics(None)
         if not metrics["control_error_gates_passed"]:
-            labels = dict(waypoints="有序航点", terminal_hold="终点连续停稳", tilt="总倾角",
+            labels = dict(waypoints="有序航点", terminal_hold="终点距离或速度" if hold_s is None else "终点连续停稳", tilt="总倾角",
                           spatial_bounds="空间边界", sample_clock="采样时钟")
+            if timeout is not None:
+                labels["terminal_hold"] += f"（{timeout:g} s 超时）"
             failed = [labels[key] for key, ok in metrics["acceptance_checks"].items() if not ok]
             self._failure = "未通过" + "、".join(failed)
             self._stop("FAILED")

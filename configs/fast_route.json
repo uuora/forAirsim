@@ -19,10 +19,9 @@
   },
   "retiming": {
     "continuous_waypoint_speed": "optimize",
-    "continuous_profile": "segmented",
+    "continuous_profile": "fixed",
     "tracking_error_margin_m": 0.13,
-    "nominal_speed_fraction": 0.74,
-    "nominal_slew_fraction": 0.86,
+    "enforce_nominal_command": false,
     "fractions": [
       0.25,
       0.125,

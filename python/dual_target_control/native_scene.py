@@ -161,9 +161,12 @@ class NativeScene:
         return 'ke /Script/Blocks.DroneControlObserver SetFieldBounds '+' '.join(str(float(v)) for v in values)
 
     def _scale_drone_visual(self):
-        if not self.config.get('ue_visualization'):
+        if (not self.config.get('ue_visualization')
+                or 'vehicle_dimensions_m' in self.config.get('small_field', {})):
             return
         recipe = json.loads((ROOT / '.runtime/small_field_visuals.json').read_bytes())
+        if recipe.get('dimensions_m') != self.config['ue_visualization']['drone_dimensions_m']:
+            raise RuntimeError('无人机显示材质与场地尺寸配置不一致，请重新启动小场地仿真。')
         options = self.config['airsim']
         level = options['map']
         pawn = f"{level}.{level.rsplit('/', 1)[-1]}:PersistentLevel.{options['vehicle']}"

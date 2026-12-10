@@ -8,26 +8,61 @@ from time import perf_counter
 
 import numpy as np
 
-from dual_target_control.route_curve import RouteCurve, decode_route, distance_based_duration, route_boundaries
-from dual_target_control.small_field import reference_checks
-from trajectory_research.curves import PolynomialSegment
+from dual_target_control.route_curve import RouteCurve, decode_route, initial_segment_durations, route_boundaries
+from dual_target_control.small_field import reference_checks, reference_clock_factor
+from trajectory_research.curves import PolynomialSegment, bezier_segment
+from trajectory_research.parameterizations import BoundaryStates
 from trajectory_research.route_evaluation import rollout_reference, sampled_route_metrics, route_derivative_bounds
 
 
-GEOMETRIES = ("hermite", "bezier", "bspline")
+GEOMETRIES = ("hermite", "bezier", "bspline", "minimum-snap")
+SMALL_FIELD_GEOMETRIES = ("minimum-snap", "ph-quintic", "alternating-peak")
 ARMS = ("ordinary", "toppquad", "toppquad-fixed", "toppquad-full")
 
 
+def allowed_arms(geometry):
+    if geometry == "ph-quintic":
+        return ("ordinary", "toppquad", "toppquad-original")
+    if geometry in SMALL_FIELD_GEOMETRIES:
+        return ("ordinary", "toppquad")
+    return ARMS if geometry in GEOMETRIES else ()
+
+
 def ordinary_plan(spec, geometry):
+    if geometry in SMALL_FIELD_GEOMETRIES:
+        if spec["policy"] != "pass" or "small_field" not in spec:
+            raise ValueError("该轨迹构造用于小场地连续过点")
+        if geometry == "minimum-snap":
+            from minimum_snap import minimum_snap_plan
+            return minimum_snap_plan(spec, decode, reference_checks)
+        if geometry == "ph-quintic":
+            from ph_quintic import ph_plan
+            return ph_plan(spec, decode, reference_checks)
+        from polynomial_time_planning import polynomial_time_plan
+        return polynomial_time_plan(spec, geometry)
     if geometry not in GEOMETRIES:
         raise ValueError("未知轨迹构造")
     if geometry == "bspline":
         plan = bspline_plan(spec)
         return limit_reference_clock(plan) if "small_field" in spec else plan
     segments = []
-    for bound in route_boundaries(spec):
-        length = np.linalg.norm(np.asarray(bound["p1"]) - bound["p0"])
-        duration = distance_based_duration(length)
+    chain = [spec["start"], *spec["waypoints"]]
+    durations = initial_segment_durations(chain, spec)
+    boundaries = route_boundaries(spec)
+    if "small_field" in spec and spec.get("waypoint_acceptance") == "position_only":
+        # Fit the unperturbed quintic directly, outside the legacy shape search's duration domain.
+        events = [dict(index=i, point=point, arrival_time_s=float(t), evaluation_time_s=float(t))
+                  for i, (point, t) in enumerate(zip(spec["waypoints"], np.cumsum(durations)))]
+        pieces = []
+        for bound, duration in zip(boundaries, durations):
+            segment = BoundaryStates(**bound).baseline(duration * spec["time_scale"])
+            if geometry == "bezier":
+                segment = bezier_segment(segment.bezier_control_points(), duration_s=duration)
+            pieces.append(dict(coefficients=segment.coefficients.tolist(), duration_s=float(duration)))
+        plan = dict(group_id=geometry+"_ordinary", representation=geometry, family="route_quintic",
+                    seed=spec["seed"], route=spec, timed_segments=pieces, waypoint_times=events)
+        return limit_reference_clock(plan)
+    for bound, duration in zip(boundaries, durations * spec["time_scale"]):
         segments.append(dict(parameters=[0.,0.,0.,float(duration)], boundary=bound))
     plan = dict(group_id=geometry+"_ordinary", representation=geometry, family="route_single_bump",
                 seed=spec["seed"], route=spec, segments=segments, boundary=segments[0]["boundary"],
@@ -42,8 +77,7 @@ def limit_reference_clock(plan):
     spec = curve.spec
     rules = spec["small_field"]
     extrema = reference_checks(curve)
-    factor = max(1., extrema["peak_speed_mps"] / (0.99 * rules["reference_speed_mps"]),
-                 np.sqrt(extrema["peak_acceleration_mps2"] / (0.99 * rules["reference_acceleration_mps2"])))
+    factor = reference_clock_factor(spec, extrema, rules)
     stop = spec["policy"] == "stop"
     elapsed = 0.
     pieces, events = [], []
@@ -68,7 +102,7 @@ def bspline_plan(spec):
     if spec["policy"] != "pass" or (spec.get("waypoint_acceptance") != "position_only" and "small_field" not in spec):
         raise ValueError("B 样条基线需要中间航点只验位置")
     points = np.asarray([spec["start"], *spec["waypoints"]])
-    durations = [distance_based_duration(np.linalg.norm(d))/spec["time_scale"] for d in np.diff(points, axis=0)]
+    durations = initial_segment_durations(points, spec)
     times = np.r_[0., np.cumsum(durations)]
     rest = [(order, np.zeros(3)) for order in (1, 2, 3)]
     knots = np.r_[[times[0]]*8, times[1:-1], [times[-1]]*8]
@@ -113,6 +147,16 @@ def decode(plan):
     return RouteCurve(pieces,plan["waypoint_times"],plan["route"])
 
 
+def waypoint_end_indices(ends, events):
+    """Find the polynomial end at each task waypoint, allowing time roundoff."""
+    arrivals = np.array([event["arrival_time_s"] for event in events])
+    indices = np.abs(ends[:, None] - arrivals).argmin(axis=0)
+    if (not np.allclose(ends[indices], arrivals, rtol=0., atol=1e-8)
+            or np.any(np.diff(indices) <= 0) or indices[-1] != len(ends) - 1):
+        raise ValueError("航点时刻与基础曲线分段不一致")
+    return indices
+
+
 def solve_blocks(base, dynamics_model):
     from route_timing import solve_motion
 
@@ -127,8 +171,13 @@ def solve_blocks(base, dynamics_model):
     rules = base.spec.get("small_field", {})
     reference_limits = dict(reference_speed=rules["reference_speed_mps"],
                             reference_acceleration=rules["reference_acceleration_mps2"]) if rules else {}
+    if base.spec["policy"] == "pass":
+        waypoint_indices = waypoint_end_indices(base.ends, base.waypoint_times)
+        reference_limits["via_phases"] = base.ends[waypoint_indices[:-1]]
+    enforce_nominal = base.spec.get("retiming", {}).get("enforce_nominal_command", True)
     return [(block, solve_motion(block, limits["max_speed_mps"], limits["max_slew_mps2"], dynamics_model,
-                                 fixed_waypoint_speed=not optimize_speed, feedforward_s=gains, **reference_limits))
+                                 fixed_waypoint_speed=not optimize_speed, feedforward_s=gains,
+                                 enforce_nominal_command=enforce_nominal, **reference_limits))
             for block in blocks]
 
 
@@ -203,6 +252,11 @@ def retimed(base_plan, blocks, fraction=None, *, profile=None, phase_map=None, p
             segments, end_indices = export_motion(block, dict(solution, h=h))
         else:
             segments, end_indices = export_motion(block, solution, time_map=profile)
+        if not stop:
+            base_ends = np.cumsum([piece.duration_s for piece in block])
+            events = base_plan.get("waypoint_times")
+            if events is not None:
+                end_indices = end_indices[waypoint_end_indices(base_ends, events)]
         offset = len(pieces)
         pieces.extend(segments)
         # Use the same cumulative sum as RouteCurve so the last event is
@@ -239,17 +293,27 @@ def validate_timing(candidate, nominal_limits, *, enforce_reserve, check_profile
     validation = validate(curve, profile_model=model)
     bounds = nominal_command_bounds(curve)
     passed = all(bound <= limit for bound, limit in zip(bounds, nominal_limits))
-    validation.update(nominal_command_bounds=bounds, nominal_command_limits=nominal_limits, nominal_reserve_passed=passed)
+    validation.update(nominal_command_bounds=bounds, nominal_command_limits=nominal_limits,
+                      nominal_reserve_passed=passed, nominal_reserve_enforced=enforce_reserve)
     if enforce_reserve:
         validation["model_feasible"] &= passed
     return curve.duration_s, validation
+
+
+def nominal_command_limits(spec):
+    limits = spec["command_limits"]
+    retiming = spec.get("retiming", {})
+    return [limits["max_speed_mps"] * retiming.get("nominal_speed_fraction", 1.),
+            limits["max_slew_mps2"] * retiming.get("nominal_slew_fraction", 1.)]
 
 
 def select_segment_timing(base_plan, blocks, nominal_limits, seed_fractions):
     from segment_retiming import SegmentTimeMap, search_profiles
 
     (segments, solution), = blocks
-    knots = np.r_[0., np.cumsum([piece.duration_s for piece in segments])]
+    ends = np.cumsum([piece.duration_s for piece in segments])
+    events = base_plan.get("waypoint_times")
+    knots = np.r_[0., ends if events is None else ends[waypoint_end_indices(ends, events)]]
 
     def make_candidate(fractions):
         return retimed(base_plan, blocks, profile=SegmentTimeMap(solution, knots, fractions))
@@ -268,12 +332,15 @@ def select_segment_timing(base_plan, blocks, nominal_limits, seed_fractions):
     return make_candidate(selected), winner["validation"], trials
 
 
-def make_plan(output, spec, method, dynamics_model):
+def make_plan(output, spec, method, dynamics_model, *, reference_limit_diagnostic=None):
     geometry, arm = method.rsplit("_",1)
-    if arm not in ARMS:
-        raise ValueError("未知计时方法")
-    if geometry == "bspline" and spec.get("retiming", {}).get("frozen_source"):
-        raise ValueError("B 样条暂不支持旧版冻结比例扫描入口")
+    if arm not in allowed_arms(geometry):
+        raise ValueError("该轨迹构造不支持所选计时方法")
+    if reference_limit_diagnostic is not None and arm != "toppquad-original":
+        raise ValueError("参考超限诊断仅支持原版 TOPPQuad")
+    if (geometry in ("bspline", *SMALL_FIELD_GEOMETRIES)
+            and spec.get("retiming", {}).get("frozen_source")):
+        raise ValueError("此参考轨迹不支持旧版冻结比例扫描入口")
     output = Path(output)
     output.mkdir(parents=True,exist_ok=False)
     started = perf_counter()
@@ -282,7 +349,38 @@ def make_plan(output, spec, method, dynamics_model):
     candidates = []
     solves = 0
     timings = {}
-    if arm != "ordinary":
+    if reference_limit_diagnostic is not None:
+        from ph_original_toppquad import frozen_diagnostic_reference
+
+        plan, receipt = frozen_diagnostic_reference(reference_limit_diagnostic, plan, dynamics_model)
+        (output / "original_solver.json").write_text(json.dumps(receipt, indent=2, allow_nan=False), encoding="utf8")
+        candidate = decode(plan)
+        validation = validate(candidate)
+        validation["nominal_command_bounds"] = nominal_command_bounds(candidate)
+        timings["frozen_original_read_and_validation_wall_s"] = perf_counter() - started
+    elif arm == "toppquad-original":
+        from ph_original_toppquad import FLIGHT_VMAX_MPS, export_reference, solve
+
+        curve = decode(plan)
+        attempts = []
+        for initial_h in (1., .36):
+            receipt = solve(curve, dynamics_model, vmax=FLIGHT_VMAX_MPS, initial_h=initial_h)
+            attempts.append(receipt)
+            if receipt["solved"]:
+                break
+        solves = len(attempts)
+        timings["raw_toppquad_wall_s"] = sum(attempt["solve_wall_s"] for attempt in attempts)
+        solver_evidence = dict(receipt, attempts=attempts)
+        (output / "original_solver.json").write_text(json.dumps(solver_evidence, indent=2, allow_nan=False), encoding="utf8")
+        if not receipt["solved"]:
+            raise RuntimeError("原版 TOPPQuad 求解失败，已保留求解回执")
+        plan = export_reference(plan, curve, receipt)
+        validation_started = perf_counter()
+        candidate = decode(plan)
+        validation = validate(candidate)
+        validation["nominal_command_bounds"] = nominal_command_bounds(candidate)
+        timings["original_export_validation_wall_s"] = perf_counter() - validation_started
+    elif arm != "ordinary":
         retiming = spec.get("retiming", {})
         source = retiming.get("frozen_source")
         raw_started = perf_counter()
@@ -290,9 +388,7 @@ def make_plan(output, spec, method, dynamics_model):
         timings["frozen_source_read_wall_s" if source else "raw_toppquad_wall_s"] = perf_counter() - raw_started
         solves = 0 if source else len(blocks)
         selection_started = perf_counter()
-        limits = spec["command_limits"]
-        nominal_limits = [limits["max_speed_mps"] * retiming.get("nominal_speed_fraction", 1.),
-                          limits["max_slew_mps2"] * retiming.get("nominal_slew_fraction", 1.)]
+        nominal_limits = nominal_command_limits(spec)
         fractions = [1.] if arm == "toppquad-full" else retiming.get("fractions", [1.])
         segment_experiment = (spec["policy"] == "pass" and retiming.get("continuous_profile") == "segmented"
                               and source is None)
@@ -304,11 +400,28 @@ def make_plan(output, spec, method, dynamics_model):
             _, validation = validate_timing(plan, nominal_limits, enforce_reserve=True, check_profile=True)
         elif arm == "toppquad" and segment_experiment:
             plan, validation, candidates = select_segment_timing(plan, blocks, nominal_limits, fractions)
+        elif arm == "toppquad" and not retiming.get("enforce_nominal_command", True):
+            # Zero mix is the exact ordinary reference. Select the shortest
+            # feasible clock, including the option to keep that reference.
+            winner = plan
+            best_duration, validation = validate_timing(plan, nominal_limits, enforce_reserve=False,
+                                                        check_profile=False)
+            candidates.append(dict(fraction=0., duration_s=best_duration, validation=validation))
+            for fraction in fractions:
+                trial = retimed(plan, blocks, fraction)
+                duration, trial_validation = validate_timing(trial, nominal_limits, enforce_reserve=False,
+                                                             check_profile=False)
+                candidates.append(dict(fraction=fraction, duration_s=duration, validation=trial_validation))
+                if trial_validation["model_feasible"] and (not validation["model_feasible"] or duration < best_duration):
+                    winner, best_duration, validation = trial, duration, trial_validation
+            plan = dict(winner, base_timed_segments=plan["timed_segments"], solver=[solution for _, solution in blocks],
+                        retiming_fraction=winner.get("retiming_fraction", 0.))
         else:
             for fraction in fractions:
                 candidate = retimed(plan, blocks, fraction)
                 duration, validation = validate_timing(candidate, nominal_limits,
-                                                      enforce_reserve=bool(retiming and source is None),
+                                                      enforce_reserve=bool(retiming and source is None
+                                                                           and retiming.get("enforce_nominal_command", True)),
                                                       check_profile=segment_experiment)
                 candidates.append(dict(fraction=fraction, duration_s=duration, validation=validation))
                 if validation["model_feasible"]:
@@ -318,7 +431,12 @@ def make_plan(output, spec, method, dynamics_model):
         timings["retiming_selection_wall_s"] = perf_counter() - selection_started
     else:
         validation_started = perf_counter()
-        validation = validate(decode(plan))
+        if "small_field" in spec:
+            _, validation = validate_timing(plan, nominal_command_limits(spec),
+                                           enforce_reserve=spec.get("retiming", {}).get("enforce_nominal_command", True),
+                                           check_profile=False)
+        else:
+            validation = validate(decode(plan))
         timings["ordinary_validation_wall_s"] = perf_counter() - validation_started
     timings["search_plus_selected_validation_wall_s"] = perf_counter()-started
     plan["selection_provenance"] = dict(model_feasible=validation["model_feasible"],result_json="validation.json")

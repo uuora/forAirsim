@@ -2,6 +2,8 @@
 
 const get = id => document.getElementById(id);
 const data = JSON.parse(get("data").textContent);
+const methodName = row => data.source_batches && row.geometry === "polynomial-min-time"
+  ? row.geometry_name + "（历史）" : row.geometry_name;
 const arms = [["ordinary", "普通计时", "#315f95"], ["toppquad", "自动调整 TOPPQuad", "#097e69"]];
 const value = (number, digits = 2) => number == null ? "—" : number.toFixed(digits);
 const signed = (number, digits = 2) => number == null ? "—" : (number > 0 ? "+" : "") + value(number, digits);
@@ -29,7 +31,7 @@ function table(id, headings, rows) {
 }
 
 function options(id, key, label) {
-  const entries = new Map(data.pairs.map(pair => [pair[key], pair[label]]));
+  const entries = new Map(data.pairs.map(pair => [pair[key], key === "geometry" ? methodName(pair) : pair[label]]));
   for (const [value, text] of entries) get(id).add(new Option(text, value));
 }
 
@@ -50,8 +52,8 @@ function status(trial) {
 }
 
 function comparisonTime(trial) {
-  if (!trial.passed && trial.tracking_s != null) return "中止于 " + value(trial.tracking_s, 3);
-  return value(trial.tracking_s, 3);
+  if (trial.passed || trial.status === "未运行") return value(trial.tracking_s, 3);
+  return trial.tracking_s == null ? trial.status : value(trial.tracking_s, 3) + " · 未通过";
 }
 
 function adjustedComparisonRow(pair, suffix = "") {
@@ -68,8 +70,38 @@ function adjustedComparisonRow(pair, suffix = "") {
   ];
 }
 
+function renderAggregate() {
+  const count = get("aggregate-count").value;
+  table("aggregate-table", ["基线", "基线通过", "自动调整通过", "自动预检拒绝", "有效配对 / 更快",
+    "规划中位数 基线 → 自动 (s)", "实测峰速中位数 基线 → 自动 (m/s)", "参考节省中位数 (s)",
+    "跟踪中位数 基线 → 自动 (s)", "跟踪节省中位数 (s)", "跟踪降幅中位数 (%)",
+    "效率中位数 (s/s)", "规划＋运行 增量中位数 (s)"],
+    data.aggregate.filter(row => row.waypoint_count === count).map(row => [
+      methodName(row), row.ordinary.passed + "/" + row.route_count,
+      row.toppquad.passed + "/" + row.route_count, row.toppquad.planning_rejected,
+      row.matched + " / " + row.faster,
+      value(row.ordinary.planning_median_s, 3) + " → " + value(row.toppquad.planning_median_s, 3),
+      value(row.ordinary.matched_peak_speed_median_mps, 2) + " → " + value(row.toppquad.matched_peak_speed_median_mps, 2),
+      value(row.reference_saved_median_s, 3),
+      value(row.ordinary.matched_tracking_median_s, 3) + " → " + value(row.toppquad.matched_tracking_median_s, 3),
+      value(row.tracking_saved_median_s, 3),
+      value(row.saving_rate_median_pct, 1), value(row.efficiency_median, 3), signed(row.total_added_median_s, 3),
+    ]));
+}
+
+function renderSources() {
+  if (!data.source_batches) return;
+  get("batch-sources").hidden = false;
+  table("source-table", ["批次", "基线", "已记录", "通过", "有效配对", "来源"],
+    data.source_batches.map(batch => [
+      batch.name, Object.values(batch.geometry_names).join("、"),
+      batch.stats.recorded + "/" + batch.stats.requested, batch.stats.passed, batch.stats.matched,
+      links({"冻结设计": batch.design, "原始批次目录": batch.audit_directory}),
+    ]));
+}
+
 function renderComparisons() {
-  const geometries = new Map(data.pairs.map(pair => [pair.geometry, pair.geometry_name]));
+  const geometries = new Map(data.pairs.map(pair => [pair.geometry, methodName(pair)]));
   for (const [geometry, name] of geometries) {
     const group = document.createElement("section");
     const scroller = document.createElement("div");
@@ -96,7 +128,7 @@ function renderComparisons() {
 
 function renderTables() {
   const pair = selected;
-  get("pair-label").textContent = pair.route_name + " / " + pair.geometry_name;
+  get("pair-label").textContent = pair.route_name + " / " + methodName(pair);
   const issues = arms.flatMap(([key, label]) => {
     const trial = pair[key];
     return trial.error ? [label + " — " + trial.error] : [];
@@ -104,13 +136,19 @@ function renderTables() {
   if (pair.same_tracking_conditions === false) issues.push("两次跟踪条件指纹不同");
   if (pair.toppquad.planning_feasible === false && pair.segments.length) {
     issues.push("下方逐段数据来自预检拒绝后保留的参考");
+    const lowerBound = pair.toppquad.minimum_nominal_slew_bound_mps2;
+    const limit = pair.toppquad.nominal_slew_limit_mps2;
+    if (lowerBound != null && limit != null && lowerBound > limit) {
+      issues.push(`已评估候选中最低的名义速度指令变化率上界为 ${value(lowerBound, 3)} m/s²，门槛为 ${value(limit, 3)} m/s²`);
+    }
   }
   get("selection-note").textContent = issues.join("。");
-  table("flights", ["计时方式", "结果", "参考 (s)", "跟踪 (s)", "规划 (s)", "峰速 (m/s)",
-    "峰值误差 (m)", "最大倾角 (°)", "最大采样间隔 (s)", "原始数据"], arms.map(([key, label]) => {
+  table("flights", ["计时方式", "结果", "参考 (s)", "跟踪 (s)", "规划 (s)", "参考峰速 (m/s)", "实测峰速 (m/s)",
+    "位置 RMSE (m)", "峰值误差 (m)", "最大倾角 (°)", "最大采样间隔 (s)", "原始数据"], arms.map(([key, label]) => {
     const t = pair[key];
     return [label, status(t), value(t.reference_s), value(t.tracking_s), value(t.planning_s),
-      value(t.speed_mps), value(t.peak_error_m, 3), value(t.tilt_deg, 1), value(t.gap_s, 4), links(t.links)];
+      value(t.reference_peak_speed_mps), value(t.speed_mps), value(t.rmse_m, 3), value(t.peak_error_m, 3),
+      value(t.tilt_deg, 1), value(t.gap_s, 4), links(t.links)];
   }));
   table("waypoints", ["计时方式", "航点", "最小距离 (m)", "判定时距离 (m)", "判定时速度 (m/s)", "条件"],
     arms.flatMap(([key, label]) => {
@@ -118,8 +156,16 @@ function renderTables() {
       const rows = (t.waypoints ?? []).map(w => [label, "W" + (w.index + 1), value(w.minimum_distance_m, 3),
         value(w.hit_distance_m, 3), value(w.hit_speed_mps, 3), w.passed ? "通过" : "未通过"]);
       const end = t.terminal;
-      if (end) rows.push([label, "E", value(end.minimum_distance_m, 3), value(end.end_position_error_m, 3),
-        value(end.end_speed_mps, 3), (end.passed ? "通过" : "未通过") + " · 停稳 " + value(end.continuous_s, 3) + " s"]);
+      if (end) {
+        const instantaneous = Object.hasOwn(end, "sample_time_s");
+        const detail = instantaneous
+          ? (end.sample_time_s == null ? "暂无判定帧" : "采样时刻 " + value(end.sample_time_s, 3) + " s")
+          : "停稳 " + value(end.continuous_s, 3) + " s";
+        rows.push([label, "E", value(end.minimum_distance_m, 3),
+          value(instantaneous ? end.reference_end_position_error_m : end.end_position_error_m, 3),
+          value(instantaneous ? end.reference_end_speed_mps : end.end_speed_mps, 3),
+          (end.passed ? "通过" : "未通过") + " · " + detail]);
+      }
       return rows;
     }));
   const legs = pair.segments;
@@ -196,6 +242,10 @@ function empty(chart, message) {
 }
 
 function timingCharts() {
+  const fraction = selected.toppquad.retiming_fraction;
+  get("alpha-note").textContent = fraction == null
+    ? "0 对应普通计时，1 对应该位置的完整 TOPPQuad 计时。"
+    : "本轮整条路线使用同一混合比例 α = " + value(fraction, 5) + "。";
   const delta = plot("delta"), alpha = plot("alpha");
   if (!delta || !alpha) return;
   const legs = selected.segments;
@@ -349,6 +399,12 @@ options("geometry","geometry","geometry_name");
 const stats = data.stats;
 const retrySummary = stats.retries ? ` · 复测 ${stats.retries_passed}/${stats.retries} 通过` : "";
 get("summary").textContent = `${stats.recorded}/${stats.requested} 项已记录 · ${stats.passed} 项验收通过 · ${stats.matched} 组有效配对${retrySummary}`;
+if (data.aggregate?.length) {
+  get("aggregate").hidden = false;
+  get("aggregate-count").addEventListener("change", renderAggregate);
+  renderAggregate();
+  renderSources();
+}
 renderComparisons();
 if (window.makeRouteScene) {
   try { scene = window.makeRouteScene(get("scene3d")); }

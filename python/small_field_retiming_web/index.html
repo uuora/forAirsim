@@ -67,6 +67,17 @@ details{margin-top:12px} summary{cursor:pointer;font-weight:600;margin-bottom:6p
   </nav>
 </div></header>
 <main>
+  <section class="card" id="aggregate" hidden>
+    <div class="card-head"><h2>按基线汇总</h2><label>中间航点数 <select id="aggregate-count">
+      <option value="all">全部</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+    </select></label></div>
+    <p class="chart-note">通过次数以计划数为分母。规划时间采用墙钟。失败的规划按拒绝或取消时刻计时。跟踪节省与效率仅用两次均通过且条件匹配的配对。</p>
+    <div class="scroll"><table id="aggregate-table"></table></div>
+    <details id="batch-sources" hidden><summary>批次来源</summary>
+      <p class="chart-note">各批次使用同一套航点和场地设置，源码指纹随 PH 样条接入更新。跟踪差值按各批次内同航线、同基线的配对计算。</p>
+      <div class="scroll"><table id="source-table"></table></div>
+    </details>
+  </section>
   <div class="controls">
     <label>航线 <select id="route"></select></label>
     <label>基础轨迹 <select id="geometry"></select></label>
@@ -86,9 +97,9 @@ details{margin-top:12px} summary{cursor:pointer;font-weight:600;margin-bottom:6p
       <canvas id="delta" role="img" aria-label="逐段参考用时变化"></canvas>
     </section>
     <section class="card">
-      <h2>分段调整系数 α</h2>
-      <p class="chart-note">0 对应普通计时，1 对应该位置的完整 TOPPQuad 计时。相邻航点之间五次平滑过渡。</p>
-      <canvas id="alpha" role="img" aria-label="分段调整系数随路径进度变化"></canvas>
+      <h2>计时混合比例 α</h2>
+      <p class="chart-note" id="alpha-note"></p>
+      <canvas id="alpha" role="img" aria-label="计时混合比例随路径进度变化"></canvas>
     </section>
   </div>
   <section class="card" style="margin-top:14px">
@@ -110,7 +121,7 @@ details{margin-top:12px} summary{cursor:pointer;font-weight:600;margin-bottom:6p
   </div>
   <section class="card" id="comparisons" aria-labelledby="comparison-title" style="margin-top:14px">
     <div class="card-head"><h2 id="comparison-title">各基线的配对对照</h2></div>
-    <p class="chart-note">规划采用墙钟时间，运行采用 AirSim 实测跟踪用时，含终点停稳。</p>
+    <p class="chart-note">规划采用墙钟时间，运行采用 AirSim 实测跟踪用时。终点按各飞行记录的冻结规则判定。</p>
     <p class="chart-note">减少时间以同航线基线为参照。运行降幅为减少时间 ÷ 基线运行时间，优化效率为减少时间 ÷ 新增规划时间。两组均通过且条件匹配时计算。</p>
     <div id="comparison-tables"></div>
   </section>

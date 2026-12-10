@@ -9,7 +9,8 @@ from time import perf_counter
 import numpy as np
 
 from fast_panel import configuration
-from fast_reference import decode, nominal_command_bounds, ordinary_plan, retimed, select_segment_timing, solve_blocks, validate_timing
+from fast_reference import (decode, nominal_command_bounds, nominal_command_limits, ordinary_plan, retimed,
+                            select_segment_timing, solve_blocks, validate_timing)
 from segment_retiming import SegmentTimeMap
 
 
@@ -26,10 +27,9 @@ def compare_route(route_name, route, geometry, dynamics_model):
     solve_s = perf_counter() - started
 
     spec = base["route"]
-    limits = spec["command_limits"]
     options = spec["retiming"]
-    nominal_limits = [limits["max_speed_mps"] * options["nominal_speed_fraction"],
-                      limits["max_slew_mps2"] * options["nominal_slew_fraction"]]
+    diagnostic_spec = dict(spec, retiming=dict(options, nominal_speed_fraction=.74, nominal_slew_fraction=.86))
+    nominal_limits = nominal_command_limits(diagnostic_spec)
     variants = {
         basis: dict(base, route=dict(spec, retiming=dict(options, nominal_bound_basis=basis)))
         for basis in BASIS
@@ -78,6 +78,9 @@ def write_result(path, results):
 
 def main():
     routes = json.loads((ROOT / "configs/small_field_routes.json").read_text(encoding="utf-8"))
+    if not routes:
+        field = json.loads((ROOT / "configs/small_field.json").read_text(encoding="utf-8"))
+        routes = {"default": {"waypoints": field["waypoints"]}}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-from", type=Path, required=True, help="Existing validation.json with a recorded dynamics_model")
     parser.add_argument("--output", type=Path, required=True)

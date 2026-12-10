@@ -80,6 +80,18 @@ def _conversion(degree, factors):
 _CONVERSIONS = {degree: _conversion(degree, factors) for degree, factors in _FACTORS.items()}
 
 
+def derivative_control_rows(bernstein):
+    """Convert quadratic or cubic Bernstein coefficient rows to MINVO."""
+    degree = bernstein.shape[-2] - 1
+    if degree == 2:
+        # On [-1, 1], the weights are 3/8 (x ± 1/sqrt(3))² and 3/4 (1-x²).
+        offset = 1 / np.sqrt(3.)
+        low, high = .375 * (1 - offset)**2, .375 * (1 + offset)**2
+        to_bernstein = np.array([[high, 0., low], [-.25, 1.5, -.25], [low, 0., high]])
+        return np.linalg.solve(to_bernstein, bernstein)
+    return _CONVERSIONS[degree][1] @ bernstein
+
+
 def control_norm_bound(leaves):
     """Bound the norm from the Bernstein controls of equally subdivided leaves."""
     degree = len(leaves[0]) - 1
