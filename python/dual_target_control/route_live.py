@@ -21,10 +21,7 @@ class RouteLiveRuntime(LiveCurveRuntime):
     def _decode_reference(self,plan,factor):
         limits=plan['route'].get('command_limits',dict(max_speed_mps=6.,max_slew_mps2=6.))
         if abs(limits['max_speed_mps']-self.cfg.max_speed)>1e-9 or abs(limits['max_slew_mps2']-self.cfg.max_acceleration)>1e-9:raise ValueError('速度/加速度上限变化，请重新生成多点方案')
-        if 'timed_segments' in plan:
-            from fast_reference import decode
-            return decode(plan)
-        return decode_route(plan,factor)
+        return decode_route(plan)
     def _curve(self):return self.live_curve if self.live_curve is not None else self.preview_curve
 
     def _target_queue(self):
@@ -60,7 +57,7 @@ class RouteLiveRuntime(LiveCurveRuntime):
     def _preview(self):
         plan=self.config.get('curve_experiment',{}).get('plan')
         if not plan or 'route' not in plan:return
-        self.preview_curve=decode_route(plan,self.config['curve_experiment']['time_scale']);self.route_index=0
+        self.preview_curve=decode_route(plan);self.route_index=0
         if not self._active:self.live_curve=None
         if self.mode=='airsim' and self._client is not None:
             state=self._client.getMultirotorState(vehicle_name=self.vehicle_name)

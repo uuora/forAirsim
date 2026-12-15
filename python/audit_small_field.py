@@ -3,14 +3,18 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from runpy import run_path
 
 import numpy as np
+
+from dual_target_control.dynamics import generic_quadx_model
 
 from dual_target_control.simulator import SMALL_FIELD_PAWN_KEY
 from dual_target_control.small_field import (BODY_PROTOCOL_REVISION, COLLISION_PROTOCOL_REVISION,
                                               POINT_PROTOCOL_REVISION, centered_vehicle_bounds, expected_dynamics,
-                                              flight_metrics, reference_checks, scaled_vehicle_bounds, total_tilt_deg)
-from fast_reference import decode
+                                              flight_metrics, reference_checks, scaled_vehicle_bounds,
+                                              start_tangent_yaw, total_tilt_deg)
+from dual_target_control.route_curve import decode_route
 
 
 def read(path):
@@ -31,7 +35,7 @@ def audit_trial(directory):
     if not states:
         return received
 
-    curve = decode(manifest["plan"])
+    curve = decode_route(manifest["plan"])
     reference = reference_checks(curve)
     fault_path = directory / "tracking_fault.json"
     fault = read(fault_path) if fault_path.is_file() else None
@@ -49,14 +53,23 @@ def audit_trial(directory):
     n = rules["preparation"]["samples"]
     terminal_preparation = settling[-n:]
     limits = [rules["preparation"][key] for key in ("position_m", "speed_mps", "yaw_rad")]
+    alignment = manifest["conditions"].get("preparation", {}).get("align_start_heading", False)
+    target_yaw = start_tangent_yaw(curve) if alignment else 0.
+    preparation_yaw_errors = np.abs(
+        (np.asarray([row["yaw_rad"] for row in terminal_preparation]) - target_yaw + np.pi) % (2*np.pi) - np.pi)
     first = states[0]
     actual_start = np.asarray(first["position_zup_m"])
     position_ned = (actual_start * [1, 1, -1]).tolist()
     starting_errors = [np.linalg.norm(actual_start - rules["start"]),
-                       np.linalg.norm(first["velocity_zup_mps"]), abs(first["yaw_rad"])]
+                       np.linalg.norm(first["velocity_zup_mps"]),
+                       abs((first["yaw_rad"] - target_yaw + np.pi) % (2*np.pi) - np.pi)]
     stamps = [row["sim_timestamp_ns"] for row in terminal_preparation if "sim_timestamp_ns" in row]
     spacing = np.diff(stamps) * 1e-9
     stage_order = ["MOVING_TO_START_ARRIVED", "PLANNING_STARTED", "REFERENCE_READY", "SETTLING_ARRIVED", "REFERENCE_STARTED"]
+    if manifest["plan"].get("baseline"):
+        stage_order = ["REFERENCE_READY", "SETTLING_ARRIVED", "REFERENCE_STARTED"]
+    if alignment:
+        stage_order.insert(stage_order.index("SETTLING_ARRIVED"), "SETTLING_STARTED")
     recorded = summary["metrics"] or {}
     snapshots = directory / "curve_source"
     settings = manifest["conditions"].get("loaded_settings", {})
@@ -74,6 +87,7 @@ def audit_trial(directory):
                          and len(stamps) == n and 0 <= (clock[0]-stamps[-1])*1e-9 <= rules["max_sample_gap_s"]
                          and np.all((spacing > 0.) & (spacing <= rules["max_sample_gap_s"]))
                          and np.all(np.asarray([row["errors"] for row in terminal_preparation]) <= limits)
+                         and np.all(preparation_yaw_errors <= limits[2])
                          and np.all(np.asarray(starting_errors) <= limits)),
         recorded_tilt=bool(np.allclose([state["tilt_deg"] for state in states],
                                        [total_tilt_deg(state["orientation_ned_xyzw"]) for state in states], atol=1e-8, rtol=0.)),
@@ -90,6 +104,54 @@ def audit_trial(directory):
         recording_disabled=settings.get("Recording", {}).get("Enabled") is False
                            and summary["config"]["airsim"]["aim_camera"] is False,
     )
+    if alignment:
+        start = next((event for event in preparation["events"] if event["stage"] == "SETTLING_STARTED"), {})
+        # Initially, yaw commands must move toward the same heading used for
+        # preparation, within the existing per-sample yaw slew.
+        reference_velocity = curve.sample(np.minimum(time, curve.duration_s), derivative=1)
+        launch = np.logical_and.accumulate(np.linalg.norm(reference_velocity[:, :2], axis=1) <= .2)
+        yaw_errors = (target_yaw - yaw + np.pi) % (2*np.pi) - np.pi
+        expected_step = np.clip(yaw_errors[:-1], -np.deg2rad(yaw_limits), np.deg2rad(yaw_limits))
+        actual_step = (np.diff(yaw) + np.pi) % (2*np.pi) - np.pi
+        checks["start_heading"] = bool(
+            np.isclose(start.get("target_yaw_rad", np.nan), target_yaw, atol=1e-9, rtol=0.)
+            and np.allclose(actual_step[launch], expected_step[launch], atol=1e-9, rtol=0.))
+    timing = manifest["plan"].get("toppquad")
+    if timing is not None:
+        checks["toppquad_model"] = bool(
+            timing["solved"] and expected_dynamics(dynamics)
+            and timing["dynamics_model"] == generic_quadx_model(dynamics)
+        )
+    if manifest["plan"].get("baseline"):
+        experiment = manifest["plan"]["baseline"]["experiment_id"]
+        checks["baseline_selection"] = (
+            summary["config"]["curve_experiment"]["baseline_experiment_id"]
+            == manifest["conditions"]["curve_experiment"]["baseline_experiment_id"] == experiment)
+        checks["sample_magnitudes"] = all(
+            np.allclose([row[key] for row in states], np.linalg.norm(vectors, axis=1), atol=1e-9, rtol=0.)
+            for key, vectors in [
+                ("speed_mps", [row["velocity_zup_mps"] for row in states]),
+                ("acceleration_mps2", [row["acceleration_zup_mps2"] for row in states]),
+                ("position_error_m", reference_positions - np.asarray([row["position_zup_m"] for row in states])),
+            ])
+    gains = manifest["conditions"].get("geometric_tracking")
+    if gains:
+        track = run_path(str(snapshots / "geometric_control.py"))["track_zup"]
+        references = [curve.sample(np.minimum(time, curve.duration_s), order) for order in (0, 1, 2)]
+        speed_end = time > curve.duration_s
+        references[1][speed_end] = references[2][speed_end] = 0.
+        checks["geometric_commands"] = len(commands) == len(states) and all(
+            np.allclose(
+                cmd["geometric"]["rpc_roll_pitch_yaw_throttle"],
+                track(
+                    row["position_zup_m"], row["velocity_zup_mps"], row["orientation_ned_xyzw"],
+                    dict(p=references[0][i], v=references[1][i], a=references[2][i]),
+                    np.deg2rad(cmd["yaw_command_deg"]), gains,
+                )["rpc_roll_pitch_yaw_throttle"],
+                rtol=0., atol=1e-8,
+            )
+            for i, (row, cmd) in enumerate(zip(states, commands))
+        )
     if body_geometry:
         frozen_field = snapshots / "small_field.json"
         field_snapshot = read(frozen_field) if frozen_field.is_file() else {}

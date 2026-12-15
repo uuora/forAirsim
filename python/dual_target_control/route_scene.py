@@ -147,7 +147,9 @@ class RouteScene:
     def marker(self,painter,m):
         v=self.v;q=v.project(m['position']);kind=m['kind'];state=m['state'];targets=v.snapshot.get('targets') or []
         current=bool(targets) and kind!='start' and np.allclose(targets[0],m['position'],atol=1e-6)
-        c=QColor(self.p['start'] if kind=='start' else self.p['goal'] if kind=='goal' else self.p['via'] if state=='visited' else self.p['muted'])
+        baseline = v.config.get('curve_experiment', {}).get('baseline_experiment_id')
+        goal_color = self.p['current'] if baseline else self.p['goal']
+        c=QColor(self.p['start'] if kind=='start' else goal_color if kind=='goal' else self.p['via'] if state=='visited' else self.p['muted'])
         glow=QRadialGradient(q,18);glow.setColorAt(0,alpha(c,50));glow.setColorAt(1,alpha(c,0))
         painter.setPen(Qt.NoPen);painter.setBrush(glow);painter.drawEllipse(q,18,18)
         if current:
@@ -202,7 +204,8 @@ class RouteScene:
         painter.setFont(QFont('Microsoft YaHei',8));x=19;spacing=min(114,(v.width()-30)/6)
         goal_label='当前/下一点' if v.config.get('online') else 'E 终点'
         via_label='W 经过点' if v.config.get('online') else 'W 已经过'
-        for color,label,style in [(self.p['start'],'S 起点','square'),(self.p['via'],via_label,'dot'),(self.p['goal'],goal_label,'diamond'),(self.p['reference'],'参考','dash'),(self.p['actual'],'实测','line'),('#ec9840','机头','line')]:
+        goal_color = self.p['current'] if v.config.get('curve_experiment', {}).get('baseline_experiment_id') else self.p['goal']
+        for color,label,style in [(self.p['start'],'S 起点','square'),(self.p['via'],via_label,'dot'),(goal_color,goal_label,'diamond'),(self.p['reference'],'参考','dash'),(self.p['actual'],'实测','line'),('#ec9840','机头','line')]:
             y=v.height()-16;painter.setPen(v._pen(QColor(color),2.,Qt.DashLine if style=='dash' else Qt.SolidLine));painter.setBrush(QColor(color))
             if style=='square':painter.drawRect(QRectF(x,y-4,6,6))
             elif style=='dot':painter.drawEllipse(QPointF(x+3,y-1),3,3)

@@ -247,15 +247,19 @@ class OverviewStream:
     def _draw_route_landmarks(self,client,airsim,state,ned,shared):
         from .route_milestones import glyph_lines
         markers=state.get('route_markers') or []
-        small_markers = bool(state.get('config', self.config).get('ue_visualization'))
+        config = state.get('config', self.config)
+        small_markers = bool(config.get('ue_visualization'))
+        baseline = config.get('curve_experiment', {}).get('baseline_experiment_id')
         goal_scale = .55 if small_markers else 1.
         visited=[];strings=[];positions=[]
         for marker in markers:
-            if marker['kind']=='via' and marker['state']!='visited':continue
+            if marker['kind']=='via' and marker['state']!='visited' and not baseline:continue
             point=marker['position']
             if marker['kind']=='via':visited.append(point)
             else:
                 color=[.02,.65,.65,1.] if marker['kind']=='start' else [1.,.55,.05,1.]
+                if baseline and marker['kind']=='goal':
+                    color = [1., .14, .13, 1.]
                 points = glyph_lines(marker, goal_scale)
                 if marker['kind'] == 'start' and 'launch' in state.get('config', self.config).get('small_field', {}):
                     points = [[x, y, h + .012] for x, y, h in points]

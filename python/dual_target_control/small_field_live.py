@@ -1,7 +1,7 @@
 """Real-time tracking acceptance for the small AirSim field."""
 from bisect import bisect_left
 import json
-from math import ceil
+from math import ceil, hypot
 from operator import itemgetter
 from pathlib import Path
 import time
@@ -9,10 +9,13 @@ import time
 import numpy as np
 
 from .prepared_route_live import PreparedRouteRuntime
+from .dynamics import generic_quadx_model
+from .geometric_control import track_zup
 from .runtime import wrap_angle
 from .simulator import ROOT, SMALL_FIELD_PAWN_KEY, small_field_pawn_assets
 from .small_field import (COLLISION_PROTOCOL_REVISION, centered_vehicle_bounds, expected_dynamics,
-                          flight_metrics, inside_field, reference_checks, target_distance, terminal_hold, total_tilt_deg)
+                          flight_metrics, inside_field, reference_checks, start_tangent_yaw,
+                          target_distance, terminal_hold, total_tilt_deg)
 
 
 class SmallFieldRuntime(PreparedRouteRuntime):
@@ -21,9 +24,12 @@ class SmallFieldRuntime(PreparedRouteRuntime):
     additional_source_paths = PreparedRouteRuntime.additional_source_paths + [
         Path(__file__), Path(__file__).with_name("small_field.py"), ROOT / "configs/small_field.json",
         ROOT / "python/fast_panel.py", ROOT / "configs/small_field_airsim_settings.json",
-        ROOT / "python/ph_original_toppquad.py",
         ROOT / "scripts/unreal/build_drone_control_overview.py",
         ROOT / "scripts/unreal/build_small_field_visuals.py",
+        ROOT / "python/trajectory_research/baselines.py", ROOT / "python/trajectory_research/spatial_ph.py",
+        ROOT / "python/trajectory_research/toppquad.py", Path(__file__).with_name("dynamics.py"),
+        ROOT / "configs/baseline_experiments.json",
+        Path(__file__).with_name("geometric_control.py"),
     ]
 
     @property
@@ -32,13 +38,28 @@ class SmallFieldRuntime(PreparedRouteRuntime):
 
     def _connect(self):
         super()._connect()
-        settings = json.loads(self._client.getSettingsString())
-        vehicle = settings.get("Vehicles", {}).get(self.vehicle_name, {})
-        if vehicle.get("VehicleType") != "SimpleFlight" or settings.get("Recording", {}).get("Enabled") is not False:
-            raise RuntimeError("本实验要求 SimpleFlight 并关闭自动录制")
-        if not expected_dynamics(self._dynamics):
-            raise RuntimeError("AirSim 实际动力回执与小场地配置不符")
-        self._verify_collision_body(settings, vehicle)
+        try:
+            settings = json.loads(self._client.getSettingsString())
+            vehicle = settings.get("Vehicles", {}).get(self.vehicle_name, {})
+            if vehicle.get("VehicleType") != "SimpleFlight" or settings.get("Recording", {}).get("Enabled") is not False:
+                raise RuntimeError("本实验要求 SimpleFlight 并关闭自动录制")
+            if not expected_dynamics(self._dynamics):
+                raise RuntimeError("AirSim 实际动力回执与小场地配置不符")
+            self._verify_collision_body(settings, vehicle)
+        except Exception:
+            self._publish(connected=False)
+            raise
+
+    def start(self):
+        self._publish(flight_start_pending=True)
+        super().start()
+
+    def _handle(self, command, value):
+        try:
+            super()._handle(command, value)
+        finally:
+            if command == "start":
+                self._publish(flight_start_pending=False)
 
     def _verify_collision_body(self, settings, vehicle):
         recipe = small_field_pawn_assets(self.config)
@@ -100,6 +121,8 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         return super()._position_zup(ned_position) - self._local_ground_origin_zup
 
     def _start(self):
+        if not self.config.get("curve_experiment", {}).get("plan"):
+            raise RuntimeError("请先接入参考轨迹。")
         if self._active or self._flight_owned:
             return
         if self.mode == 'airsim':
@@ -124,6 +147,9 @@ class SmallFieldRuntime(PreparedRouteRuntime):
                 self._client = self._lifecycle = self._process = None
                 self._observer_initialized_pid = None
                 super()._handle('simulator', None)
+            timing = self.config["curve_experiment"]["plan"].get("toppquad")
+            if timing is not None and timing["dynamics_model"] != generic_quadx_model(self._dynamics):
+                raise RuntimeError("当前 AirSim 动力参数已变化，请重新计算 TOPPQuad。")
             self._wait_for_ground_start()
         super()._start()
 
@@ -157,6 +183,10 @@ class SmallFieldRuntime(PreparedRouteRuntime):
     def _begin_run(self):
         self.tracking_fault = None
         super()._begin_run()
+        self._start_yaw_target = None
+        if self.config["preparation"].get("align_start_heading"):
+            self._start_yaw_target = start_tangent_yaw(self.live_curve)
+        self._holding_start_heading = self._start_yaw_target is not None
         (self._run_dir / 'vehicle_geometry.json').write_text(
             json.dumps(self._collision_receipt, ensure_ascii=False, indent=2), encoding='utf-8')
         (self._run_dir / 'field_frame.json').write_text(json.dumps(dict(
@@ -170,12 +200,35 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         x, y, _ = self.rules["launch"]
         return np.array([x, y, height])
 
+    def _rise(self, height):
+        super()._rise(height, yaw_target=self._start_yaw_target)
+
     def _decode_reference(self, plan, factor):
         curve = super()._decode_reference(plan, factor)
         checks = reference_checks(curve)
         if not checks["passed"]:
             raise ValueError("冻结参考超出速度、加速度、边界或终速要求")
         return curve
+
+    def _tracking_command(self, p, v, q, qv, qa, observed, sample):
+        gains = self.config.get("geometric_tracking")
+        if not gains or self.mode != "airsim":
+            return super()._tracking_command(p, v, q, qv, qa, observed, sample)
+        reference = dict(p=p, v=np.zeros(3), a=np.zeros(3)) if self._paused else dict(p=q, v=qv, a=qa)
+        result = track_zup(p, v, sample["orientation_ned_xyzw"], reference, self.live_yaw, gains)
+        future = self._client.moveByRollPitchYawThrottleAsync(
+            *result["rpc_roll_pitch_yaw_throttle"], self.config["airsim"]["command_duration"],
+            vehicle_name=self.vehicle_name,
+        )
+        self._watch_command(future)
+        return {"geometric": result}
+
+    def _desired_heading(self, p, reference_velocity):
+        if self._holding_start_heading:
+            if hypot(*reference_velocity[:2]) <= .2:
+                return self._start_yaw_target
+            self._holding_start_heading = False
+        return super()._desired_heading(p, reference_velocity)
 
     def _tracking_sample(self, p, v, yaw, stamp, observed):
         orientation = self._last_state.kinematics_estimated.orientation
@@ -191,8 +244,9 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         if self.live_previous_stamp is None:
             limits = self.rules["preparation"]
             preparation_gap = (stamp - self.preparation_rows[-1]["sim_timestamp_ns"]) * 1e-9
+            yaw_error = abs(wrap_angle(yaw - (self._start_yaw_target or 0.)))
             if (np.linalg.norm(p - self.rules["start"]) > limits["position_m"]
-                    or np.linalg.norm(v) > limits["speed_mps"] or abs(wrap_angle(yaw)) > limits["yaw_rad"]):
+                    or np.linalg.norm(v) > limits["speed_mps"] or yaw_error > limits["yaw_rad"]):
                 why = "参考起始样本未达到位置、速度和偏航准备容差"
             if not 0. <= preparation_gap <= self.rules["max_sample_gap_s"]:
                 why = f"准备结束到参考起始的实测采样间隔异常 {preparation_gap:.6f} s"

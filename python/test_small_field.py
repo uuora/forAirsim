@@ -3,18 +3,17 @@ import unittest
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from dual_target_control.small_field import (inside_field, ordered_waypoints, reference_checks,
+from dual_target_control.small_field import (inside_field, ordered_waypoints,
                                             target_distance, terminal_hold, total_tilt_deg)
 from dual_target_control.native_scene import NativeScene
-from fast_panel import ROOT, configuration, read
-from fast_reference import allowed_arms, decode, ordinary_plan
+from fast_panel import configuration
 
 
 class SmallFieldChecks(unittest.TestCase):
     def setUp(self):
-        config = configuration("pass", "hermite", "ordinary", small_field=True)
-        self.spec = config["curve_experiment"]["plan"]["route"]
-        self.rules = self.spec["small_field"]
+        config = configuration()
+        self.rules = config["small_field"]
+        self.spec = dict(policy="pass", waypoints=self.rules["waypoints"], small_field=self.rules)
         self.point_rules = dict(self.rules, terminal_hold_s=1., minimum_pass_speed_mps=.5)
         self.box_rules = {key: value for key, value in self.point_rules.items() if key != "target_distance_mode"}
 
@@ -142,78 +141,12 @@ class SmallFieldChecks(unittest.TestCase):
         self.assertAlmostEqual(total_tilt_deg([0., 0., s, c]), 0.)
         self.assertAlmostEqual(total_tilt_deg([s, 0., 0., c]), 16.)
 
-    def test_ordinary_reference_covers_all_continuous_polynomial_segments(self):
-        config = configuration("pass", "bezier", "ordinary", small_field=True)
-        spec = config["curve_experiment"]["plan"]["route"]
-        curve = decode(ordinary_plan(spec, "bezier"))
-        self.assertTrue(reference_checks(curve)["passed"])
-        self.assertEqual(self.rules["reference_speed_mps"], 1.6)
-        self.assertEqual(self.rules["reference_acceleration_mps2"], 1.5)
-        self.assertEqual(self.rules["max_tilt_deg"], 20.)
-        self.assertNotIn("terminal_timeout_s", self.rules)
-        self.assertNotIn("terminal_hold_s", self.rules)
-        self.assertNotIn("pass_speed_mps", spec)
-        self.assertNotIn("planning_pass_speed_mps", self.rules)
-        lower, upper = np.asarray(self.rules['bounds_zup_m'])
-        x, y = ((lower + upper) / 2.)[:2]
-        np.testing.assert_allclose(curve.sample(0.), [x, y, .5])
-        np.testing.assert_allclose(self.rules['launch'], [x, y, lower[2]])
-        for event in curve.waypoint_times[:-1]:
-            self.assertEqual(event["evaluation_time_s"], event["arrival_time_s"])
-
-    def test_small_field_requires_continuous_pass(self):
-        with self.assertRaisesRegex(ValueError, "仅支持连续过点"):
-            configuration("stop", "hermite", "ordinary", small_field=True)
-
-    def test_ph_spline_interpolates_frozen_routes_with_c2_joins_and_polynomial_speed(self):
-        self.assertEqual(allowed_arms("ph-quintic"), ("ordinary", "toppquad", "toppquad-original"))
-        self.assertEqual(allowed_arms("polynomial-min-time"), ())
-        presets = read(ROOT / "configs/small_field_routes.json")
-        presets["common"] = None
-        for name, preset in presets.items():
-            with self.subTest(route=name):
-                points = [*preset["waypoints"], preset["goal"]] if preset else None
-                config = configuration("pass", "ph-quintic", "ordinary", points)
-                spec = config["curve_experiment"]["plan"]["route"]
-                plan = ordinary_plan(spec, "ph-quintic")
-                curve = decode(plan)
-                receipt = plan["ph_interpolation"]
-                self.assertTrue(reference_checks(curve)["passed"])
-                for i, segment in enumerate(curve.segments):
-                    self.assertEqual(segment.degree, 5)
-                    np.testing.assert_allclose(segment.evaluate(0.), [spec["start"], *spec["waypoints"]][i], atol=1e-8)
-                    np.testing.assert_allclose(segment.evaluate(1.), spec["waypoints"][i], atol=1e-8)
-                    if i:
-                        for order in (1, 2):
-                            np.testing.assert_allclose(
-                                curve.segments[i - 1].evaluate(1., order, wrt="time"),
-                                segment.evaluate(0., order, wrt="time"), atol=1e-10)
-                    u = np.linspace(0., 1., 41)
-                    coefficient = np.asarray(receipt["quaternion_power_coefficients"][i])
-                    quaternion = np.polynomial.polynomial.polyval(u, coefficient).T
-                    speed = np.sum(quaternion**2, axis=1)
-                    np.testing.assert_allclose(np.linalg.norm(segment.evaluate(u, 1, wrt="time"), axis=1),
-                                               speed, atol=1e-10)
-                    self.assertGreaterEqual(receipt["segment_arc_lengths_m"][i] + 1e-8,
-                                            np.linalg.norm(segment.evaluate(1.) - segment.evaluate(0.)))
-                for order in (1, 2):
-                    np.testing.assert_allclose(curve.sample([0., curve.duration_s], order), 0., atol=1e-10)
-
     def test_origin_roundoff_is_distinct_from_out_of_bounds(self):
         self.assertTrue(inside_field([-4.7e-10, -6.3e-14, .5], self.rules))
         self.assertFalse(inside_field([-2e-9, 0., .5], self.rules))
 
-    def test_custom_small_field_bspline_keeps_route_and_pass_rules(self):
-        points = [[4.5, 3.3, .8], [5.1, 3.0, .9], [6., 3.65, 1.1], [6.4, 4.75, .95]]
-        config = configuration("pass", "bspline", "ordinary", points=points, small_field=True)
-        spec = config["curve_experiment"]["plan"]["route"]
-        curve = decode(ordinary_plan(spec, "bspline"))
-        np.testing.assert_allclose(curve.sample([event["arrival_time_s"] for event in curve.waypoint_times]), points)
-        self.assertNotIn("minimum_pass_speed_mps", spec["small_field"])
-        self.assertTrue(reference_checks(curve)["passed"])
-
     def test_positive_field_matches_native_observer(self):
-        config = configuration("pass", "hermite", "ordinary", small_field=True)
+        config = configuration()
         self.assertEqual(config["small_field"]["bounds_zup_m"], [[0., 0., 0.], [8., 8., 2.5]])
         command = NativeScene(config, None)._field_bounds_command()
         self.assertTrue(command.endswith("SetFieldBounds 0.0 8.0 0.0 8.0 0.0 2.5"))

@@ -6,8 +6,10 @@ import numpy as np
 class RouteMilestones:
     def __init__(self,spec):
         self.spec=deepcopy(spec);self.contact={};self.events=[]
-        launch = spec.get('small_field', {}).get('launch', spec['start'])
-        self.markers=[dict(id='S',kind='start',position=launch,state='fixed')]
+        start = spec['start']
+        if not spec.get('baseline_experiment_id'):
+            start = spec.get('small_field', {}).get('launch', start)
+        self.markers=[dict(id='S',kind='start',position=start,state='fixed')]
         self.markers += [dict(id=f'W{i+1}',kind='via',position=p,state='pending') for i,p in enumerate(spec['waypoints'][:-1])]
         self.markers.append(dict(id='E',kind='goal',position=spec['waypoints'][-1],state='pending'))
 

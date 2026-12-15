@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 import numpy as np
 
-from segment_retiming import SegmentTimeMap
+from scipy.interpolate import BPoly
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,12 +109,13 @@ def segments(ordinary, adjusted):
     if profile:
         assert profile["mode"] == "segmented"
         assert np.allclose(profile["phase_knots_s"], ordinary_times, rtol=0, atol=1e-9)
-        solution, = adjusted["solver"]
-        phase_map = SegmentTimeMap(solution, profile["phase_knots_s"], profile["fractions"])
+        phase_map = BPoly.from_derivatives(profile["phase_knots_s"],
+                                           [[weight, 0., 0.] for weight in profile["fractions"]],
+                                           extrapolate=False)
     legs, curve = [], []
     for i, (old, new) in enumerate(zip(np.diff(ordinary_times), np.diff(adjusted_times))):
         phase = np.linspace(ordinary_times[i], ordinary_times[i+1], 41)
-        alpha = phase_map.blend(phase) if phase_map is not None else np.full(41, fraction)
+        alpha = phase_map(phase) if phase_map is not None else np.full(41, fraction)
         curve.extend([[i + k / 40, float(a)] for k, a in enumerate(alpha) if not i or k])
         legs.append(dict(segment=i+1, baseline_s=float(old), adjusted_s=float(new),
                          delta_s=float(new-old), delta_pct=float((new/old-1)*100),

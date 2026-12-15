@@ -1,73 +1,89 @@
-"""Qt5 control and timestamped playback for the forAirsim baseline and TOPPQuad."""
+"""Qt5 baseline selection, live tracking and timestamped flight playback."""
 import argparse
 from bisect import bisect_right
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
 from pathlib import Path
 import sys
 import time
-import uuid
 
+import numpy as np
 from PyQt5.QtCore import Qt,QTimer,QUrl
 from PyQt5.QtGui import QDesktopServices
 from PyQt5.QtWidgets import (QApplication,QComboBox,QHBoxLayout,QLabel,QLineEdit,QMainWindow,
                              QPushButton,QSlider,QVBoxLayout,QWidget)
 
 from dual_target_control.small_field_live import SmallFieldRuntime
+from dual_target_control.dynamics import generic_quadx_model
 from dual_target_control.small_field import centered_vehicle_bounds
 from dual_target_control.route_view import RouteFlightView
 from dual_target_control.ui import STATUS_LABELS
 from dual_target_control.simulator import ROOT, SMALL_FIELD_MAP
-from fast_reference import allowed_arms
-from prepared_route_planner import prepared_spec
+from trajectory_research.baselines import METHODS, build_plans
+from trajectory_research.toppquad import SUFFIX, retime_plan
 
 
-COMPARISON_ARMS = ("ordinary", "toppquad")
+EXPERIMENTS_PATH = ROOT / "configs/baseline_experiments.json"
+ROUTE_PRESETS_PATH = ROOT / "configs/small_field_routes.json"
+
+HISTORICAL_BASELINES = {
+    "quartic-bspline": "四次 B 样条",
+    "quartic-bspline-minsnap": "四次 B 样条 MinSnap",
+}
+
+
+HISTORICAL_GEOMETRIES = {
+    "hermite": "Hermite",
+    "bezier": "Bézier",
+    "bspline": "七次 B 样条",
+    "minimum-snap": "四次 B 样条 · 最小 snap",
+    "ph-quintic": "三维 C² 五次 PH 样条",
+    "alternating-peak": "交替峰值优化",
+    "polynomial-min-time": "分段多项式 · 最短时间规划",
+}
 
 
 def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
-def configuration(policy, geometry, arm, points=None, *, route_preset=None, small_field=True):
-    if policy != "pass" or not small_field:
-        raise ValueError("小场地实验仅支持连续过点")
-    if arm not in COMPARISON_ARMS or arm not in allowed_arms(geometry):
-        raise ValueError("该轨迹构造不支持所选计时方法")
+def load_experiments():
+    experiments = read(EXPERIMENTS_PATH)
+    start = read(ROOT / "configs/small_field.json")["start"]
+    routes = {
+        name: dict(label=route["label"], start=start, waypoints=[*route["waypoints"], route["goal"]], seed=None)
+        for name, route in read(ROUTE_PRESETS_PATH).items()
+    }
+    previous_routes = {name: dict(route, label=f"早期{route['label']}")
+                       for name, route in experiments["routes"].items()}
+    return dict(experiments, routes={**routes, **previous_routes})
 
-    preset = read(ROOT / "configs/fast_route.json")
+
+def configuration(points=None, start=None):
     field = read(ROOT / "configs/small_field.json")
     ue_visualization = field.pop("ue_visualization")
     field["vehicle_bounds_frd_m"] = centered_vehicle_bounds(field["vehicle_dimensions_m"])
     if points is not None:
         field["waypoints"] = points
+    if start is not None:
+        field["start"] = start
     limits = field["command_limits"]
-    task = dict(
-        policy=policy, seed=preset["seed"], small_field=field,
-        start=field["start"], points=field["waypoints"],
-        position_only_pass=True,
-        position_error_limit_m=None, tracking=preset["tracking"], retiming=preset["retiming"],
-        time_scale=1., max_speed=limits["max_speed_mps"], max_slew=limits["max_slew_mps2"],
-    )
-    spec = prepared_spec(**task)
     cfg = read(ROOT / "configs/dual_target_control.json")
     if os.environ.get("AIRSIM_RANDOM_TELEMETRY") == "1":
         cfg["rotor_telemetry"] = True
-    method = f"{geometry}_{arm}"
-    cfg["preparation"] = dict(task=task, method=method, protocol_revision=SmallFieldRuntime.protocol_revision)
-    if route_preset is not None:
-        cfg["preparation"]["route_preset"] = route_preset
-    cfg["curve_experiment"] = dict(
-        plan=dict(group_id=method, route=spec, planning_pending=True),
-        time_scale=task["time_scale"], auto_show_scene=True, execution_id=uuid.uuid4().hex,
-    )
+    cfg["preparation"] = dict(task={"start": field["start"], "points": field["waypoints"]},
+                              align_start_heading=True)
+    cfg["curve_experiment"] = {"auto_show_scene": True}
+    cfg["geometric_tracking"] = dict(kp=[2., 2., 3.], kv=[2.2, 2.2, 2.5], gravity=9.80665,
+                                     hover_throttle=.4, min_throttle=.08, max_throttle=.8,
+                                     max_acceleration=5., max_tilt_rad=math.radians(field["max_tilt_deg"]))
     lower, upper = field["bounds_zup_m"]
     cfg["small_field"] = field
     cfg["ue_visualization"] = ue_visualization
     cfg["control"].update(
-        max_speed=task["max_speed"], max_acceleration=task["max_slew"],
+        max_speed=limits["max_speed_mps"], max_acceleration=limits["max_slew_mps2"],
         x_min=lower[0], x_max=upper[0], y_min=lower[1], y_max=upper[1],
         height_min=lower[2], height_max=upper[2], margin=0.,
         arrival_radius=field["waypoint_radius_m"], target_distance_min=0., target_distance_max=0.,
@@ -86,58 +102,57 @@ def combo(items):
 
 
 class Panel(QMainWindow):
-    def __init__(self, route_presets, *, background=False):
+    def __init__(self, experiments):
         super().__init__()
-        self.route_presets = route_presets
+        self.route_presets = experiments["routes"]
+        self.seed = experiments["seed"]
+        self.plans = {}
+        self.base_plan = None
+        self.plan_error = ""
+        self.plan_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="toppquad")
+        self.plan_job = None
+        self.last_result_dir = None
         self.resize(1060, 760)
-        self.background = background
-        self.cfg = configuration("pass", "hermite", "ordinary")
-        self.cfg["curve_experiment"]["auto_show_scene"] = not background
-        self.common_points = self.cfg["small_field"]["waypoints"]
+        self.cfg = configuration()
         lower, upper = self.cfg["small_field"]["bounds_zup_m"]
         title = " × ".join(f"{hi-lo:g}" for lo, hi in zip(lower, upper)) + " m"
         self.setWindowTitle(f"AirSim 轨迹实验 · {title}")
         self.runtime = SmallFieldRuntime(self.cfg)
-        self.previous_dir=None
-        self.pending=None
-        self.suite=None
         self.replay=None
         self.feedback=""
         self.closing=False
-        self.verification_exit=0
         widget=QWidget();self.setCentralWidget(widget);layout=QVBoxLayout(widget)
         row=QHBoxLayout();layout.addLayout(row)
-        self.geometry = combo([
-            ("Hermite", "hermite"), ("Bézier", "bezier"), ("七次 B 样条", "bspline"),
-            ("四次 B 样条 · 最小 snap", "minimum-snap"),
-            ("三维 C² 五次 PH 样条", "ph-quintic"),
-            ("交替峰值优化", "alternating-peak"),
-        ])
-        self.arm = combo([
-            ("普通基线", "ordinary"), ("自动调整 TOPPQuad", "toppquad")
-        ])
-        for title, box in (("任务", QLabel("连续过点")), ("参考轨迹", self.geometry), ("计时", self.arm)):
-            row.addWidget(QLabel(title))
-            row.addWidget(box)
+        self.route_choice = combo([(route["label"], name) for name, route in self.route_presets.items()])
+        row.addWidget(self.route_choice)
+        self.method_choice = combo([(label, name) for name, label in METHODS.items()])
+        row.addWidget(self.method_choice)
+        self.timing_choice = combo([("基线计时", "baseline"), ("TOPPQuad", "toppquad")])
+        row.addWidget(self.timing_choice)
+        self.solve_button = QPushButton("计算 TOPPQuad")
+        self.solve_button.setEnabled(False)
+        self.solve_button.clicked.connect(self.solve_timing)
+        row.addWidget(self.solve_button)
         row.addStretch()
         self.launch=QPushButton("启动 / 连接 AirSim");row.addWidget(self.launch)
         self.launch.clicked.connect(self.launch_sim)
         show=QPushButton("显示 UE 场景");row.addWidget(show);show.clicked.connect(self.runtime.show_scene)
         task=self.cfg["preparation"]["task"]; edit=QHBoxLayout();layout.addLayout(edit)
-        self.route_choice = combo([("共用航线", None)] +
-                                  [(route["label"], name) for name, route in route_presets.items()])
-        edit.addWidget(self.route_choice)
-        self.route_choice.setVisible(bool(route_presets))
         self.start=QLineEdit(json.dumps(task["start"]));self.start.setMaximumWidth(150)
         self.points=QLineEdit(json.dumps(task["points"]))
         self.start.setReadOnly(True)
         self.points.setReadOnly(True)
-        edit.addWidget(QLabel("空中准备点 [X,Y,Z]"));edit.addWidget(self.start)
-        edit.addWidget(QLabel("有序航点（末项为终点，米）"));edit.addWidget(self.points)
+        edit.addWidget(QLabel("起点 S [X,Y,Z]"));edit.addWidget(self.start)
+        self.points_label = QLabel("航点 → 终点（米）")
+        edit.addWidget(self.points_label);edit.addWidget(self.points)
         self.start_button=QPushButton("开始所选飞行");edit.addWidget(self.start_button)
         self.stop_button=QPushButton("停止并降落");edit.addWidget(self.stop_button)
-        self.start_button.clicked.connect(self.fly);self.stop_button.clicked.connect(self.stop)
-        self.route_choice.currentIndexChanged.connect(self.apply_route_preset)
+        self.start_button.setEnabled(False)
+        self.start_button.clicked.connect(self.start_flight)
+        self.stop_button.clicked.connect(self.runtime.stop)
+        self.route_choice.currentIndexChanged.connect(self.apply_selection)
+        self.method_choice.currentIndexChanged.connect(self.apply_selection)
+        self.timing_choice.currentIndexChanged.connect(self.apply_selection)
         self.view=RouteFlightView(self.cfg);layout.addWidget(self.view,1)
         self.status=QLabel("待启动");self.status.setWordWrap(True);layout.addWidget(self.status)
         history=QHBoxLayout();layout.addLayout(history)
@@ -148,15 +163,93 @@ class Panel(QMainWindow):
         folder=QPushButton("打开数据");folder.clicked.connect(self.open_record);history.addWidget(folder)
         self.records.currentIndexChanged.connect(self.clear_replay)
         self.refresh_records()
+        self.apply_selection()
         self.timer=QTimer(self);self.timer.timeout.connect(self.tick);self.timer.start(50)
 
-    def apply_route_preset(self, index):
-        name = self.route_choice.itemData(index)
-        route = self.route_presets.get(name)
-        points = route["waypoints"] if route else self.common_points
-        if route and "goal" in route:
-            points = [*points, route["goal"]]
-        self.points.setText(json.dumps(points))
+    def apply_selection(self):
+        self.clear_replay()
+        name = self.route_choice.currentData()
+        route = self.route_presets[name]
+        self.start.setText(json.dumps(route["start"]))
+        points = json.dumps(route["waypoints"])
+        self.points.setText(points)
+        self.points.setToolTip(points)
+        self.points_label.setText(f"{len(route['waypoints']) - 1} 个航点 → 终点（米）")
+        self.cfg = configuration(route["waypoints"], route["start"])
+        section = self.cfg["curve_experiment"]
+        section["baseline_experiment_id"] = name
+        self.plan_error = ""
+        self.base_plan = None
+        self.feedback = ""
+        self.start_button.setEnabled(False)
+        try:
+            if name not in self.plans:
+                self.plans[name] = build_plans(self.cfg["small_field"], name, route.get("seed", self.seed),
+                                               require_feasible=False)
+            base = self.plans[name][self.method_choice.currentData()]
+            checks = base["baseline"]["reference_checks"]
+            if checks["passed"]:
+                self.base_plan = base
+                if self.timing_choice.currentData() == "baseline":
+                    section["plan"] = base
+            elif not checks["inside_field"]:
+                self.plan_error = "所选基线的参考轨迹超出场地，未通过预检。"
+            else:
+                self.plan_error = "所选基线的参考轨迹未通过速度、加速度或终速预检。"
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            self.plan_error = f"参考轨迹生成失败：{exc}"
+        self.runtime.configure(self.cfg)
+
+    def can_solve(self, snapshot):
+        return (not self.closing and not self.busy(snapshot) and self.plan_job is None
+                and self.replay is None and snapshot["connected"] and bool(snapshot.get("dynamics"))
+                and self.timing_choice.currentData() == "toppquad"
+                and self.base_plan is not None
+                and "plan" not in self.cfg["curve_experiment"])
+
+    def solve_timing(self):
+        snapshot = self.runtime.snapshot()
+        if not self.can_solve(snapshot):
+            return
+        self.plan_error = ""
+        self.feedback = "正在计算 TOPPQuad…"
+        self.plan_job = self.plan_executor.submit(retime_plan, self.base_plan, generic_quadx_model(snapshot["dynamics"]))
+        self.tick()
+
+    def collect_timing(self):
+        if self.plan_job is None or not self.plan_job.done():
+            return
+        job, self.plan_job = self.plan_job, None
+        if self.closing:
+            return
+        try:
+            plan = job.result()
+        except Exception as error:
+            self.plan_error = f"TOPPQuad 规划失败：{error}"
+            return
+        self.cfg["curve_experiment"]["plan"] = plan
+        self.runtime.configure(self.cfg)
+        receipt = plan["toppquad"]
+        duration = plan["waypoint_times"][-1]["arrival_time_s"]
+        self.feedback = (f"TOPPQuad 求解参考 {receipt['times_s'][-1]:.3f} s，"
+                         f"执行参考 {duration:.3f} s，规划 {receipt['planning_wall_s']:.2f} s")
+
+    def can_start(self, snapshot):
+        section = self.cfg["curve_experiment"]
+        applied = snapshot["config"]["curve_experiment"]
+        return (not self.closing and self.replay is None and bool(section.get("plan"))
+                and applied.get("plan") == section["plan"] and snapshot["connected"]
+                and not self.busy(snapshot))
+
+    @staticmethod
+    def busy(snapshot):
+        return (snapshot["running"] or snapshot.get("flight_start_pending", False)
+                or snapshot["status"] in {"BUILDING", "LAUNCHING", "CONNECTING", "CONFIGURING", "STARTING"})
+
+    def start_flight(self):
+        if self.can_start(self.runtime.snapshot()):
+            self.start_button.setEnabled(False)
+            self.runtime.start()
 
     def refresh_records(self):
         self.records.clear()
@@ -169,14 +262,25 @@ class Panel(QMainWindow):
                 continue
             accepted=r.get("metrics") or {}
             result="通过" if r.get("outcome")=="COMPLETED" and accepted.get("task_success") else "未通过"
-            geometry, arm = r["method"].rsplit("_", 1)
+            method_id = str(r.get("method") or "未知方法")
+            stamp = p.parent.name.removeprefix("dual_target_airsim_")
+            base_id = method_id.removesuffix(SUFFIX)
+            baseline_label = METHODS.get(base_id) or HISTORICAL_BASELINES.get(method_id)
+            if baseline_label:
+                if method_id.endswith(SUFFIX):
+                    baseline_label += " + TOPPQuad"
+                experiment = r["config"]["curve_experiment"]["baseline_experiment_id"]
+                route = self.route_presets.get(experiment, {})
+                self.records.addItem(f"{stamp}  {route.get('label', experiment)} / {baseline_label}  {result}",
+                                     str(p.parent))
+                continue
+            geometry, _, arm = method_id.rpartition("_")
+            if not geometry:
+                geometry, arm = arm, ""
             method = {"ordinary": "普通基线", "toppquad": "自动调整 TOPPQuad",
                       "toppquad-full": "完整 TOPPQuad", "toppquad-fixed": "TOPPQuad 固定比例",
                       "toppquad-original": "原版 TOPPQuad"}.get(arm, arm)
-            stamp = p.parent.name.removeprefix("dual_target_airsim_")
-            curve_label = self.geometry.itemText(self.geometry.findData(geometry))
-            if not curve_label:
-                curve_label = {"polynomial-min-time": "分段多项式 · 最短时间规划"}.get(geometry, geometry.title())
+            curve_label = HISTORICAL_GEOMETRIES.get(geometry, geometry.title())
             self.records.addItem(f"{stamp}  {curve_label} / {method}  {result}", str(p.parent))
 
     def clear_replay(self):
@@ -189,31 +293,12 @@ class Panel(QMainWindow):
         path=self.records.currentData() or str(ROOT/"logs")
         QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
-    def stop(self):
-        if self.suite is not None:self.suite["remaining"].clear()
-        self.runtime.stop()
-
     def launch_sim(self):
         self.clear_replay()
         self.runtime.start_simulator()
 
-    def fly(self):
-        snap=self.runtime.snapshot()
-        if self.pending or snap["running"] or not snap["connected"]:return
-        try:
-            cfg = configuration("pass", self.geometry.currentData(), self.arm.currentData(),
-                                points=json.loads(self.points.text()), route_preset=self.route_choice.currentData())
-        except (ValueError,TypeError) as exc:
-            self.feedback=str(exc)
-            return
-        self.clear_replay()
-        cfg["curve_experiment"]["auto_show_scene"] = not self.background
-        self.cfg=cfg;self.previous_dir=snap.get("run_dir")
-        self.pending=cfg["curve_experiment"]["execution_id"]
-        self.runtime.configure(cfg);self.runtime.start()
-
     def toggle_replay(self):
-        if self.pending or self.runtime.snapshot()["running"]:return
+        if self.busy(self.runtime.snapshot()):return
         if self.replay is not None:
             self.replay["playing"]=not self.replay["playing"]
             if self.slider.value()>=self.slider.maximum():self.slider.setValue(0)
@@ -242,21 +327,22 @@ class Panel(QMainWindow):
         if self.replay:self.replay["origin"]=time.monotonic()-self.replay["times"][i]
 
     def tick(self):
-        snap=self.runtime.snapshot(); running=snap["running"]
-        if self.pending and snap.get("execution_id")==self.pending:
-            directory=Path(snap.get("run_dir") or "."); ended=directory/"summary.json"
-            if not running and snap["status"] in ("STOPPED","ERROR") and ended.is_file() and str(directory)!=self.previous_dir:
-                report=read(ended)
-                if report["config"]["curve_experiment"]["execution_id"]==self.pending:
-                    self.pending=None;self.refresh_records()
-                    if self.suite is not None:self.record_trial(directory,report)
-            elif not running and snap["status"]=="ERROR" and (str(directory)==self.previous_dir or not ended.is_file()):
-                self.pending=None
-                if self.suite is not None:self.abort_suite(snap["message"])
-        busy=bool(self.pending or running or self.suite is not None)
-        for control in (self.geometry,self.arm,self.route_choice,self.start,self.points,self.launch,self.play,self.records):
-            control.setEnabled(not busy)
-        self.start_button.setEnabled(not busy and snap["connected"])
+        self.collect_timing()
+        snap=self.runtime.snapshot()
+        if snap.get("result_ready") and snap["run_dir"] and snap["run_dir"] != self.last_result_dir:
+            if (Path(snap["run_dir"]) / "summary.json").is_file():
+                self.last_result_dir = snap["run_dir"]
+                self.refresh_records()
+                self.records.setCurrentIndex(self.records.findData(self.last_result_dir))
+        busy = self.busy(snap) or self.plan_job is not None
+        self.launch.setEnabled(not busy)
+        self.route_choice.setEnabled(not busy)
+        self.method_choice.setEnabled(not busy)
+        self.timing_choice.setEnabled(not busy)
+        self.solve_button.setEnabled(self.can_solve(snap))
+        self.play.setEnabled(not busy)
+        self.stop_button.setEnabled(snap["running"] or snap.get("flight_start_pending", False))
+        self.start_button.setEnabled(self.can_start(snap))
         if self.replay is not None:
             rep=self.replay
             if rep["playing"]:
@@ -269,129 +355,50 @@ class Panel(QMainWindow):
             self.status.setText(f"实测回放　{rep['times'][i]:.2f} s　速度 {math.hypot(*s['velocity_zup_mps']):.2f} m/s")
         else:
             self.view.set_snapshot(snap)
-            self.status.setText(self.feedback or f"{STATUS_LABELS.get(snap['status'].lower(),snap['status'])}　{snap['message']}　速度 {math.hypot(*snap['velocity']):.2f} m/s")
-        if self.suite is not None and not self.pending and not running:
-            if snap["status"]=="ERROR" and not (snap["connected"] and self.suite["results"] and self.suite["results"][-1]["safe_landing"]):
-                self.abort_suite(snap["message"])
-            elif snap["connected"] and snap["status"] in ("READY","STOPPED","ERROR"):self.next_trial()
-
-    def begin_suite(self, jobs):
-        dest = ROOT / "reports" / ("small_field_pilot_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
-        dest.mkdir(parents=True)
-        field = configuration("pass", "hermite", "ordinary", points=json.loads(self.points.text()))["small_field"]
-        self.suite = dict(remaining=jobs.copy(), results=[], dir=dest, expected=len(jobs), small_field=field)
-        preset = self.route_choice.currentData()
-        if preset is not None:
-            self.suite["route_preset"] = preset
-        self.launch_sim()
-
-    def next_trial(self):
-        if not self.suite["remaining"]:
-            self.finish_suite()
-            return
-        _, geometry, arm = self.suite["remaining"].pop(0)
-        self.geometry.setCurrentIndex(self.geometry.findData(geometry))
-        self.arm.setCurrentIndex(self.arm.findData(arm))
-        self.fly()
-
-    def record_trial(self,directory,r):
-        s=self.suite;c=read(directory/"cleanup.json") if (directory/"cleanup.json").exists() else {}
-        safe=all(c.get(k) for k in ("landed","disarmed","api_control_released"))
-        s["results"].append(dict(method=r["method"],policy=r["config"]["preparation"]["task"]["policy"],outcome=r["outcome"],
-                                 passed=bool(r["outcome"]=="COMPLETED" and (r.get("metrics") or {}).get("task_success") and safe and r.get("sources_unchanged")),safe_landing=safe,
-                                 samples=r["samples"],run=str(directory),metrics=r.get("metrics"),error=r.get("error")))
-        if not safe:
-            self.abort_suite("未确认落地，已结束批次")
-        else:
-            self.save_suite()
-
-    def save_suite(self):
-        s=self.suite
-        (s["dir"]/"results.json").write_text(json.dumps({k:v for k,v in s.items() if k!="dir"},ensure_ascii=False,indent=2),encoding="utf8")
-
-    def abort_suite(self,message):
-        self.suite["error"]=message;self.finish_suite()
-
-    def finish_suite(self):
-        self.verification_exit=int(len(self.suite["results"])!=self.suite["expected"] or
-                                   not all(r["passed"] for r in self.suite["results"]))
-        self.save_suite()
-        from audit_small_field import audit_trial
-        audits = [audit_trial(Path(row["run"])) for row in self.suite["results"]]
-        passed = sum(row["passed"] for row in audits)
-        receipt = dict(requested=self.suite["expected"], passed=passed, flights=audits)
-        (self.suite["dir"] / "audit.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2),
-                                                     encoding="utf8")
-        if passed != self.suite["expected"]:
-            self.verification_exit = 1
-        if sys.stdout:print(self.suite["dir"],flush=True)
-        self.suite=None
-        QTimer.singleShot(300,self.close)
+            status = f"{STATUS_LABELS.get(snap['status'].lower(),snap['status'])}　{snap['message']}"
+            if snap["status"] == "RUNNING":
+                status += (f"　{snap['reference_elapsed_s']:.2f} s"
+                           f"　速度 {math.hypot(*snap['velocity']):.2f} m/s"
+                           f"　加速度 {snap.get('acceleration_mps2', 0.):.2f} m/s²"
+                           f"　位置误差 {snap.get('position_error_m', 0.):.3f} m")
+            self.status.setText(status if self.busy(snap) or snap["status"] in {"FAILED", "STOPPED"}
+                                else self.plan_error or self.feedback or status)
 
     def closeEvent(self,event):
         if not self.closing:
             self.closing=True;self.runtime.shutdown()
-        if not self.runtime.wait_closed(0):
+            self.plan_executor.shutdown(wait=False, cancel_futures=True)
+        if (self.plan_job is not None and not self.plan_job.done()) or not self.runtime.wait_closed(0):
             event.ignore();QTimer.singleShot(250,self.close);return
         self.timer.stop();event.accept()
-        if self.background:
-            QTimer.singleShot(0, QApplication.instance().quit)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    route_presets = read(ROOT / "configs/small_field_routes.json")
+    experiments = load_experiments()
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--background", action="store_true", help="Run a flight batch with the panel and UE viewport hidden")
     # Accept the flag used by prior small-field flight commands.
     parser.add_argument("--small-field", action="store_true", help=argparse.SUPPRESS)
-    action = parser.add_mutually_exclusive_group()
-    action.add_argument("--verify-flights", nargs="+", metavar="PASS/GEOMETRY/ARM")
-    action.add_argument("--replay", type=Path, metavar="RUN_DIRECTORY")
     route = parser.add_mutually_exclusive_group()
-    if route_presets:
-        route.add_argument("--route-preset", choices=tuple(route_presets), help="Load a small-field route")
+    route.add_argument("--replay", type=Path, metavar="RUN_DIRECTORY")
+    route.add_argument("--route-preset", choices=tuple(experiments["routes"]), help="Load a baseline experiment")
     parser.set_defaults(route_preset=None)
-    route.add_argument("--waypoints", type=json.loads, metavar="JSON", help="Ordered waypoints for --verify-flights")
     args = parser.parse_args()
-    if args.check and (args.verify_flights or args.replay):
-        parser.error("--check cannot start flights or playback")
-    if args.background and not args.verify_flights:
-        parser.error("--background requires --verify-flights")
-    if args.waypoints is not None and not args.verify_flights:
-        parser.error("--waypoints requires --verify-flights")
-    if args.route_preset and args.replay:
-        parser.error("--route-preset cannot be combined with --replay")
-    if args.verify_flights:
-        jobs = [selection.split("/") for selection in args.verify_flights]
-        for job in jobs:
-            if (len(job) != 3 or job[0] != "pass" or job[2] not in COMPARISON_ARMS
-                    or job[2] not in allowed_arms(job[1])):
-                parser.error("Invalid small-field flight selection")
-        try:
-            configuration("pass", "hermite", "ordinary", points=args.waypoints)
-        except (TypeError, ValueError) as exc:
-            parser.error(str(exc))
-    if args.check or args.background:
+    if args.check and args.replay:
+        parser.error("--check cannot start playback")
+    if args.check:
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     app = QApplication(sys.argv[:1])
-    panel = Panel(route_presets, background=args.background)
+    panel = Panel(experiments)
     if args.route_preset:
         panel.route_choice.setCurrentIndex(panel.route_choice.findData(args.route_preset))
-    if not args.background:
-        panel.show()
-    else:
-        app.setQuitOnLastWindowClosed(False)
+    panel.show()
     if args.check:
         assert not panel.runtime.snapshot()["connected"]
-        assert tuple(panel.arm.itemData(i) for i in range(panel.arm.count())) == COMPARISON_ARMS
-        assert panel.geometry.count() == 6
-        assert panel.route_choice.count() == 1 + len(route_presets)
+        assert not panel.start_button.isEnabled()
+        assert panel.route_choice.count() == len(experiments["routes"])
+        assert len(panel.plans[panel.route_choice.currentData()]) == len(METHODS)
         QTimer.singleShot(100, panel.close)
-    if args.verify_flights:
-        if args.waypoints is not None:
-            panel.points.setText(json.dumps(args.waypoints))
-        QTimer.singleShot(500, lambda: panel.begin_suite(jobs))
     if args.replay:
         index=panel.records.findData(str(args.replay.resolve()))
         if index<0:
@@ -400,8 +407,7 @@ def main():
             parser.error("所选目录不在本项目飞行记录中")
         panel.records.setCurrentIndex(index)
         QTimer.singleShot(150,panel.toggle_replay)
-    code=app.exec_()
-    return code or panel.verification_exit
+    return app.exec_()
 
 
 if __name__=="__main__":

@@ -25,13 +25,3 @@ def jerk_energy(segment):
     if not math.isfinite(energy) or energy < -1e-9:
         raise ValueError("squared-jerk integration exceeded numerical range")
     return max(0., energy)
-
-
-def _split_half(control):
-    level = control.copy()
-    left, right = [level[0].copy()], [level[-1].copy()]
-    while len(level) > 1:
-        level = .5 * level[:-1] + .5 * level[1:]
-        left.append(level[0].copy())
-        right.append(level[-1].copy())
-    return np.array(left), np.array(right[::-1])

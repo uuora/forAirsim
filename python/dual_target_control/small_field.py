@@ -12,6 +12,17 @@ BODY_PROTOCOL_REVISION = 18
 COLLISION_PROTOCOL_REVISION = 19
 
 
+def start_tangent_yaw(curve):
+    """Horizontal direction of the first motion, including zero-speed starts."""
+    for segment in curve.segments:
+        # On the right of u=0 the first nonzero horizontal power determines
+        # the direction of motion. Retiming preserves that limit.
+        for x, y in segment.coefficients[1:, :2]:
+            if math.hypot(x, y) > POSITION_ROUNDOFF_M:
+                return math.atan2(y, x)
+    return 0.0
+
+
 def centered_vehicle_bounds(dimensions_m):
     size = np.asarray(dimensions_m, dtype=float)
     if size.shape != (3,) or not np.isfinite(size).all() or np.any(size <= 0.):
@@ -86,14 +97,6 @@ def reference_checks(curve):
     return dict(passed=bool(passed), peak_speed_mps=float(peaks[0]), peak_acceleration_mps2=float(peaks[1]),
                 min_position_zup_m=min_pos.tolist(), max_position_zup_m=max_pos.tolist(),
                 inside_field=in_bounds, terminal_reference_at_rest=at_rest)
-
-
-def reference_clock_factor(spec, extrema, rules):
-    position_only = spec.get("waypoint_acceptance") == "position_only"
-    headroom = 1 - 1e-7 if position_only else .99
-    return max(0. if position_only else 1.,
-               extrema["peak_speed_mps"] / (headroom * rules["reference_speed_mps"]),
-               np.sqrt(extrema["peak_acceleration_mps2"] / (headroom * rules["reference_acceleration_mps2"])))
 
 
 def total_tilt_deg(quaternion_xyzw):

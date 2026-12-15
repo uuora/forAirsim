@@ -60,7 +60,7 @@ class LiveCurveRuntime(ControlRuntime):
         self._validate_reference_start(p0)
         sources=[Path(__file__),Path(__file__).with_name('runtime.py'),Path(__file__).with_name('simulator.py'),
                  Path(__file__).with_name('native_scene.py'),Path(__file__).with_name('overview.py'),
-                 ROOT/'python/trajectory_research/curves.py',ROOT/'python/trajectory_research/parameterizations.py',
+                 ROOT/'python/trajectory_research/curves.py',ROOT/'python/trajectory_research/curve_task.py',
                  ROOT/'python/velocity_command.py']
         sources+=getattr(self,'additional_source_paths',[])
         if self.config.get('rotor_telemetry'):
@@ -159,6 +159,21 @@ class LiveCurveRuntime(ControlRuntime):
         if observed<0 or observed>.1:raise RuntimeError('实时状态间隔异常：'+str(observed))
         return {}
 
+    def _tracking_command(self, p, v, q, qv, qa, observed, sample):
+        raw = qv + 2*(q-p) + .8*(qv-v) + self.acceleration_feedforward*qa
+        if self._paused:
+            raw = np.zeros(3)
+        command = limit_command(raw, self.live_previous_command, max(observed, .001),
+                                self.cfg.max_speed, self.cfg.max_acceleration)
+        self._send(command["limited"], math.degrees(self.live_yaw))
+        self.live_previous_command = np.asarray(command["limited"])
+        return command
+
+    def _desired_heading(self, p, reference_velocity):
+        direction = (reference_velocity if np.linalg.norm(reference_velocity[:2]) > .2
+                     else self.live_curve.sample(self.live_curve.duration_s) - p)
+        return math.atan2(direction[1], direction[0]) if np.linalg.norm(direction[:2]) > .05 else self.live_yaw
+
     def _tick(self,dt):
         begin=time.perf_counter();p,v,yaw,rpc=self._read_state()
         stamp=(int(self._last_state.timestamp) if self.mode=='airsim' else int((self._start_time+sum(s.get('step_s',0.) for s in self.live_states)+dt)*1e9))
@@ -176,14 +191,10 @@ class LiveCurveRuntime(ControlRuntime):
         t=self.live_elapsed;T=self.live_curve.duration_s;u=min(t,T)
         q,qv,qa=[self.live_curve.sample(u,derivative=d) for d in (0,1,2)]
         if t>T:qv=np.zeros(3);qa=np.zeros(3)
-        command_raw=qv+2*(q-p)+.8*(qv-v)+self.acceleration_feedforward*qa
-        if self._paused:command_raw=np.zeros(3)
-        command=limit_command(command_raw,self.live_previous_command,max(observed,.001),self.cfg.max_speed,self.cfg.max_acceleration)
-        direction=qv if np.linalg.norm(qv[:2])>.2 else self.live_curve.sample(T)-p
-        desired=math.atan2(direction[1],direction[0]) if np.linalg.norm(direction[:2])>.05 else self.live_yaw
+        desired = self._desired_heading(p, qv)
         self.live_yaw=wrap_angle(self.live_yaw+np.clip(wrap_angle(desired-self.live_yaw),
             -math.radians(self.cfg.max_yaw_rate_deg)*max(observed,.001),math.radians(self.cfg.max_yaw_rate_deg)*max(observed,.001)))
-        self._send(command['limited'],math.degrees(self.live_yaw));self.live_previous_command=np.array(command['limited'])
+        command = self._tracking_command(p, v, q, qv, qa, observed, extra)
         if self.mode=='demo':self._demo.step(command['limited'],math.degrees(self.live_yaw),min(dt,.1))
         if not self.live_states:self._markers(True)
         if self.mode=='airsim':
@@ -200,6 +211,8 @@ class LiveCurveRuntime(ControlRuntime):
         state=dict(sim_timestamp_ns=stamp,reference_elapsed_s=t,position_zup_m=p.tolist(),velocity_zup_mps=v.tolist(),
             reference_position_zup_m=q.tolist(),reference_velocity_zup_mps=qv.tolist(),acceleration_zup_mps2=acceleration,
             angular_velocity_body=rate,yaw_rad=float(yaw),step_s=dt,paused=self._paused,**extra)
+        state.update(speed_mps=math.hypot(*v), acceleration_mps2=math.hypot(*acceleration),
+                     position_error_m=math.hypot(*(p-q)))
         if not self.live_states:self.live_started_host_s=begin
         state['host_elapsed_s']=begin-self.live_started_host_s
         self.live_states.append(state);self.live_commands.append(dict(command,reference_elapsed_s=t,yaw_command_deg=math.degrees(self.live_yaw)))
@@ -207,7 +220,8 @@ class LiveCurveRuntime(ControlRuntime):
         self._trail.append(p.tolist());distance=float(np.linalg.norm(self._target_point()-p))
         self._publish(position=p.tolist(),velocity=v.tolist(),yaw=float(yaw),trail=list(self._trail),
             distance=distance,rpc_ms=rpc,loop_ms=(time.perf_counter()-begin)*1000,elapsed=begin-self._start_time,
-            reference_elapsed_s=t,yaw_error_deg=math.degrees(wrap_angle(desired-yaw)))
+            reference_elapsed_s=t,yaw_error_deg=math.degrees(wrap_angle(desired-yaw)),
+            acceleration_mps2=state['acceleration_mps2'],position_error_m=state['position_error_m'])
         self._aim_camera(p,self._target_point(),begin)
         self._advance_targets(t,p,v)
         self._finish_tracking(t,T,p,v)
@@ -251,16 +265,33 @@ class LiveCurveRuntime(ControlRuntime):
             airsim_reference_execution_calls=int(self.mode=='airsim' and bool(self.live_states)),airsim_search_calls=0,
             tracking_host_wall_s=(self.live_states[-1].get('host_elapsed_s') if self.live_states else None),
             scene_view={k:self.snapshot().get(k) for k in ('scene_status','scene_visible','scene_receipts','scene_message')},
-            scope='Real-time velocity/yaw control with original03 dynamics and lifecycle; not comparable to protocol12')
+            scope=('Real-time geometric attitude/collective tracking with SimpleFlight'
+                   if self.config.get('geometric_tracking')
+                   else 'Real-time velocity/yaw control with original03 dynamics and lifecycle'))
         (self._run_dir/'summary.json').write_text(json.dumps(json_value(summary),ensure_ascii=False,indent=2),encoding='utf-8')
         import csv
         with (self._run_dir/'states.csv').open('w',encoding='utf-8-sig',newline='') as stream:
             extra_columns = ['sim_timestamp_ns','orientation_x','orientation_y','orientation_z','orientation_w','tilt_deg'] if 'small_field' in self.config else []
-            w=csv.writer(stream);w.writerow(['t_s','px','py','pz','vx','vy','vz','qx','qy','qz','qvx','qvy','qvz','ax','ay','az','cmd_x','cmd_y','cmd_z','yaw_rad','yaw_command_deg','speed_clipped','slew_clipped','paused'] + extra_columns)
+            magnitudes = ['speed_mps','acceleration_mps2','position_error_m']
+            geometric = self.mode == 'airsim' and bool(self.config.get('geometric_tracking'))
+            command_columns = (['cmd_roll_rad','cmd_pitch_rad','cmd_yaw_rad','cmd_throttle',
+                                'cmd_tilt_rad','cmd_attitude_error_rad'] if geometric else
+                               ['cmd_x','cmd_y','cmd_z','speed_clipped','slew_clipped'])
+            w=csv.writer(stream)
+            w.writerow(['t_s','px','py','pz','vx','vy','vz','qx','qy','qz','qvx','qvy','qvz','ax','ay','az',
+                        *command_columns[:3], 'yaw_rad','yaw_command_deg', *command_columns[3:],
+                        'paused', *extra_columns, *magnitudes])
             for s,c in zip(self.live_states,self.live_commands):
                 extra_values = [s['sim_timestamp_ns'],*s['orientation_ned_xyzw'],s['tilt_deg']] if extra_columns else []
+                if geometric:
+                    g = c['geometric']
+                    command_values = [g[key] for key in ('roll','pitch','yaw','throttle','desired_tilt_rad','attitude_error_rad')]
+                else:
+                    command_values = [*c['limited'], c['speed_clipped'], c['slew_clipped']]
                 w.writerow([s['reference_elapsed_s'],*s['position_zup_m'],*s['velocity_zup_mps'],*s['reference_position_zup_m'],
-                    *s.get('reference_velocity_zup_mps',[None]*3),*s['acceleration_zup_mps2'],*c['limited'],s['yaw_rad'],c['yaw_command_deg'],c['speed_clipped'],c['slew_clipped'],s['paused'],*extra_values])
+                    *s.get('reference_velocity_zup_mps',[None]*3),*s['acceleration_zup_mps2'],*command_values[:3],
+                    s['yaw_rad'],c['yaw_command_deg'],*command_values[3:],s['paused'],*extra_values,
+                    *(s[key] for key in magnitudes)])
         manifest=json.loads((self._run_dir/'live_manifest.json').read_text(encoding='utf-8')) if (self._run_dir/'live_manifest.json').is_file() else {}
         summary['sources_unchanged']=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in manifest.get('source_sha256',{}).items())
         (self._run_dir/'summary.json').write_text(json.dumps(json_value(summary),ensure_ascii=False,indent=2),encoding='utf-8')

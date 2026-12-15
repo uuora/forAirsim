@@ -83,8 +83,10 @@ class RouteFlightView(FlightView):
         if markers:return markers
         task=self.config.get('preparation',{}).get('task')
         if not task:return []
-        launch = (self.config.get('small_field') or {}).get('launch', task['start'])
-        return [dict(id='S',kind='start',position=launch,state='fixed'),
+        start = task['start']
+        if not self.config.get('curve_experiment', {}).get('baseline_experiment_id'):
+            start = (self.config.get('small_field') or {}).get('launch', start)
+        return [dict(id='S',kind='start',position=start,state='fixed'),
             *[dict(id=f'W{i+1}',kind='via',position=p,state='pending') for i,p in enumerate(task['points'][:-1])],
             dict(id='E',kind='goal',position=task['points'][-1],state='pending')]
 
