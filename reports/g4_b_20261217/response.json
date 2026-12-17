@@ -1,0 +1,989 @@
+{
+  "parameters": {
+    "horizontal": {
+      "tau_s": 0.17431856687589298,
+      "delay_s": 0.01998939121860245,
+      "gain": 0.9755841987134771,
+      "bias_mps2": 0.011395576955176862,
+      "train_rmse_mps2": 0.1297785835869336
+    },
+    "vertical": {
+      "tau_s": 0.007259385416758239,
+      "delay_s": 0.01215161614555709,
+      "gain": 0.9663939631236689,
+      "bias_mps2": -0.11465402243172246,
+      "train_rmse_mps2": 0.11770182601082048
+    }
+  },
+  "training": {
+    "campaign": {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\campaign.json",
+      "sha256": "ac0699407b6940dc3462c9339c0c43d4851007dcee5c8aa412bcfea2af14375d"
+    },
+    "excluded": {
+      "not_passed": 27,
+      "held_out": 72
+    },
+    "flights": 141,
+    "samples": 89378,
+    "sources": [
+      {
+        "key": "random-3via-01/quintic-bspline/baseline",
+        "samples": 513,
+        "path": "logs\\dual_target_airsim_20261214_154548_970135\\trace.json",
+        "sha256": "2254357378cae237355736af69dc079090bfbccb46d8fc3a858aacc55d04317f"
+      },
+      {
+        "key": "random-3via-01/quintic-bspline/toppquad",
+        "samples": 432,
+        "path": "logs\\dual_target_airsim_20261214_154615_217403\\trace.json",
+        "sha256": "5fdbaf4a9816f3bedd272ed4b20936aabf4a7c32b96995bac1d111b40d6f6798"
+      },
+      {
+        "key": "random-3via-01/polynomial-minsnap/toppquad",
+        "samples": 443,
+        "path": "logs\\dual_target_airsim_20261214_154637_752065\\trace.json",
+        "sha256": "200e6c89070eb146a820434780a94ff73d72a2c25da60972885efba95702723c"
+      },
+      {
+        "key": "random-3via-01/spatial-quintic-ph/baseline",
+        "samples": 514,
+        "path": "logs\\dual_target_airsim_20261214_154714_082971\\trace.json",
+        "sha256": "0d524b9f8576559bf302fdb2e179fd04c51b6e693f57558683f1cf5e66272870"
+      },
+      {
+        "key": "random-3via-01/spatial-quintic-ph/toppquad",
+        "samples": 418,
+        "path": "logs\\dual_target_airsim_20261214_154736_456676\\trace.json",
+        "sha256": "520f2a2fdd30a1c24c7880b4460f8686f338671290e22e8ba6faaa211545ecf6"
+      },
+      {
+        "key": "random-3via-01/quintic-bspline-minsnap/toppquad",
+        "samples": 442,
+        "path": "logs\\dual_target_airsim_20261214_154757_097385\\trace.json",
+        "sha256": "566bdb90dfdb59a3b9f290ebe34c184586163fc270ecb00b51284147ec0fdecd"
+      },
+      {
+        "key": "random-3via-01/quintic-bspline-minsnap/baseline",
+        "samples": 516,
+        "path": "logs\\dual_target_airsim_20261214_155012_804533\\trace.json",
+        "sha256": "b977c761ce21cd78e2c7b7c5f88eb07c4451d1e4337b2d6161e9ef0068610556"
+      },
+      {
+        "key": "random-3via-03/quintic-bspline/baseline",
+        "samples": 536,
+        "path": "logs\\dual_target_airsim_20261214_155916_696098\\trace.json",
+        "sha256": "35f702cfed2acc073c73ce1d98bfd2edcc4f5097d08cf71b07f11df7592b6d91"
+      },
+      {
+        "key": "random-3via-03/quintic-bspline/toppquad",
+        "samples": 438,
+        "path": "logs\\dual_target_airsim_20261214_155939_825358\\trace.json",
+        "sha256": "3392a1d7664ddd947ba17ffe34d6379a85cfea1927904675a85d8ca3eb0533e1"
+      },
+      {
+        "key": "random-3via-03/polynomial-minsnap/toppquad",
+        "samples": 428,
+        "path": "logs\\dual_target_airsim_20261214_160002_328161\\trace.json",
+        "sha256": "c3ab43ce089f7c40ca8d0769980a30ad427acc595d9b965e4bbd290ddaf42251"
+      },
+      {
+        "key": "random-3via-03/spatial-quintic-ph/baseline",
+        "samples": 543,
+        "path": "logs\\dual_target_airsim_20261214_160040_456947\\trace.json",
+        "sha256": "74dc49b4d932909e619dd714b45a8c107175d7a19fefa8247a9bdde99ef657ce"
+      },
+      {
+        "key": "random-3via-03/spatial-quintic-ph/toppquad",
+        "samples": 422,
+        "path": "logs\\dual_target_airsim_20261214_160105_587848\\trace.json",
+        "sha256": "64a33e5ac12744529c6bff18bc0e43c0d1edf8e43743c6d5b8bff5faef7c89f8"
+      },
+      {
+        "key": "random-3via-03/quintic-bspline-minsnap/toppquad",
+        "samples": 427,
+        "path": "logs\\dual_target_airsim_20261214_160127_078794\\trace.json",
+        "sha256": "9e6d5b5fab7587c06117bee4fa5b3d4a813eb3fba90969560eff9e593c1fb16d"
+      },
+      {
+        "key": "random-3via-03/quintic-bspline-minsnap/baseline",
+        "samples": 537,
+        "path": "logs\\dual_target_airsim_20261214_160148_908267\\trace.json",
+        "sha256": "4916b38797bde9fa443dd7db88678d9c5dd7b037d6bd84bd88408e113dd61ee6"
+      },
+      {
+        "key": "random-3via-04/quintic-bspline/baseline",
+        "samples": 601,
+        "path": "logs\\dual_target_airsim_20261214_160306_338341\\trace.json",
+        "sha256": "345986c04324deeba77fe07825bd01d02d1a5d3590cac96eaf22b604b35d6e20"
+      },
+      {
+        "key": "random-3via-04/polynomial-minsnap/baseline",
+        "samples": 601,
+        "path": "logs\\dual_target_airsim_20261214_160330_819456\\trace.json",
+        "sha256": "9e8d3b6b4652dffaa9b7d29137ffc450eb075b456c043eb34dda23477055e4d1"
+      },
+      {
+        "key": "random-3via-04/polynomial-minsnap/toppquad",
+        "samples": 468,
+        "path": "logs\\dual_target_airsim_20261214_160355_310268\\trace.json",
+        "sha256": "8b56824d5ba4db3df74060657a2956db4247b7ceade5191a31013ab48d54eb2c"
+      },
+      {
+        "key": "random-3via-04/spatial-quintic-ph/toppquad",
+        "samples": 448,
+        "path": "logs\\dual_target_airsim_20261214_160418_054914\\trace.json",
+        "sha256": "38e48abfee7232f9010192d50f2c9ee8ad223b02629bd8c055dd0b7f72ba2dac"
+      },
+      {
+        "key": "random-3via-04/spatial-quintic-ph/baseline",
+        "samples": 599,
+        "path": "logs\\dual_target_airsim_20261214_160439_907769\\trace.json",
+        "sha256": "56b0ef44ae80c1abc8cbbaed6d96a255c8fa64c275ade23540b507e848133a26"
+      },
+      {
+        "key": "random-3via-04/quintic-bspline-minsnap/baseline",
+        "samples": 600,
+        "path": "logs\\dual_target_airsim_20261214_160504_264244\\trace.json",
+        "sha256": "d2561b3553f58bf0628355e41f5ba631866b0a3ed93611132916022622ad58bb"
+      },
+      {
+        "key": "random-3via-04/quintic-bspline-minsnap/toppquad",
+        "samples": 469,
+        "path": "logs\\dual_target_airsim_20261214_160536_080339\\trace.json",
+        "sha256": "8da68188841b9702412dcfcbf483928cd565eac79dbf24af9b146d7675b7893c"
+      },
+      {
+        "key": "random-3via-05/quintic-bspline/baseline",
+        "samples": 502,
+        "path": "logs\\dual_target_airsim_20261214_160654_780870\\trace.json",
+        "sha256": "c64c28585b2d7f73fd92d0f76f8a2a4972df0ee0b0f19a9846a4d26c9f4e023f"
+      },
+      {
+        "key": "random-3via-05/quintic-bspline/toppquad",
+        "samples": 411,
+        "path": "logs\\dual_target_airsim_20261214_160716_136077\\trace.json",
+        "sha256": "048ed7deaf954b5b1f4971cbb12932d7b64b7f4617166c5c97521678f457b643"
+      },
+      {
+        "key": "random-3via-05/polynomial-minsnap/toppquad",
+        "samples": 400,
+        "path": "logs\\dual_target_airsim_20261214_160735_894801\\trace.json",
+        "sha256": "e300098a0944805b4fb4fdb3e31c0965f53acbe7e2836ddb81ab9456072361b1"
+      },
+      {
+        "key": "random-3via-05/polynomial-minsnap/baseline",
+        "samples": 504,
+        "path": "logs\\dual_target_airsim_20261214_160756_365842\\trace.json",
+        "sha256": "671b2914bddd86e14415d2d036826babda3faac2ef4a3580ad71d9f521131957"
+      },
+      {
+        "key": "random-3via-05/spatial-quintic-ph/baseline",
+        "samples": 502,
+        "path": "logs\\dual_target_airsim_20261214_160817_723205\\trace.json",
+        "sha256": "a23b0c6874e7e7d1c75d96da99e54b29ae4b4ebf5d49d533d674c174f459bf28"
+      },
+      {
+        "key": "random-3via-05/spatial-quintic-ph/toppquad",
+        "samples": 380,
+        "path": "logs\\dual_target_airsim_20261214_160839_954980\\trace.json",
+        "sha256": "7c787fe2c1a4c345e2210f096669f23d6fdeebb05aec8543b2a450c70966954b"
+      },
+      {
+        "key": "random-3via-05/quintic-bspline-minsnap/toppquad",
+        "samples": 395,
+        "path": "logs\\dual_target_airsim_20261214_160859_403725\\trace.json",
+        "sha256": "29bf396140ad8668add34cd0327424c4ade9b794b84610011bbb6dfe5fea5bb2"
+      },
+      {
+        "key": "random-3via-05/quintic-bspline-minsnap/baseline",
+        "samples": 504,
+        "path": "logs\\dual_target_airsim_20261214_160918_898979\\trace.json",
+        "sha256": "c2aba32db9b8faf40123994f4f4fefbd1b473604042e46f591888637a2509aa1"
+      },
+      {
+        "key": "random-3via-06/quintic-bspline/toppquad",
+        "samples": 517,
+        "path": "logs\\dual_target_airsim_20261214_160953_779979\\trace.json",
+        "sha256": "949f0ff9d4ad8e526d37feac5cb1bc1a4077b545e7be7b835e7ed83b5b0f6603"
+      },
+      {
+        "key": "random-3via-06/quintic-bspline/baseline",
+        "samples": 743,
+        "path": "logs\\dual_target_airsim_20261214_161015_735726\\trace.json",
+        "sha256": "140e6c2ad4244e78a7e3b22d5b28882a6b5d3890b6c497646433d920c99d7ad4"
+      },
+      {
+        "key": "random-3via-06/spatial-quintic-ph/toppquad",
+        "samples": 483,
+        "path": "logs\\dual_target_airsim_20261214_161041_883772\\trace.json",
+        "sha256": "c3e26a7483e3b72034527edee8d5c8a103c713971ea92ee4654a535bb0dc611f"
+      },
+      {
+        "key": "random-3via-06/spatial-quintic-ph/baseline",
+        "samples": 743,
+        "path": "logs\\dual_target_airsim_20261214_161103_797794\\trace.json",
+        "sha256": "3ba36c50a4ead0ea0be77360c1a486ba4162224ea107d1d49c83b37a0894b547"
+      },
+      {
+        "key": "random-3via-08/quintic-bspline/toppquad",
+        "samples": 387,
+        "path": "logs\\dual_target_airsim_20261214_161548_752782\\trace.json",
+        "sha256": "429a0b2adf2e8bc5762e512aa950b9d9468e5e234871e310018421c0ded58cbd"
+      },
+      {
+        "key": "random-3via-08/quintic-bspline/baseline",
+        "samples": 478,
+        "path": "logs\\dual_target_airsim_20261214_161609_486877\\trace.json",
+        "sha256": "ba4218239639b608f3f38a4ed2c80dca64cb684a3fb0153c3ae52ad75d62b255"
+      },
+      {
+        "key": "random-3via-08/polynomial-minsnap/baseline",
+        "samples": 477,
+        "path": "logs\\dual_target_airsim_20261214_161632_893376\\trace.json",
+        "sha256": "21ffbc9837fef42aaba325681f3c92e38aace86f7b0af9950e210fe86e32b8bc"
+      },
+      {
+        "key": "random-3via-08/polynomial-minsnap/toppquad",
+        "samples": 376,
+        "path": "logs\\dual_target_airsim_20261214_161654_391946\\trace.json",
+        "sha256": "5c4e737b6a74a860044703f1e09ea577be987eb33470e7de791bc0eb5b8f0ae2"
+      },
+      {
+        "key": "random-3via-08/spatial-quintic-ph/toppquad",
+        "samples": 355,
+        "path": "logs\\dual_target_airsim_20261214_161714_419838\\trace.json",
+        "sha256": "3830c066f470e7018ef4d2945dd37cf9783ed6c41406d461c99524e6207eb675"
+      },
+      {
+        "key": "random-3via-08/spatial-quintic-ph/baseline",
+        "samples": 479,
+        "path": "logs\\dual_target_airsim_20261214_161733_958649\\trace.json",
+        "sha256": "5298dd6c4ae8c892557acfa5b4659c49f07ba32d0ab65ed58c117d2c1cb7644c"
+      },
+      {
+        "key": "random-3via-08/quintic-bspline-minsnap/baseline",
+        "samples": 477,
+        "path": "logs\\dual_target_airsim_20261214_161756_136538\\trace.json",
+        "sha256": "ea02ac41361110ad2aa0d32b14d49a095effe9e8e65e245a04f18708a96a4359"
+      },
+      {
+        "key": "random-3via-08/quintic-bspline-minsnap/toppquad",
+        "samples": 375,
+        "path": "logs\\dual_target_airsim_20261214_161818_048697\\trace.json",
+        "sha256": "0d6580156e25279d943c41c0062789563951e11856aff6c526dcfdc22ba52738"
+      },
+      {
+        "key": "random-3via-09/quintic-bspline/baseline",
+        "samples": 566,
+        "path": "logs\\dual_target_airsim_20261214_161908_036575\\trace.json",
+        "sha256": "2fae8b03d541b58c6014c96406f25799f2e934a1cacfc87b3f5f34edf1e95942"
+      },
+      {
+        "key": "random-3via-09/quintic-bspline/toppquad",
+        "samples": 505,
+        "path": "logs\\dual_target_airsim_20261214_161931_702382\\trace.json",
+        "sha256": "db6236e0f96ecf05bd3a6530c67287d7c7d1826f7ca4be825576b3e7cfaa7cab"
+      },
+      {
+        "key": "random-3via-09/polynomial-minsnap/toppquad",
+        "samples": 490,
+        "path": "logs\\dual_target_airsim_20261214_161955_893040\\trace.json",
+        "sha256": "52f1ae1003460dd24e3f0f61b9d378b549d86b991818a72e9f5429f4f33528bf"
+      },
+      {
+        "key": "random-3via-09/polynomial-minsnap/baseline",
+        "samples": 567,
+        "path": "logs\\dual_target_airsim_20261214_162019_651315\\trace.json",
+        "sha256": "08947ec0a48d24219cc99f300fe160c31a331f388e29e8b6b301f4b30048ca16"
+      },
+      {
+        "key": "random-3via-09/spatial-quintic-ph/baseline",
+        "samples": 565,
+        "path": "logs\\dual_target_airsim_20261214_162042_991543\\trace.json",
+        "sha256": "892c0c7370e4c649b2c168bc82a3eddb0fd2689e6305c5785d2d6119d659a580"
+      },
+      {
+        "key": "random-3via-09/spatial-quintic-ph/toppquad",
+        "samples": 464,
+        "path": "logs\\dual_target_airsim_20261214_162106_946793\\trace.json",
+        "sha256": "ae85f660a9469629dd57c648bda14f745d595590c7191d0dd48cc133b3e74768"
+      },
+      {
+        "key": "random-3via-09/quintic-bspline-minsnap/toppquad",
+        "samples": 482,
+        "path": "logs\\dual_target_airsim_20261214_162128_868285\\trace.json",
+        "sha256": "aa1e1fddf291c2439b0645a14dc2ed68cbc3b01fccd9a6574e3f2504b12948fe"
+      },
+      {
+        "key": "random-3via-09/quintic-bspline-minsnap/baseline",
+        "samples": 566,
+        "path": "logs\\dual_target_airsim_20261214_162150_897101\\trace.json",
+        "sha256": "e1a9e0b733bf19f5139378a6fbf511e2cf126f1a0d88b237e33ca6f63558cd87"
+      },
+      {
+        "key": "random-4via-01/quintic-bspline/baseline",
+        "samples": 781,
+        "path": "logs\\dual_target_airsim_20261214_162658_060550\\trace.json",
+        "sha256": "556390dae33cf2c89bc91667456fc98f055528e036f95d792a76b0c1fb47b6a5"
+      },
+      {
+        "key": "random-4via-01/quintic-bspline/toppquad",
+        "samples": 552,
+        "path": "logs\\dual_target_airsim_20261214_162727_277858\\trace.json",
+        "sha256": "9931b37b14c02ba33d1b6d9895c2fba8ac7bc44dbd25316bcfbd8cfd191998ce"
+      },
+      {
+        "key": "random-4via-01/polynomial-minsnap/toppquad",
+        "samples": 562,
+        "path": "logs\\dual_target_airsim_20261214_162753_749614\\trace.json",
+        "sha256": "a12ad4b69f147578f02107608b4239e9c88f7f75850646a98c1d89d837051f60"
+      },
+      {
+        "key": "random-4via-01/polynomial-minsnap/baseline",
+        "samples": 782,
+        "path": "logs\\dual_target_airsim_20261214_162817_959411\\trace.json",
+        "sha256": "fd8e66bbfad6bf0653cad180ec0c41c2347dc3ef9230e0bc4ee9c6bd0a97834e"
+      },
+      {
+        "key": "random-4via-01/spatial-quintic-ph/toppquad",
+        "samples": 517,
+        "path": "logs\\dual_target_airsim_20261214_162911_085671\\trace.json",
+        "sha256": "b848461283cdfe8b60fe587a9d2b5db8dd58bc6df47fc1319f568edf8d1dc51d"
+      },
+      {
+        "key": "random-4via-01/quintic-bspline-minsnap/toppquad",
+        "samples": 566,
+        "path": "logs\\dual_target_airsim_20261214_162934_410202\\trace.json",
+        "sha256": "e137a5db23629cd54b6ca50e43c010c1e5280083c57423318183cf5710a2aaf8"
+      },
+      {
+        "key": "random-4via-01/quintic-bspline-minsnap/baseline",
+        "samples": 789,
+        "path": "logs\\dual_target_airsim_20261214_162959_862222\\trace.json",
+        "sha256": "54d1cdde62bb3072da362767bc8abf5a628994299e1b29a00e4d02b18288dcab"
+      },
+      {
+        "key": "random-4via-03/quintic-bspline/baseline",
+        "samples": 780,
+        "path": "logs\\dual_target_airsim_20261214_163532_960215\\trace.json",
+        "sha256": "8d2c0e2cdb1ceda1fa9f58b19b0397e7969b87e54a5fe034b9c50613f5fea51f"
+      },
+      {
+        "key": "random-4via-03/quintic-bspline/toppquad",
+        "samples": 552,
+        "path": "logs\\dual_target_airsim_20261214_163600_975736\\trace.json",
+        "sha256": "646f6a2b17f2db089f38cc49336818166ec8763979a86f02a950c1792c2cafde"
+      },
+      {
+        "key": "random-4via-03/spatial-quintic-ph/baseline",
+        "samples": 773,
+        "path": "logs\\dual_target_airsim_20261214_163657_763416\\trace.json",
+        "sha256": "c1a8898597707be05e4c7cc2b0cfb31e1403a2f8ee88cdc2e5ec7c463eb68380"
+      },
+      {
+        "key": "random-4via-03/spatial-quintic-ph/toppquad",
+        "samples": 531,
+        "path": "logs\\dual_target_airsim_20261214_163725_369996\\trace.json",
+        "sha256": "69f57e0aeb8849e15fef088dd0c22b0a1d21e6625df00f9e7048cd9a8ea6c13c"
+      },
+      {
+        "key": "random-4via-04/quintic-bspline/toppquad",
+        "samples": 593,
+        "path": "logs\\dual_target_airsim_20261214_163939_382089\\trace.json",
+        "sha256": "42780ed70708e6bc78bfcfbfaa75b6bc4d9ce0c8c163c211a02a22cb4338119f"
+      },
+      {
+        "key": "random-4via-04/spatial-quintic-ph/toppquad",
+        "samples": 554,
+        "path": "logs\\dual_target_airsim_20261214_164020_059630\\trace.json",
+        "sha256": "a317fe3651acc8aab0f308f625cf4c10c765383097e8b501e288d9a30cb012a6"
+      },
+      {
+        "key": "random-4via-04/spatial-quintic-ph/baseline",
+        "samples": 875,
+        "path": "logs\\dual_target_airsim_20261214_164044_626843\\trace.json",
+        "sha256": "4eb3e2c014c939c5e8d0148ecbfda00d916d6f8ef3d9576e860748a4e0bba179"
+      },
+      {
+        "key": "random-4via-05/quintic-bspline/baseline",
+        "samples": 700,
+        "path": "logs\\dual_target_airsim_20261214_164251_761055\\trace.json",
+        "sha256": "cf48f82e0e38936a0d025d456a72671ef02a400692dfe183a2d7872c98f04792"
+      },
+      {
+        "key": "random-4via-05/quintic-bspline/toppquad",
+        "samples": 582,
+        "path": "logs\\dual_target_airsim_20261214_164318_174470\\trace.json",
+        "sha256": "d4b0ab549a689d666f605bd87334a862b8e589ae43c329bd1becb6a49135b613"
+      },
+      {
+        "key": "random-4via-05/polynomial-minsnap/baseline",
+        "samples": 698,
+        "path": "logs\\dual_target_airsim_20261214_164406_029467\\trace.json",
+        "sha256": "20a32a33fe183fe50e3578f8dd4d98212c12aeffd6d0516bfc36d217cccef0b4"
+      },
+      {
+        "key": "random-4via-05/spatial-quintic-ph/baseline",
+        "samples": 699,
+        "path": "logs\\dual_target_airsim_20261214_164432_871460\\trace.json",
+        "sha256": "189d9ce266ff66ef7f4cb5cc041981a2e76822a9b1071964396a3810e93aa190"
+      },
+      {
+        "key": "random-4via-05/spatial-quintic-ph/toppquad",
+        "samples": 544,
+        "path": "logs\\dual_target_airsim_20261214_164500_318618\\trace.json",
+        "sha256": "cd605831a4c5256437bbc70b073c8ceaabd6f2bc91c33760ad9d3492d2601f49"
+      },
+      {
+        "key": "random-4via-05/quintic-bspline-minsnap/toppquad",
+        "samples": 565,
+        "path": "logs\\dual_target_airsim_20261214_164524_875432\\trace.json",
+        "sha256": "061beba644ba00f6e95d8f529566b19ba477261788486f3d3380e5ee14ef0dbf"
+      },
+      {
+        "key": "random-4via-05/quintic-bspline-minsnap/baseline",
+        "samples": 702,
+        "path": "logs\\dual_target_airsim_20261214_164551_198026\\trace.json",
+        "sha256": "3ead46880d9e5d5fa86e6457188cd02eb5a73628979274d0be6dd9b7780c1152"
+      },
+      {
+        "key": "random-4via-06/quintic-bspline/toppquad",
+        "samples": 566,
+        "path": "logs\\dual_target_airsim_20261214_164829_221059\\trace.json",
+        "sha256": "d85eb10a31f3c53c6de82abbd41bf2c75c3d3b84de8b6dd52e43048ccc14469d"
+      },
+      {
+        "key": "random-4via-06/quintic-bspline/baseline",
+        "samples": 717,
+        "path": "logs\\dual_target_airsim_20261214_164852_568880\\trace.json",
+        "sha256": "21bc2b71523a4d0e9fe81b49b09e33f2eaddee7e1bad9841db49d77cc1e223c6"
+      },
+      {
+        "key": "random-4via-06/polynomial-minsnap/baseline",
+        "samples": 719,
+        "path": "logs\\dual_target_airsim_20261214_164918_308714\\trace.json",
+        "sha256": "8ea52621e38d0adb8498f120884e79d4d622e02e5a58ca762ef1aea98aa25f00"
+      },
+      {
+        "key": "random-4via-06/polynomial-minsnap/toppquad",
+        "samples": 585,
+        "path": "logs\\dual_target_airsim_20261214_164943_961459\\trace.json",
+        "sha256": "7aa528149fa7035a17b1372679f8bd772c9707ebf658cc7e697443dd2c6e8ad6"
+      },
+      {
+        "key": "random-4via-06/spatial-quintic-ph/toppquad",
+        "samples": 527,
+        "path": "logs\\dual_target_airsim_20261214_165007_212644\\trace.json",
+        "sha256": "5c45af43fb21a6ea424c855ba0143311e0dbf6d6dd211c54e9ae12e612da2b3c"
+      },
+      {
+        "key": "random-4via-06/spatial-quintic-ph/baseline",
+        "samples": 725,
+        "path": "logs\\dual_target_airsim_20261214_165028_798311\\trace.json",
+        "sha256": "09b2f2b96a2170ac87eca1daa8d8bf3a3299ae0a0eb67cb5434ab654b6b4e2d3"
+      },
+      {
+        "key": "random-4via-06/quintic-bspline-minsnap/baseline",
+        "samples": 729,
+        "path": "logs\\dual_target_airsim_20261214_165054_353548\\trace.json",
+        "sha256": "6db51fbc93e6948cb21579936b2e8cff7b667f5b2bc495773028d1bf5a1ae88f"
+      },
+      {
+        "key": "random-4via-06/quintic-bspline-minsnap/toppquad",
+        "samples": 576,
+        "path": "logs\\dual_target_airsim_20261214_165120_878933\\trace.json",
+        "sha256": "092e89fc7d6ac69bb7cfb55a105dd64788310696fa3b9bf0cb6a2cf671cc90af"
+      },
+      {
+        "key": "random-4via-08/quintic-bspline/toppquad",
+        "samples": 570,
+        "path": "logs\\dual_target_airsim_20261214_170330_542485\\trace.json",
+        "sha256": "e97304a6b64a278c3b948c0727da8cae952cbb5f7ad96ebaa7e7e389339cca7f"
+      },
+      {
+        "key": "random-4via-08/quintic-bspline/baseline",
+        "samples": 645,
+        "path": "logs\\dual_target_airsim_20261214_170353_929055\\trace.json",
+        "sha256": "1aa3cbd151cb3898d98791293ee12efcf94abf1cb3887bfb4ed57669114bccc0"
+      },
+      {
+        "key": "random-4via-08/polynomial-minsnap/baseline",
+        "samples": 645,
+        "path": "logs\\dual_target_airsim_20261214_170418_452668\\trace.json",
+        "sha256": "ca1109fb4a0851b98447a0d97df47bc0d45b8e71a647e3733ae76b263fc22b80"
+      },
+      {
+        "key": "random-4via-08/polynomial-minsnap/toppquad",
+        "samples": 543,
+        "path": "logs\\dual_target_airsim_20261214_170442_833661\\trace.json",
+        "sha256": "2ab88887aa7ff92716807e0fbaccb1dfc26b8aaaeca109eb4056914cfa494811"
+      },
+      {
+        "key": "random-4via-08/spatial-quintic-ph/toppquad",
+        "samples": 543,
+        "path": "logs\\dual_target_airsim_20261214_170505_738197\\trace.json",
+        "sha256": "106a72ba3bcff7b16f45d2041abdd3f26192f69a75a175b0daf9b72e14c73c59"
+      },
+      {
+        "key": "random-4via-08/spatial-quintic-ph/baseline",
+        "samples": 654,
+        "path": "logs\\dual_target_airsim_20261214_170528_382516\\trace.json",
+        "sha256": "2024cd08b7c2e432bd08c12b2289927cd8dc0d62fcdcd83f3c81051cc289e8a6"
+      },
+      {
+        "key": "random-4via-08/quintic-bspline-minsnap/baseline",
+        "samples": 644,
+        "path": "logs\\dual_target_airsim_20261214_170552_955969\\trace.json",
+        "sha256": "6a7b4faec2f2eff1152a1a89934966ebf955da57c2ba7ff88038ec98708e252b"
+      },
+      {
+        "key": "random-4via-08/quintic-bspline-minsnap/toppquad",
+        "samples": 543,
+        "path": "logs\\dual_target_airsim_20261214_170617_738133\\trace.json",
+        "sha256": "1f33a52101ddfa878522b87b12ec3795690497f306b2db9ba558075a3bc3df71"
+      },
+      {
+        "key": "random-4via-09/quintic-bspline/baseline",
+        "samples": 793,
+        "path": "logs\\dual_target_airsim_20261214_170730_192719\\trace.json",
+        "sha256": "5c468c29db218b53dea31e64e92a615ca69a60df2c803a72bad58d6cebb392de"
+      },
+      {
+        "key": "random-4via-09/quintic-bspline/toppquad",
+        "samples": 587,
+        "path": "logs\\dual_target_airsim_20261214_170757_447117\\trace.json",
+        "sha256": "63465e979ad26ea8f8600a3d25fec3a774ca44e9cd787b0346c48b4603d4d29b"
+      },
+      {
+        "key": "random-4via-09/polynomial-minsnap/toppquad",
+        "samples": 614,
+        "path": "logs\\dual_target_airsim_20261214_170821_522154\\trace.json",
+        "sha256": "e7592781cf9772310672266f9ca700e7e6edc9951ad27d7fb0f863a7da49ecd4"
+      },
+      {
+        "key": "random-4via-09/polynomial-minsnap/baseline",
+        "samples": 806,
+        "path": "logs\\dual_target_airsim_20261214_170846_814458\\trace.json",
+        "sha256": "f4a52035dd1d8e8bd15aa1a5ebf6c7b736e66f28ff030a9c0bff414ef1257d99"
+      },
+      {
+        "key": "random-4via-09/spatial-quintic-ph/baseline",
+        "samples": 805,
+        "path": "logs\\dual_target_airsim_20261214_170914_679778\\trace.json",
+        "sha256": "4016294743f20e767556bda1ba25102546ebb282e5fa92623a418710ddcd6941"
+      },
+      {
+        "key": "random-4via-09/spatial-quintic-ph/toppquad",
+        "samples": 568,
+        "path": "logs\\dual_target_airsim_20261214_170942_629893\\trace.json",
+        "sha256": "cf2f954f92558ce6e292d62e00006e86515966c21127ef82291c5d58e3153485"
+      },
+      {
+        "key": "random-4via-09/quintic-bspline-minsnap/toppquad",
+        "samples": 620,
+        "path": "logs\\dual_target_airsim_20261214_171006_512769\\trace.json",
+        "sha256": "1caa3d50f2675920acb6d38712ce27e59e7f323bccdbdc02202233858671354f"
+      },
+      {
+        "key": "random-4via-09/quintic-bspline-minsnap/baseline",
+        "samples": 793,
+        "path": "logs\\dual_target_airsim_20261214_171030_749076\\trace.json",
+        "sha256": "be462f1573c397b67a5b11be5cf734d083814776f4a8067f3822ab490156767c"
+      },
+      {
+        "key": "random-5via-01/quintic-bspline/baseline",
+        "samples": 1037,
+        "path": "logs\\dual_target_airsim_20261214_171708_800131\\trace.json",
+        "sha256": "551c5c0fe45ba03f400fae397cb11801af698fee8b7007186b24eddbf1d71ce1"
+      },
+      {
+        "key": "random-5via-01/quintic-bspline/toppquad",
+        "samples": 697,
+        "path": "logs\\dual_target_airsim_20261214_171741_689084\\trace.json",
+        "sha256": "89fd9772c419876216168992443948b5df62e3e5d387a021287e64fc8d8a6200"
+      },
+      {
+        "key": "random-5via-01/spatial-quintic-ph/baseline",
+        "samples": 1037,
+        "path": "logs\\dual_target_airsim_20261214_171808_309948\\trace.json",
+        "sha256": "73a840e03149bdf463567cd4cf0009e070073c06affd0ed72e4589943b19ecf6"
+      },
+      {
+        "key": "random-5via-01/spatial-quintic-ph/toppquad",
+        "samples": 662,
+        "path": "logs\\dual_target_airsim_20261214_171841_203228\\trace.json",
+        "sha256": "5fcf1ee282047d3b000c71154884c2f3ef526a59b95d46308b35de1685a89ff3"
+      },
+      {
+        "key": "random-5via-03/quintic-bspline/baseline",
+        "samples": 824,
+        "path": "logs\\dual_target_airsim_20261214_172400_271949\\trace.json",
+        "sha256": "1902b541c5f42eec35bbc56c4d186efb20317e28da9068f97d1e620d1049fb9b"
+      },
+      {
+        "key": "random-5via-03/quintic-bspline/toppquad",
+        "samples": 621,
+        "path": "logs\\dual_target_airsim_20261214_172428_919158\\trace.json",
+        "sha256": "e56dc02211d61bd0176621b989a8e4b6ed928d20f0b595eeeb2370967bcaf549"
+      },
+      {
+        "key": "random-5via-03/polynomial-minsnap/toppquad",
+        "samples": 612,
+        "path": "logs\\dual_target_airsim_20261214_172453_711652\\trace.json",
+        "sha256": "7559903869aeb57ff37224fa0cfe6af1d200d01c0a7329d135c8a60b736d14bd"
+      },
+      {
+        "key": "random-5via-03/polynomial-minsnap/baseline",
+        "samples": 824,
+        "path": "logs\\dual_target_airsim_20261214_172518_629475\\trace.json",
+        "sha256": "74b0ba85571792c4b464476e2159c41a386da4b51fa5f241c4041faea1f90bf1"
+      },
+      {
+        "key": "random-5via-03/spatial-quintic-ph/baseline",
+        "samples": 822,
+        "path": "logs\\dual_target_airsim_20261214_172547_140379\\trace.json",
+        "sha256": "fc05b0b34743f2fc92eb6f2fe98b088eee53fe4883e3c4fe01b14831d86a1791"
+      },
+      {
+        "key": "random-5via-03/spatial-quintic-ph/toppquad",
+        "samples": 578,
+        "path": "logs\\dual_target_airsim_20261214_172615_879151\\trace.json",
+        "sha256": "b1dab54ec78be93010e08c26752e5a9ddb642cb64ab2e99095040a05859ca4d3"
+      },
+      {
+        "key": "random-5via-03/quintic-bspline-minsnap/toppquad",
+        "samples": 619,
+        "path": "logs\\dual_target_airsim_20261214_172639_530639\\trace.json",
+        "sha256": "620855c5a7cda9464f0fe14245dc0788a9f424d9b2d7016a9f504539c8cc1d89"
+      },
+      {
+        "key": "random-5via-03/quintic-bspline-minsnap/baseline",
+        "samples": 823,
+        "path": "logs\\dual_target_airsim_20261214_172704_045785\\trace.json",
+        "sha256": "9be30608a874f140de8b115d09c3a7bfe0239a7f4e1d37195df165e5d5cc9602"
+      },
+      {
+        "key": "random-5via-04/quintic-bspline/toppquad",
+        "samples": 785,
+        "path": "logs\\dual_target_airsim_20261214_172801_003680\\trace.json",
+        "sha256": "72de51151d2ef7cd84f168339fbaaf064127e42cec6055c66b412ca4c84caae3"
+      },
+      {
+        "key": "random-5via-04/quintic-bspline/baseline",
+        "samples": 1276,
+        "path": "logs\\dual_target_airsim_20261214_172829_356495\\trace.json",
+        "sha256": "f3aadc55e2e32a4f9dfd63617bf77a4aaf9c0632713588353e208be2a56aed4e"
+      },
+      {
+        "key": "random-5via-04/spatial-quintic-ph/toppquad",
+        "samples": 753,
+        "path": "logs\\dual_target_airsim_20261214_172907_880921\\trace.json",
+        "sha256": "693be1f7b5579d38ebeb3667d0b1adf760c54d6aca1d8d631f332c91f293e7cd"
+      },
+      {
+        "key": "random-5via-04/spatial-quintic-ph/baseline",
+        "samples": 1272,
+        "path": "logs\\dual_target_airsim_20261215_091539_341767\\trace.json",
+        "sha256": "d750b379d6db093251ce40bb4c0295b0cfc3877adb78925a27fcc1458db4eaf9"
+      },
+      {
+        "key": "random-5via-05/quintic-bspline/baseline",
+        "samples": 797,
+        "path": "logs\\dual_target_airsim_20261215_091748_474312\\trace.json",
+        "sha256": "a5139ffb9337bc8a2ae182f8cab50987522f00df1e354d41032f390982bfde42"
+      },
+      {
+        "key": "random-5via-05/quintic-bspline/toppquad",
+        "samples": 648,
+        "path": "logs\\dual_target_airsim_20261215_091815_927090\\trace.json",
+        "sha256": "c7e59df9a6f155807c8ed235ab7db82eaf63f9d3e1c889e3d4623bee9a07536d"
+      },
+      {
+        "key": "random-5via-05/polynomial-minsnap/toppquad",
+        "samples": 623,
+        "path": "logs\\dual_target_airsim_20261215_091840_672705\\trace.json",
+        "sha256": "be0d10cef5a0b60f86b72455a642253e0bbba1e3f67f6bf8277c69e6e0cc277b"
+      },
+      {
+        "key": "random-5via-05/polynomial-minsnap/baseline",
+        "samples": 799,
+        "path": "logs\\dual_target_airsim_20261215_091904_637271\\trace.json",
+        "sha256": "dc870d9ceddfb0b60b5ccc2cb2b38a9a1a3e6383c1a5334dd2e92a8ddcfb3408"
+      },
+      {
+        "key": "random-5via-05/spatial-quintic-ph/baseline",
+        "samples": 802,
+        "path": "logs\\dual_target_airsim_20261215_091933_024673\\trace.json",
+        "sha256": "6213acb8baa282516a38a0d08351cd2542a1c71cc7ffacbd4b3a37be76b6fca8"
+      },
+      {
+        "key": "random-5via-05/spatial-quintic-ph/toppquad",
+        "samples": 608,
+        "path": "logs\\dual_target_airsim_20261215_092000_812652\\trace.json",
+        "sha256": "ae8f682c8f437a79f2ae471960b5d06d445f35410b3417e768bc759ff04c5016"
+      },
+      {
+        "key": "random-5via-05/quintic-bspline-minsnap/toppquad",
+        "samples": 628,
+        "path": "logs\\dual_target_airsim_20261215_092024_442295\\trace.json",
+        "sha256": "b54e3873b9650463d95a0e8882cd7b9ed7cc15a99466af649a73ebfeb9e51175"
+      },
+      {
+        "key": "random-5via-05/quintic-bspline-minsnap/baseline",
+        "samples": 798,
+        "path": "logs\\dual_target_airsim_20261215_092048_565412\\trace.json",
+        "sha256": "89fff7e5a5839f332ab0cb79b903efa9d4c0fcb60e568a2105e2c784396c6422"
+      },
+      {
+        "key": "random-5via-06/quintic-bspline/toppquad",
+        "samples": 653,
+        "path": "logs\\dual_target_airsim_20261215_092251_511453\\trace.json",
+        "sha256": "3683ea734f9ab1310c20dbb64aa7cf6cf4b00a10472b62baaa2da918dd61ef82"
+      },
+      {
+        "key": "random-5via-06/quintic-bspline/baseline",
+        "samples": 876,
+        "path": "logs\\dual_target_airsim_20261215_092316_879630\\trace.json",
+        "sha256": "acf52785c668964c481120312ccfc4a9e78fd2b9d0527ad0e6dd21a89e233886"
+      },
+      {
+        "key": "random-5via-06/polynomial-minsnap/baseline",
+        "samples": 883,
+        "path": "logs\\dual_target_airsim_20261215_092346_676710\\trace.json",
+        "sha256": "13db9a47522a603fe36b918a1887a10448a4bf4ea1885a09ccc887f5f61ffb4f"
+      },
+      {
+        "key": "random-5via-06/polynomial-minsnap/toppquad",
+        "samples": 673,
+        "path": "logs\\dual_target_airsim_20261215_092416_679689\\trace.json",
+        "sha256": "3679ad7787897a402d57edcdd93b2a079ea59210c0dd966557b6b61067007c3c"
+      },
+      {
+        "key": "random-5via-06/spatial-quintic-ph/toppquad",
+        "samples": 609,
+        "path": "logs\\dual_target_airsim_20261215_092442_647411\\trace.json",
+        "sha256": "078952fc09f7152445ff29a070ac42963bbf501111b841fe58e2a254cda38858"
+      },
+      {
+        "key": "random-5via-06/spatial-quintic-ph/baseline",
+        "samples": 875,
+        "path": "logs\\dual_target_airsim_20261215_092506_965886\\trace.json",
+        "sha256": "59e800f8d8ae0660c9b2af9422371050006b9ffbc3b67c5755fe93ec136bed95"
+      },
+      {
+        "key": "random-5via-06/quintic-bspline-minsnap/baseline",
+        "samples": 876,
+        "path": "logs\\dual_target_airsim_20261215_092537_513703\\trace.json",
+        "sha256": "8bfae59f598aff3bb1f2afb8d50c2282d092070e6acbca92bf9dfcb4f6506fc8"
+      },
+      {
+        "key": "random-5via-06/quintic-bspline-minsnap/toppquad",
+        "samples": 680,
+        "path": "logs\\dual_target_airsim_20261215_092607_151982\\trace.json",
+        "sha256": "b3ce582b4bfd0b3c5dec5af14bbe0a5c5e640466cce73c21f5dcfa1be5c30300"
+      },
+      {
+        "key": "random-5via-08/quintic-bspline/toppquad",
+        "samples": 625,
+        "path": "logs\\dual_target_airsim_20261215_093815_744337\\trace.json",
+        "sha256": "e19a0fc7c707a1b75115fcacbce1d2fcc9734bc4fca72875de404463ca7f91f6"
+      },
+      {
+        "key": "random-5via-08/quintic-bspline/baseline",
+        "samples": 903,
+        "path": "logs\\dual_target_airsim_20261215_093839_434631\\trace.json",
+        "sha256": "6e824c1b221e2b0ab7950b450bb9d5054814e1ba4d81b2f0fcff1c9d84f44157"
+      },
+      {
+        "key": "random-5via-08/polynomial-minsnap/baseline",
+        "samples": 902,
+        "path": "logs\\dual_target_airsim_20261215_093908_657515\\trace.json",
+        "sha256": "391f98ad38943e943aa731ddae9b400303a227064e79b25b6b154d653d66154b"
+      },
+      {
+        "key": "random-5via-08/polynomial-minsnap/toppquad",
+        "samples": 669,
+        "path": "logs\\dual_target_airsim_20261215_093937_692241\\trace.json",
+        "sha256": "4ae17f130b7200bd9f254f0a40fc262abcd0c4e6736a1a2236d77de03fc88832"
+      },
+      {
+        "key": "random-5via-08/spatial-quintic-ph/toppquad",
+        "samples": 611,
+        "path": "logs\\dual_target_airsim_20261215_094002_484546\\trace.json",
+        "sha256": "2506314f806e6389d2f46baaa3ebc273bb67409cabcead410535fe2831557413"
+      },
+      {
+        "key": "random-5via-08/quintic-bspline-minsnap/baseline",
+        "samples": 903,
+        "path": "logs\\dual_target_airsim_20261215_094052_055026\\trace.json",
+        "sha256": "799e71e139b87d2727447ef5e417a9b59037716bb65686b73fab771939187c07"
+      },
+      {
+        "key": "random-5via-08/quintic-bspline-minsnap/toppquad",
+        "samples": 678,
+        "path": "logs\\dual_target_airsim_20261215_094121_142573\\trace.json",
+        "sha256": "ff8125650e1aa0f79d5550ad5b0235f09a57829cca274319fa30f8afaf1e50cd"
+      },
+      {
+        "key": "random-5via-09/quintic-bspline/baseline",
+        "samples": 798,
+        "path": "logs\\dual_target_airsim_20261215_094300_543392\\trace.json",
+        "sha256": "b0a773f3ea517f3787ed2d5828561e42c6463af2e172447141f308e0a01696f3"
+      },
+      {
+        "key": "random-5via-09/quintic-bspline/toppquad",
+        "samples": 643,
+        "path": "logs\\dual_target_airsim_20261215_094328_415130\\trace.json",
+        "sha256": "3feb8d0750cc94f28f72b6a36e733ea23d6d5b2373c4e669d7f73396c4d46e9a"
+      },
+      {
+        "key": "random-5via-09/polynomial-minsnap/toppquad",
+        "samples": 630,
+        "path": "logs\\dual_target_airsim_20261215_094353_517216\\trace.json",
+        "sha256": "5a313291046c90818d06b35de5d9fd58a3d00a514fc8627982ccae4f67955f92"
+      },
+      {
+        "key": "random-5via-09/polynomial-minsnap/baseline",
+        "samples": 802,
+        "path": "logs\\dual_target_airsim_20261215_094418_404632\\trace.json",
+        "sha256": "5c5917758b3720ee3df5ef110971e8b86a87f8bc1f5fa30d55469b79675bb67f"
+      },
+      {
+        "key": "random-5via-09/spatial-quintic-ph/baseline",
+        "samples": 800,
+        "path": "logs\\dual_target_airsim_20261215_094446_205436\\trace.json",
+        "sha256": "94ff4fc9aaf199d6774094fbbf1dbf246b7a95da36561a3219306e50c0c7c6e2"
+      },
+      {
+        "key": "random-5via-09/spatial-quintic-ph/toppquad",
+        "samples": 608,
+        "path": "logs\\dual_target_airsim_20261215_094514_048174\\trace.json",
+        "sha256": "09290ab30ef23c2731f09d69bfdd5ea6e9d179e1ce18b86a32e16440d83fddf9"
+      },
+      {
+        "key": "random-5via-09/quintic-bspline-minsnap/toppquad",
+        "samples": 634,
+        "path": "logs\\dual_target_airsim_20261215_094538_225875\\trace.json",
+        "sha256": "2b24aa85044b06c9276ab6fe69ca09249c11b048660630dc24409506e3ac9544"
+      },
+      {
+        "key": "random-5via-09/quintic-bspline-minsnap/baseline",
+        "samples": 800,
+        "path": "logs\\dual_target_airsim_20261215_094603_001623\\trace.json",
+        "sha256": "2b00b314c556b714e088667c20b0b807695d3694941e0ad2ea7b1c1443d622f4"
+      }
+    ],
+    "gains": {
+      "kp": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "kv": [
+        2.2,
+        2.2,
+        2.5
+      ],
+      "gravity": 9.80665,
+      "hover_throttle": 0.4,
+      "min_throttle": 0.08,
+      "max_throttle": 0.8,
+      "max_acceleration": 5.0,
+      "max_tilt_rad": 0.3490658503988659
+    }
+  },
+  "rules": {
+    "start": [
+      4.0,
+      4.0,
+      0.5
+    ],
+    "launch": [
+      4.0,
+      4.0,
+      0.0
+    ],
+    "waypoints": [
+      [
+        3.6,
+        1.0,
+        0.9
+      ],
+      [
+        2.4,
+        3.2,
+        1.25
+      ],
+      [
+        1.1,
+        3.25,
+        1.25
+      ]
+    ],
+    "bounds_zup_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        8.0,
+        8.0,
+        2.5
+      ]
+    ],
+    "vehicle_dimensions_m": [
+      0.3,
+      0.3,
+      0.164
+    ],
+    "ue_visualization": {
+      "waypoint_diameter_m": 0.18,
+      "goal_diameter_m": 0.26,
+      "floor_padding_m": 0.35,
+      "reference_line_cm": 1.2,
+      "actual_line_cm": 2.0
+    },
+    "reference_speed_mps": 1.6,
+    "reference_acceleration_mps2": 1.5,
+    "target_distance_mode": "center",
+    "waypoint_radius_m": 0.3,
+    "terminal_position_m": 0.25,
+    "terminal_speed_mps": 0.5,
+    "max_tilt_deg": 20.0,
+    "preparation": {
+      "position_m": 0.02,
+      "speed_mps": 0.03,
+      "yaw_rad": 0.03,
+      "samples": 5
+    },
+    "max_yaw_rate_deg_s": 120.0,
+    "control_hz": 50,
+    "max_sample_gap_s": 0.1,
+    "command_limits": {
+      "max_speed_mps": 12.0,
+      "max_slew_mps2": 6.0
+    }
+  },
+  "held_out_suffixes": [
+    "-02",
+    "-07",
+    "-10"
+  ],
+  "fitting_wall_s": 13.181271599998581,
+  "source_files": [
+    {
+      "path": "python\\run_g4_b.py",
+      "sha256": "e85b35950d15ed83eea09b7211f683ecb1c66a847fef546aa754bc1e37a6d491"
+    },
+    {
+      "path": "python\\trajectory_research\\model_identification.py",
+      "sha256": "0645d703d447dc4ba2360d118e07facaeafdb8de9838deb6ef06b5c51b57482e"
+    },
+    {
+      "path": "python\\trajectory_research\\closed_loop_model.py",
+      "sha256": "ad2f13203ed0c5dcda9f80722c354508a840af54d5460976ac23d0dac16d80c3"
+    }
+  ]
+}

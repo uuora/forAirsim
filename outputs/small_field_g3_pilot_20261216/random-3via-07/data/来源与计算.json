@@ -1,0 +1,39 @@
+{
+  "refs_sha256": "b0e980499063b0b65a30e75e41d2446ec545079beb0fdc809ef181266fd5215b",
+  "campaign_sha256": "3220dbde9a255f1ab57f290091e285c379ca06a82080b44939081685c7a98e3d",
+  "upstream": "3db181cb0c76baaa1669f859f16a83060c2ee7a0",
+  "parameters": {
+    "normal_trigger_mps2": 1.0,
+    "lookahead_s": 0.2,
+    "smoothing_s": 0.18,
+    "rollup_correction": 1.0125020645280927
+  },
+  "g2_archive_source": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-07\\plans.json",
+  "g2_archived_retiming_wall_s": 11.629736199975014,
+  "local_construction_wall_s": 0.18912060000002384,
+  "input_run_data": [
+    {
+      "group": "g2",
+      "log": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261216_095954_335838",
+      "states_sha256": "58b98d00b4f59934c89b4cff2e53a63ff6b81f221dfc313197d5d0de07f53ea9",
+      "manifest_sha256": "49ebc3fa1995ce6eef3f97f40a505c2888f9fc7898a6f011ca1a3ba09fe1b927"
+    },
+    {
+      "group": "uniform",
+      "log": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261216_100021_680120",
+      "states_sha256": "5ddcdc84920b3db6eb1db897090a8f085650baae438fea293a8d58b45aee8fbd",
+      "manifest_sha256": "f6ff78f3ee845b3c61d6d77aacdfb96c9009aa8d0bbc8a898af3c24a3f377dfb"
+    },
+    {
+      "group": "local",
+      "log": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261216_100044_460603",
+      "states_sha256": "1a6f450decffee6049d8ab26975ae681cff3fe390f1355778379791b667de9d9",
+      "manifest_sha256": "950da36b2ccd14c97ea840404f362bb23e80b7c84d805b83fbc17ec7a2d625ab"
+    }
+  ],
+  "metric_definition": {
+    "min_reference_speed_mps": 0.2,
+    "turn_definition": "G2 reference normal acceleration > 1.0 m/s²",
+    "turn_metric": "RMSE on 201 evenly spaced samples of the common path phase per band"
+  }
+}

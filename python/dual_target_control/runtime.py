@@ -15,8 +15,7 @@ import threading
 import time
 import numpy as np
 
-from .core import ControlConfig, RollingController
-from .trajectory_profile import load_trajectory_profile
+from .core import ControlConfig
 from .simulator import ROOT, launch_simulator
 
 
@@ -64,12 +63,11 @@ class ControlRuntime:
     def __init__(self, config, mode='airsim'):
         if mode not in ('airsim', 'demo'):
             raise ValueError('mode must be airsim or demo')
-        self.config = deepcopy(config)
+        from .machine_config import apply_machine_config
+        self.config = apply_machine_config(config)
         self.mode = mode
         self.cfg = ControlConfig.from_dict(self.config.get('control', self.config))
         self.cfg.validate()
-        parameters, self._trajectory_name = load_trajectory_profile(self.config)
-        self.controller = RollingController(self.cfg, parameters)
         self._commands = queue.Queue()
         self._lock = threading.Lock()
         self._client = None
@@ -106,9 +104,7 @@ class ControlRuntime:
                           yaw_error_deg=0., planning_ms=0., rpc_ms=0., config=deepcopy(config),
                           message='离线演示使用简化动力学。' if mode == 'demo' else '先启动仿真或连接，再点击开始。',
                           run_dir='', camera_pitch_deg=0., elapsed=0., loop_ms=0.,
-                          scene_visible=False, scene_status='HIDDEN', scene_message='',
-                          trajectory_name=self._trajectory_name,
-                          bezier_parameters=self.controller.parameters.to_dict())
+                          scene_visible=False, scene_status='HIDDEN', scene_message='')
         self._thread = threading.Thread(target=self._work, name='dual-target-control', daemon=False)
         self._thread.start()
 
@@ -139,7 +135,9 @@ class ControlRuntime:
     def stop(self):
         self._stop_requested.set()
         self._enqueue('stop')
-    def configure(self, config): self._enqueue('configure', deepcopy(config))
+    def configure(self, config):
+        from .machine_config import apply_machine_config
+        self._enqueue('configure', apply_machine_config(config))
     def shutdown(self):
         if self._scene is not None:
             self._scene.close()
@@ -184,6 +182,7 @@ class ControlRuntime:
         state = self._client.getMultirotorState(vehicle_name=self.vehicle_name)
         if state.landed_state != airsim.LandedState.Landed:
             raise RuntimeError('无人机已在空中；请先由原控制方落地，再开始新会话。')
+        self._calibrate_position_frame(state)
         from .dynamics import read_live_dynamics
         self._dynamics = read_live_dynamics(self._client, self.config,
             self._process.pid if self._process is not None else None)
@@ -191,13 +190,19 @@ class ControlRuntime:
         self._read_state()
         self._publish('READY', 'AirSim 已连接，点击开始起飞。', connected=True)
 
+    def _calibrate_position_frame(self, state):
+        pass
+
+    def _position_zup(self, ned_position):
+        return from_ned(ned_position)
+
     def _read_state(self):
         if self.mode == 'demo':
             return self._demo.position.copy(), self._demo.velocity.copy(), self._demo.yaw, 0.
         begin = time.perf_counter()
         state = self._client.getMultirotorState(vehicle_name=self.vehicle_name)
         kin = state.kinematics_estimated
-        position, velocity = from_ned(kin.position), from_ned(kin.linear_velocity)
+        position, velocity = self._position_zup(kin.position), from_ned(kin.linear_velocity)
         yaw = self._airsim.to_eularian_angles(kin.orientation)[2]
         if not np.isfinite(position).all() or not np.isfinite(velocity).all() or not math.isfinite(yaw):
             raise RuntimeError('AirSim 返回非有限状态。')
@@ -249,22 +254,23 @@ class ControlRuntime:
             self._rise(initial)
         position, velocity, yaw, _ = self._read_state()
         self._check_initial_position(position)
-        self.controller.reset(position, velocity, yaw)
         (self._run_dir / 'start_state.json').write_text(json.dumps(json_value(dict(
             position=position, velocity=velocity, yaw=yaw,
-            targets=self.controller.targets)), ensure_ascii=False, indent=2), encoding='utf-8')
-        self._planning_times.append(self.controller.snapshot()['planning_ms'])
+            targets=self.snapshot()['targets'])), ensure_ascii=False, indent=2), encoding='utf-8')
         self._active = True
         self._paused = False
-        self._publish('RUNNING', '双目标滚动规划中。轨迹参数：' + self._trajectory_name, running=True)
+        self._publish('RUNNING', '已进入跟踪。', running=True)
+
+    def _takeoff_goal(self, height):
+        return np.array([(self.cfg.x_min + self.cfg.x_max) / 2,
+                         (self.cfg.y_min + self.cfg.y_max) / 2, height])
 
     def _rise(self, height):
         # State-verified vertical approach avoids native moveOnPath's coarse
         # terminal tolerance/False acknowledgements on this installed build.
         begin = previous = time.perf_counter()
         last_command = np.zeros(3)
-        goal = np.array([(self.cfg.x_min + self.cfg.x_max) / 2,
-                         (self.cfg.y_min + self.cfg.y_max) / 2, height])
+        goal = self._takeoff_goal(height)
         rows = []
         settled = 0
         try:
@@ -327,6 +333,9 @@ class ControlRuntime:
         future = self._client.moveByVelocityAsync(*to_ned(velocity), duration,
              drivetrain=self._airsim.DrivetrainType.MaxDegreeOfFreedom,
              yaw_mode=self._airsim.YawMode(False, float(yaw_deg)), vehicle_name=self.vehicle_name)
+        self._watch_command(future)
+
+    def _watch_command(self, future):
         self._previous_futures.append(future)
         # The next synchronous state RPC pumps this thread's msgpack event loop.
         for f in list(self._previous_futures):
@@ -335,50 +344,7 @@ class ControlRuntime:
                 self._previous_futures.remove(f)
 
     def _tick(self, dt):
-        started = time.perf_counter()
-        position, velocity, yaw, rpc = self._read_state()
-        lo = np.array([self.cfg.x_min, self.cfg.y_min, self.cfg.height_min])
-        hi = np.array([self.cfg.x_max, self.cfg.y_max, self.cfg.height_max])
-        if np.any(position < lo - .1) or np.any(position > hi + .1):
-            raise RuntimeError('实际轨迹越过场地边界，任务停止并落地。')
-        if self._paused:
-            command = np.zeros(3)
-            yaw_deg = math.degrees(yaw)
-            output = self.snapshot()
-        else:
-            self._aim_camera(position, self.controller.targets[0], started)
-            output = self.controller.update(position, velocity, yaw, min(dt, .1))
-            command = output['velocity_command']
-            yaw_deg = output['yaw_command_deg']
-        send_begin = time.perf_counter()
-        self._send(command, yaw_deg)
-        rpc += (time.perf_counter() - send_begin) * 1000 if self.mode == 'airsim' else 0.
-        if self.mode == 'demo':
-            self._demo.step(command, yaw_deg, min(dt, .1))
-        self._trail.append(position.tolist())
-        elapsed = started - self._start_time
-        loop_ms = (time.perf_counter() - started) * 1000
-        self._timings.append((loop_ms, rpc, dt * 1000))
-        event = output.get('hit_event')
-        if event:
-            self._planning_times.append(output['planning_ms'])
-            event = json_value(event)
-            event['elapsed'] = elapsed
-            event['speed'] = float(np.linalg.norm(velocity))
-            self._events.append(event)
-        values = dict(position=position.tolist(), velocity=velocity.tolist(), yaw=float(yaw),
-                      trail=list(self._trail), rpc_ms=rpc, loop_ms=loop_ms, elapsed=elapsed)
-        for key in ('targets', 'planned_path', 'hits', 'distance', 'yaw_error_deg', 'planning_ms', 'boundary_limited'):
-            if key in output:
-                v = output[key]
-                values[key] = np.asarray(v).tolist() if isinstance(v, (np.ndarray, list)) else v
-        self._publish(**values)
-        self._samples.append(dict(t=elapsed, position=position.tolist(), velocity=velocity.tolist(),
-            yaw=float(yaw), velocity_command=np.asarray(command).tolist(), yaw_command_deg=float(yaw_deg),
-            hits=values.get('hits', 0), distance=values.get('distance', 0),
-            yaw_error_deg=values.get('yaw_error_deg', 0), planning_ms=values.get('planning_ms', 0),
-            rpc_ms=rpc, loop_ms=loop_ms, interval_ms=dt * 1000,
-            targets=values.get('targets', []), boundary_limited=values.get('boundary_limited', False)))
+        raise NotImplementedError('需要提供参考轨迹跟踪器。')
 
     def _pause(self):
         if self._active:
@@ -387,12 +353,8 @@ class ControlRuntime:
 
     def _resume(self):
         if self._active and self._paused:
-            position, velocity, yaw, _ = self._read_state()
-            self.controller.replan(position, velocity, yaw)
-            self._planning_times.append(self.controller.snapshot()['planning_ms'])
             self._paused = False
-            # Controller continues same target pair; no hits or random reset on pause.
-            self._publish('RUNNING', '继续跟踪当前目标队列。')
+            self._publish('RUNNING', '继续跟踪参考轨迹。')
 
     def _land(self):
         if self.mode != 'airsim' or not self._flight_owned:
@@ -414,7 +376,7 @@ class ControlRuntime:
                 # this floor; require current position and stationary readings.
                 contact = (collision.object_name == 'DC_CollisionFloor'
                            and collision.normal.z_val < -.7
-                           and np.linalg.norm(position - from_ned(collision.position)) < .3
+                           and np.linalg.norm(position - self._position_zup(collision.position)) < .3
                            and np.linalg.norm(velocity) < .12)
                 settled = settled + 1 if contact else 0
                 if not self._motors_disarmed:
@@ -466,8 +428,6 @@ class ControlRuntime:
             loop_compute_ms=stats(0), rpc_ms=stats(1), state_interval_ms=stats(2),
             requested_control_hz=self.cfg.control_hz, config=self.config,
             dynamics=self._dynamics,
-            trajectory_name=self._trajectory_name,
-            bezier_parameters=self.controller.parameters.to_dict(),
             planning_ms=dict(count=len(self._planning_times),
                              p95=float(np.percentile(self._planning_times, 95)) if self._planning_times else None,
                              maximum=max(self._planning_times) if self._planning_times else None),
@@ -491,18 +451,13 @@ class ControlRuntime:
                 raise RuntimeError('停止并落地后才能修改参数。')
             cfg = ControlConfig.from_dict(value.get('control', value))
             cfg.validate()
-            parameters, trajectory_name = load_trajectory_profile(value)
             if self._scene is not None:
                 if not self._scene.close(timeout=5):
                     raise RuntimeError('场景观察线程仍在结束，当前参数未替换；稍后重试。')
                 self._scene = None
             self.config, self.cfg = value, cfg
-            self._trajectory_name = trajectory_name
-            self.controller = RollingController(cfg, parameters)
             self._demo = DemoVehicle(cfg)
-            self._publish(config=deepcopy(value), message='参数已应用。轨迹参数：' + trajectory_name,
-                          trajectory_name=trajectory_name,
-                          bezier_parameters=parameters.to_dict())
+            self._publish(config=deepcopy(value), message='参数已应用。')
         elif command == 'simulator':
             if self.mode == 'demo': self._connect()
             elif self._active: raise RuntimeError('飞行中不能启动新仿真。')
@@ -528,9 +483,17 @@ class ControlRuntime:
 
     def _work(self):
         timer_resolution = False
+        waiter = None
+        self._scheduler_wait = dict(requested_s=0.,actual_s=0.,calls=0)
+        self._scheduler_tick = {}
+        responsive = bool(self.config.get('online',{}).get('responsive_control',False))
+        if responsive:
+            from .control_timing import DeadlineWaiter
+            waiter = DeadlineWaiter()
         if __import__('os').name == 'nt':
             import ctypes
             timer_resolution = ctypes.windll.winmm.timeBeginPeriod(1) == 0
+        self._scheduler_info = dict(backend=waiter.backend if waiter else 'legacy-time.sleep',high_resolution_error=waiter.error if waiter else None,time_begin_period_success=timer_resolution)
         previous = time.perf_counter()
         idle_sample = previous
         deadline = previous
@@ -557,11 +520,20 @@ class ControlRuntime:
                 if self._active:
                     now = time.perf_counter()
                     if now < deadline:
-                        time.sleep(min(deadline - now, .005))
+                        requested=min(deadline-now,.005);wait_start=time.perf_counter()
+                        if waiter:waiter.wait(requested)
+                        else:time.sleep(requested)
+                        self._scheduler_wait['requested_s']+=requested;self._scheduler_wait['actual_s']+=time.perf_counter()-wait_start;self._scheduler_wait['calls']+=1
                         continue
                     dt = now - previous
                     previous = now
-                    deadline = now + 1. / self.cfg.control_hz
+                    period=1./self.cfg.control_hz
+                    self._scheduler_tick=dict(self._scheduler_wait,wake_lateness_s=max(0.,now-deadline),host_cycle_s=dt)
+                    self._scheduler_wait=dict(requested_s=0.,actual_s=0.,calls=0)
+                    if responsive:
+                        deadline+=period
+                        if deadline<=now:deadline=now+period
+                    else:deadline=now+period
                     try:
                         self._tick(max(0.001, dt))
                     except Exception as ex:
@@ -596,6 +568,7 @@ class ControlRuntime:
                     except __import__('subprocess').TimeoutExpired: pass
                 if timer_resolution:
                     ctypes.windll.winmm.timeEndPeriod(1)
+                if waiter:waiter.close()
                 self._closed.set()
 
 

@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AirSim · 打开轨迹实验面板",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/python.exe",
+      "args": ["${workspaceFolder}/python/fast_panel.py"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {"PYTHONUTF8": "1", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+      },
+      "problemMatcher": []
+    }
+  ]
+}
