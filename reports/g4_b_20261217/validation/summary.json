@@ -1,0 +1,338 @@
+{
+  "status_counts": {
+    "passed": 8
+  },
+  "comparable": 4,
+  "matches": 4,
+  "pairs": {
+    "random-4via-02": {
+      "groups": {
+        "uniform": {
+          "predicted": {
+            "p95_m": 0.1339527083373028,
+            "coverage": 0.8606676342525399,
+            "samples": 689,
+            "active_samples": 593,
+            "rmse_m": 0.08324591865227073,
+            "peak_m": 0.1500273949239738,
+            "terminal_error_m": 0.09071601655806827,
+            "terminal_speed_mps": 0.1433483565069471,
+            "limited_ticks": 0
+          },
+          "condition": "ad0d166c3577938a04e70f530b05eb93facd9d4b160088e652e164ed3aaf805e",
+          "measured": {
+            "p95_m": 0.1421066205251054,
+            "coverage": 0.8578125,
+            "samples": 640,
+            "active_samples": 549,
+            "rmse_m": 0.1047389351658523,
+            "peak_m": 0.17161703343341755,
+            "terminal_error_m": 0.059848402271927545,
+            "terminal_speed_mps": 0.14137480425302215,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112042_846501\\trace.json",
+              "sha256": "660aca58e9639e5a663485fffcb8632c515c5ab9cd19ef8c7bdc305e9695bb99"
+            }
+          }
+        },
+        "slower_turns": {
+          "predicted": {
+            "p95_m": 0.12683258817974088,
+            "coverage": 0.8693759071117562,
+            "samples": 689,
+            "active_samples": 599,
+            "rmse_m": 0.0793333371039173,
+            "peak_m": 0.1532163860020266,
+            "terminal_error_m": 0.10054145104528447,
+            "terminal_speed_mps": 0.1507952169144732,
+            "limited_ticks": 0
+          },
+          "condition": "ad0d166c3577938a04e70f530b05eb93facd9d4b160088e652e164ed3aaf805e",
+          "measured": {
+            "p95_m": 0.11893564425293225,
+            "coverage": 0.8681318681318682,
+            "samples": 637,
+            "active_samples": 553,
+            "rmse_m": 0.09203820684568649,
+            "peak_m": 0.14615857316890762,
+            "terminal_error_m": 0.0651323331764038,
+            "terminal_speed_mps": 0.14399756120322163,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112107_589818\\trace.json",
+              "sha256": "5561ef75f4c7c4d7e5a8b9c8b322a1e6a0dee3e96b83660f904669e9acf25e1e"
+            }
+          }
+        }
+      },
+      "delta": {
+        "p95_m": {
+          "predicted_change": -0.0071201201575619155,
+          "measured_change": -0.02317097627217314,
+          "matched": true
+        },
+        "terminal_error_m": {
+          "predicted_change": 0.009825434487216206,
+          "measured_change": 0.00528393090447625,
+          "matched": true
+        },
+        "terminal_speed_mps": {
+          "predicted_change": 0.007446860407526096,
+          "measured_change": 0.0026227569501994785,
+          "matched": true
+        },
+        "rmse_m": {
+          "predicted_change": -0.00391258154835343,
+          "measured_change": -0.012700728320165805,
+          "matched": true
+        }
+      }
+    },
+    "random-4via-07": {
+      "groups": {
+        "uniform": {
+          "predicted": {
+            "p95_m": 0.13686493787041182,
+            "coverage": 0.8384401114206128,
+            "samples": 718,
+            "active_samples": 602,
+            "rmse_m": 0.0839019550948212,
+            "peak_m": 0.15228038210295997,
+            "terminal_error_m": 0.0991421158781509,
+            "terminal_speed_mps": 0.15207992685986155,
+            "limited_ticks": 0
+          },
+          "condition": "eae1ef0439688b5d298da78ff82d168b98c20d83ca60f3e9e0c728dda4fe45be",
+          "measured": {
+            "p95_m": 0.15027422578910013,
+            "coverage": 0.8395802098950524,
+            "samples": 667,
+            "active_samples": 560,
+            "rmse_m": 0.1083443339515355,
+            "peak_m": 0.17673589370497222,
+            "terminal_error_m": 0.0828521029241384,
+            "terminal_speed_mps": 0.13934361449793714,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112158_670368\\trace.json",
+              "sha256": "c2ade53120c47d6fba7a548770fe656a6ebf5428645d06f546111431eca135ca"
+            }
+          }
+        },
+        "faster_turns": {
+          "predicted": {
+            "p95_m": 0.16028296773423528,
+            "coverage": 0.8272980501392758,
+            "samples": 718,
+            "active_samples": 594,
+            "rmse_m": 0.09596969765797105,
+            "peak_m": 0.17364156702574426,
+            "terminal_error_m": 0.08413456079187961,
+            "terminal_speed_mps": 0.1359292983308081,
+            "limited_ticks": 0
+          },
+          "condition": "eae1ef0439688b5d298da78ff82d168b98c20d83ca60f3e9e0c728dda4fe45be",
+          "measured": {
+            "p95_m": 0.22493057327593843,
+            "coverage": 0.8270676691729323,
+            "samples": 665,
+            "active_samples": 550,
+            "rmse_m": 0.1331816565962184,
+            "peak_m": 0.25129464522126677,
+            "terminal_error_m": 0.0654071953807575,
+            "terminal_speed_mps": 0.13364646730207067,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112132_807689\\trace.json",
+              "sha256": "e11c8104e201ee25afe56d9e6f82922ba8ca154b598490649d38a7e5b351d0d5"
+            }
+          }
+        }
+      },
+      "delta": {
+        "p95_m": {
+          "predicted_change": 0.023418029863823464,
+          "measured_change": 0.0746563474868383,
+          "matched": true
+        },
+        "terminal_error_m": {
+          "predicted_change": -0.015007555086271288,
+          "measured_change": -0.017444907543380905,
+          "matched": true
+        },
+        "terminal_speed_mps": {
+          "predicted_change": -0.01615062852905344,
+          "measured_change": -0.0056971471958664754,
+          "matched": true
+        },
+        "rmse_m": {
+          "predicted_change": 0.012067742563149839,
+          "measured_change": 0.024837322644682885,
+          "matched": true
+        }
+      }
+    },
+    "random-4via-10": {
+      "groups": {
+        "uniform": {
+          "predicted": {
+            "p95_m": 0.1520845878174969,
+            "coverage": 0.8768545994065282,
+            "samples": 674,
+            "active_samples": 591,
+            "rmse_m": 0.0985017060241586,
+            "peak_m": 0.16337865864576054,
+            "terminal_error_m": 0.10603654430987557,
+            "terminal_speed_mps": 0.18554888052668142,
+            "limited_ticks": 0
+          },
+          "condition": "e066ff170494e2d9e47f1511ec50b8b1796badbec7d801dd72a5dddeb8663a03",
+          "measured": {
+            "p95_m": 0.1447826697781799,
+            "coverage": 0.8753993610223643,
+            "samples": 626,
+            "active_samples": 548,
+            "rmse_m": 0.11918834694975505,
+            "peak_m": 0.18585481771655182,
+            "terminal_error_m": 0.10466730691234993,
+            "terminal_speed_mps": 0.17636303135975862,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112249_746703\\trace.json",
+              "sha256": "3064071bd5ddce40aaa6a2f9a7c60b117887772ebc70a24fa4ad9fb1de499bf0"
+            }
+          }
+        },
+        "slower_turns": {
+          "predicted": {
+            "p95_m": 0.1458886150606314,
+            "coverage": 0.887240356083086,
+            "samples": 674,
+            "active_samples": 598,
+            "rmse_m": 0.09787708735977656,
+            "peak_m": 0.16394039757156656,
+            "terminal_error_m": 0.13477317134232247,
+            "terminal_speed_mps": 0.20179577070698493,
+            "limited_ticks": 0
+          },
+          "condition": "e066ff170494e2d9e47f1511ec50b8b1796badbec7d801dd72a5dddeb8663a03",
+          "measured": {
+            "p95_m": 0.1171922314633482,
+            "coverage": 0.8860353130016051,
+            "samples": 623,
+            "active_samples": 552,
+            "rmse_m": 0.10982199422123358,
+            "peak_m": 0.16163932493787156,
+            "terminal_error_m": 0.12721514376041754,
+            "terminal_speed_mps": 0.20339869190251952,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112224_771399\\trace.json",
+              "sha256": "6a21b07a371971f863069a859c8f7d282e19535ee48945e79823aba394d294ea"
+            }
+          }
+        }
+      },
+      "delta": {
+        "p95_m": {
+          "predicted_change": -0.006195972756865509,
+          "measured_change": -0.02759043831483171,
+          "matched": true
+        },
+        "terminal_error_m": {
+          "predicted_change": 0.028736627032446907,
+          "measured_change": 0.022547836848067604,
+          "matched": true
+        },
+        "terminal_speed_mps": {
+          "predicted_change": 0.016246890180303508,
+          "measured_change": 0.02703566054276091,
+          "matched": true
+        },
+        "rmse_m": {
+          "predicted_change": -0.0006246186643820428,
+          "measured_change": -0.009366352728521474,
+          "matched": true
+        }
+      }
+    },
+    "random-5via-02": {
+      "groups": {
+        "uniform": {
+          "predicted": {
+            "p95_m": 0.140013826782953,
+            "coverage": 0.8723994452149791,
+            "samples": 721,
+            "active_samples": 629,
+            "rmse_m": 0.09255402838008826,
+            "peak_m": 0.1615039263341051,
+            "terminal_error_m": 0.11488185566119417,
+            "terminal_speed_mps": 0.19679305094770505,
+            "limited_ticks": 0
+          },
+          "condition": "fdfcbb04aad918472269234767325569fc5b7d92cdc038b040d1654e05ff8e38",
+          "measured": {
+            "p95_m": 0.14422774338268365,
+            "coverage": 0.8714499252615845,
+            "samples": 669,
+            "active_samples": 583,
+            "rmse_m": 0.11866384405265891,
+            "peak_m": 0.17994983939830353,
+            "terminal_error_m": 0.10574587543204587,
+            "terminal_speed_mps": 0.18260422586762404,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112314_988967\\trace.json",
+              "sha256": "a64c43eb2d6bf9512b649d1f45d577cb7f61f608a59c6c158441f34f0cb2283a"
+            }
+          }
+        },
+        "faster_turns": {
+          "predicted": {
+            "p95_m": 0.14675920806174397,
+            "coverage": 0.855755894590846,
+            "samples": 721,
+            "active_samples": 617,
+            "rmse_m": 0.09981626349027788,
+            "peak_m": 0.16729005433377403,
+            "terminal_error_m": 0.08813805066060446,
+            "terminal_speed_mps": 0.16255283736741494,
+            "limited_ticks": 0
+          },
+          "condition": "fdfcbb04aad918472269234767325569fc5b7d92cdc038b040d1654e05ff8e38",
+          "measured": {
+            "p95_m": 0.18325821883128712,
+            "coverage": 0.8545727136431784,
+            "samples": 667,
+            "active_samples": 570,
+            "rmse_m": 0.1357193187255221,
+            "peak_m": 0.2298700962837838,
+            "terminal_error_m": 0.07942685786668867,
+            "terminal_speed_mps": 0.15713753877760955,
+            "trace": {
+              "path": "logs\\dual_target_airsim_20261217_112339_836523\\trace.json",
+              "sha256": "a06548734093bd69ce9efc053ce199fdc12bf267973e6241d8175df26aac5b46"
+            }
+          }
+        }
+      },
+      "delta": {
+        "p95_m": {
+          "predicted_change": 0.006745381278790985,
+          "measured_change": 0.03903047544860347,
+          "matched": true
+        },
+        "terminal_error_m": {
+          "predicted_change": -0.026743805000589718,
+          "measured_change": -0.026319017565357206,
+          "matched": true
+        },
+        "terminal_speed_mps": {
+          "predicted_change": -0.03424021358029011,
+          "measured_change": -0.025466687090014484,
+          "matched": true
+        },
+        "rmse_m": {
+          "predicted_change": 0.007262235110189613,
+          "measured_change": 0.017055474672863183,
+          "matched": true
+        }
+      }
+    }
+  },
+  "ranking_passed": false
+}

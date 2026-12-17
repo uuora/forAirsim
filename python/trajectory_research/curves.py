@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 
-MAX_DEGREE = 14  # A seventh-degree path composed with a quadratic clock.
+MAX_DEGREE = 21  # A seventh-degree path composed with a cubic G4-B clock.
 
 
 def _array(value, name: str, ndim: int | None = None) -> np.ndarray:

@@ -1,0 +1,2383 @@
+{
+  "training_flights": 141,
+  "training_sources": [
+    {
+      "path": "logs\\dual_target_airsim_20261214_154548_970135\\states.csv",
+      "sha256": "3b34ca108cb8e2aa584601a613cefc5b2dd5800bd9e75bd22250a6b883e916a3"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_154615_217403\\states.csv",
+      "sha256": "5022866cb0c5a03a4952d4cb49b87bc4460ffade54ebbad184aeca6a8b4d68f8"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_155916_696098\\states.csv",
+      "sha256": "79a1f1e82415c54e2e38b6509c7a152499ba2c510b4a0f951e8ddc02cc4c9bf1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_155939_825358\\states.csv",
+      "sha256": "8113654ffdcfa6ab6b48d00f9fd2a1d5ef4dfe698a012d76f296fa43984283cb"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160306_338341\\states.csv",
+      "sha256": "8bf8e571c584adb7ce9976be8861f5fbcb89438586b7d08848f5b60e37e60f04"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160654_780870\\states.csv",
+      "sha256": "4bad107c612afd192d6ef755c02972a97d94b8142c7a183bc89bc4e0afc5f7dc"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160716_136077\\states.csv",
+      "sha256": "d07690c98d1d2c0b3d9432f54617558f056fc45d285743c1d3318479513257ad"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161015_735726\\states.csv",
+      "sha256": "f2b6dbe830cd817dce34339eee206c86a87bb4b49100dd3983f3fd0685f2bbef"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160953_779979\\states.csv",
+      "sha256": "8c935bf7a6b62924c95898d91902e203a7e975774abfb4faea7116dce5f4715e"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161609_486877\\states.csv",
+      "sha256": "fe995085be20cba7b8322c9d0c2387da37c8b31d5809acd2a3265a811f7203da"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161548_752782\\states.csv",
+      "sha256": "73727f16bc618827ed572a0313d715dae8b613ba0c6cf1136c6c0be9422e33a8"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161908_036575\\states.csv",
+      "sha256": "a35ad616ba1791368fb37e5e8f4b02c0ac5c662a26123aefa5f47ea639297928"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161931_702382\\states.csv",
+      "sha256": "61092e6ebba5ff11c2cb98e3f792340425a854df38bb6a37ecc2a2b031d04456"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162658_060550\\states.csv",
+      "sha256": "47ae1d663096339eba828eea7cd9dc78d86b0d789d36a522919457e8a111d6c9"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162727_277858\\states.csv",
+      "sha256": "ecc0151f6907e31f3e152efc17e1339618713a915e31831de359a97ec63f23e9"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_163532_960215\\states.csv",
+      "sha256": "04df7042d7501fc1c99642dd6867048342e489a6100b4c69c2b3b807e575a529"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_163600_975736\\states.csv",
+      "sha256": "2dd14a892559cff3c16c21f6d0e9153477e06f40a884865c600f2f61021ecef4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_163939_382089\\states.csv",
+      "sha256": "45f1c0f260795a550832741b6a335788809468c72b4a390e4be37fe6f2fc1462"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164251_761055\\states.csv",
+      "sha256": "811784a725e0f0ddbeb0391b6c3c8dd97542746b189191f4df11839946481293"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164318_174470\\states.csv",
+      "sha256": "7875c494d9b17d83ea4c11f0b67be3240d54f73f9ef3f41ee3ea4a3bf2b96ac9"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164852_568880\\states.csv",
+      "sha256": "6232ad3ad7832a674a94c586c3080b4c49f4c83cc4ad402d0011b335388c62ea"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164829_221059\\states.csv",
+      "sha256": "fd43dbee89b3c720aa73a6bc30bd1ece8bcb0045395b0fc3a5b6c39bb46a68bd"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170353_929055\\states.csv",
+      "sha256": "580e528837c3b36f45627fccd4676259745a0d81a44ec1187bb9e5483115e8f6"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170330_542485\\states.csv",
+      "sha256": "a82425efaf51b6471c51986dcd9e1c5d8593ddb45cdfbadcc1b3d945111e6e86"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170730_192719\\states.csv",
+      "sha256": "c6a61946732e4a88aedd1de7e95252f78d101c7539beb49fb9ce8a81944d6536"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170757_447117\\states.csv",
+      "sha256": "6c05329569d24487885000e6f1228bdbb8165e6898106a4b59c887931aba6fe4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171708_800131\\states.csv",
+      "sha256": "e82537e401f2d78b9e144b634162308370e41cd8fc44ede7ece5e51e61552a0e"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171741_689084\\states.csv",
+      "sha256": "75bb23bbc81c8ad2a6d62d2ecbd915c7f60ebaf0b753822ee75a23c9c097f8ec"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172400_271949\\states.csv",
+      "sha256": "3a2b46680e1fd15663035d76f252ac919697fe619901e21d632e6dc345fda46b"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172428_919158\\states.csv",
+      "sha256": "a4b5e36748b43061a97b218ba08d0bad28b3f24a08ca1c4d34f81886b1f13342"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172829_356495\\states.csv",
+      "sha256": "6fa4a3cf3b9d28bbc47aafa7069533e8a0c6ec4d9c08483bd94962e953420c09"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172801_003680\\states.csv",
+      "sha256": "d7b444fe3fb734a5e76cc17f8946b73625215e2fadd34fe8757f502780c350c8"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091748_474312\\states.csv",
+      "sha256": "ff9c8c496c49cbf97645d9b092cbd6a6316e14f5f4618b13d54bbd2a74176d1a"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091815_927090\\states.csv",
+      "sha256": "45f8487d40a397adc867dde26c7f9f84962c62d8c2b0b8ce5d312b443230188c"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092316_879630\\states.csv",
+      "sha256": "5d9f59dce85dbe200e27733bcf681e94b3917949e683eb0f855d9dc7efa00359"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092251_511453\\states.csv",
+      "sha256": "62fa3c2d2dc8e1d6b9c07c8d81ec7e69ca0de2a7d41bac66028f34f445274049"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_093839_434631\\states.csv",
+      "sha256": "8decb60daaf0395740086f002c35ab7fdffca8c769f4516c131e019c8dc828d1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_093815_744337\\states.csv",
+      "sha256": "18ab3ae2eace991f1728f0dfbbf58616e39d2879e0f0e81901254278fdaca632"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094300_543392\\states.csv",
+      "sha256": "398a063e8b2e0963faa99a0a6c8c049ae22b3baa3f9db042648e2c9505447acb"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094328_415130\\states.csv",
+      "sha256": "7e97027d061c9f30ddf6cbdd014756904cca92e5f800dcdab4dbd78bc8e62520"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_154637_752065\\states.csv",
+      "sha256": "f0f1b3780eb15d7fc094d035c3faebe13702b49751ef7087b9ca2fadd915f439"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160002_328161\\states.csv",
+      "sha256": "9cdfa7de8ff1aa3e3bf35250efcf1546c595d06602e5d359d96137bc7c5410c9"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160330_819456\\states.csv",
+      "sha256": "99a0d1394274f7e72446d2851de387ad9559be54df6c5450282d3fd992269db8"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160355_310268\\states.csv",
+      "sha256": "26b1616bfcbf3731011fecda371180625bc0837adb86d28df563799b5b356a5a"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160756_365842\\states.csv",
+      "sha256": "c9cf1b9750ddb79f81b6645715ffbc71e4beca7fb05827e3df8b37e98addaa7f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160735_894801\\states.csv",
+      "sha256": "3ad9b134d9357c4bc5b9470cc79839587ca55ef2f824abfb68c33eb4061c0667"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161632_893376\\states.csv",
+      "sha256": "1d8299fd90593d94558d9e87b9bbb1e750b1ce0439a0fb8ae573b1a4c1c5e9ca"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161654_391946\\states.csv",
+      "sha256": "666e5d07c0c5e6787579b6900337640ee21d546f3a0bdaf8af3ecd8946f14e6e"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162019_651315\\states.csv",
+      "sha256": "979c51e1a793f797c8476ebbd888a60666bc6f4ea6e35f3948412428a47e4dac"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161955_893040\\states.csv",
+      "sha256": "69792fc15841637f28626fc1d9557c8e05381b01cd1ff7dcaa38461709a324f5"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162817_959411\\states.csv",
+      "sha256": "c0c395466d48481160294b7dd93f9ee4408572ae6608b173cd0bdd13b2138381"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162753_749614\\states.csv",
+      "sha256": "df8ed4f998a2d8a6322aa6637ab4eca3f7dc87db9e8d2924e29205be4b7c42a0"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164406_029467\\states.csv",
+      "sha256": "50963ba17e67af1fbc04622dccdb4596a6e7f1ccceddb6e355f39de27f5ef7f1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164918_308714\\states.csv",
+      "sha256": "ba53219baa78cb64b1c208f18c8e0eda524efc37594398000ac0c8550f09ee09"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164943_961459\\states.csv",
+      "sha256": "7cd17e7d0ea68eaf6cbdc43b7f9cf046f1c6d9b640c3811294249a9d7ae2d987"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170418_452668\\states.csv",
+      "sha256": "87582129a1c7806d0501434b61446f204c4d9cf5c6e25ca7d0189fa15b911e93"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170442_833661\\states.csv",
+      "sha256": "98ffdc396a64ce3ac251d04e68cc0a4063c6c10565e58f3c53d30a1ddcc06b93"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170846_814458\\states.csv",
+      "sha256": "2381bed989845293084d89b33b519fe9b87f42d652098cd1c1771d9b749db694"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170821_522154\\states.csv",
+      "sha256": "3a95747e4ebf371edf71b119da12083fea1bade9c8aeacc27f6c165c63b51aa2"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172518_629475\\states.csv",
+      "sha256": "c568a129644ccdc53cf9a7caaa99795d475241a249159ca4a647b981e74c8958"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172453_711652\\states.csv",
+      "sha256": "791f352d47afe084e372ab03460e909e566f878d72ad5d3c0de70dd4d4cb6466"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091904_637271\\states.csv",
+      "sha256": "b6eeaa4dd4392943c95e7444b11b4265f80c7c43d1f4c130cf8acdbff0beceaf"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091840_672705\\states.csv",
+      "sha256": "5be02131995f6ce3b2a6e1eb09090f139614886bd849ef7c9bf55bafecbfc2ff"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092346_676710\\states.csv",
+      "sha256": "0d630f5259cd8c5e7675004ddd1e95391c2a18bd82dc05d03c65c49fcb307884"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092416_679689\\states.csv",
+      "sha256": "741383bb6ecea2aafbe41e8272855907a8f96602423615735a2f0b197f8f11ef"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_093908_657515\\states.csv",
+      "sha256": "9e2b561a1d1b96ba90636b8fb49d3ac0df32617cd776a304d781d93204f21855"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_093937_692241\\states.csv",
+      "sha256": "634d287dcd9b27a65ab058495bf669497f4691d2e557b4240b719024ccf8dbc4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094418_404632\\states.csv",
+      "sha256": "f90094af9c32af6cdbb36e5e0c505c4c992b87b6edd5aed406cc8b4a902fc0cb"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094353_517216\\states.csv",
+      "sha256": "f1b3734e5412ad4dad4ee864d9c1be09203dc72571b935a82e652ff808857ba1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_154714_082971\\states.csv",
+      "sha256": "9b8acc15f21d7281d5352448e427fa7ce7ddae1996ec99db0029f4aa4085614c"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_154736_456676\\states.csv",
+      "sha256": "9c5d2944ce3be63fce58419dbf0f66476ad33b6e418f2d464aee17c868e051c3"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160040_456947\\states.csv",
+      "sha256": "854b501cba4c342d7b181d7280ff440590ac95be843e3b567377131c586411bb"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160105_587848\\states.csv",
+      "sha256": "9cfeb2702061bec4e7bf4d2fdba1ea06e44bb4be7b5041c6ed543ce3454ff8fe"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160439_907769\\states.csv",
+      "sha256": "3d13ad2435fe13755896f50d212bd775fc66fe4b849d80f3525c564a1a583c28"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160418_054914\\states.csv",
+      "sha256": "fdad8665a67e12f4b57b6bb72264208fb39f0480b078685f1707f6565e97b207"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160817_723205\\states.csv",
+      "sha256": "b946e6d3168aae8ea0341c1c463869330324940d20b2485f06720fd56c935142"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160839_954980\\states.csv",
+      "sha256": "ad976139137a7c54d1dfb518d198521a8744162b981cede3a2f95b79f2091507"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161103_797794\\states.csv",
+      "sha256": "c1752ed862cc257a8c0210b44cf0b6821d1cf42bf7e8c80ed7eda57e9cd4ae5b"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161041_883772\\states.csv",
+      "sha256": "e555cf1dd8ecb98f712ec774add292ed213038cce9f2f8c07de3399e286c8be6"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161733_958649\\states.csv",
+      "sha256": "d9ad61b778f29665c911aa1facf07a439ca3dcaf99cb20958b87943e7ae0fd59"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161714_419838\\states.csv",
+      "sha256": "5f0cdf076f7002d4687b22552be50f7f72f9f044de8f47ed28ea4f66cff29f2f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162042_991543\\states.csv",
+      "sha256": "925d611068c076192b873af83628dc413074301dfcb12d3efb7a443ebf0902fd"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162106_946793\\states.csv",
+      "sha256": "5a05ffef2f9f0122faa7e15838db08382c73a05c61805a06d0ea46b964f7731d"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162911_085671\\states.csv",
+      "sha256": "c0c8ff5ca7a937397de50b85ea8873caae15222d5aa5c2099c449d938a924305"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_163657_763416\\states.csv",
+      "sha256": "d6c3b3ab05697e10dc694797b508bf818304e3d78fa4ff81fc3ecedbcf421cb1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_163725_369996\\states.csv",
+      "sha256": "bc6b417601325479408392b9d3f869e86a5d2409a4c50d11e85305145e436d66"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164044_626843\\states.csv",
+      "sha256": "840d509d5dc80edbfb015857c5915f36f0f1a156b29bca04910b36a2241186d7"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164020_059630\\states.csv",
+      "sha256": "4d4ae2bdfc715f98fce75f0475ab27ebd47f8e5fe62288f73985f9c3e4dd26c1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164432_871460\\states.csv",
+      "sha256": "2aa528e25dc9d1331566358caa4c045a564bf3571e9be7f13eb1b399be56e0a0"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164500_318618\\states.csv",
+      "sha256": "168f8bf905b8db0dfa787ffb365d63c6a7dabc07fadcf8cb48211458f5054dce"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_165028_798311\\states.csv",
+      "sha256": "5623afd732fc72914b0b3db11e66cf6654ea82512bfa4502b77f7ad21354bf55"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_165007_212644\\states.csv",
+      "sha256": "4b01bf1c6ef37b4f250374192c6d82caec2ccd7790c737c54b8f19f59fbde763"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170528_382516\\states.csv",
+      "sha256": "4026832755015ee22ea247bc989be0310d8d799f2dca9a9d4ebe52c0a7a97752"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170505_738197\\states.csv",
+      "sha256": "ba9d3250d1787393cc07fb4c1a18a4b799b4ba32ae098c51bf62e79aa142564f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170914_679778\\states.csv",
+      "sha256": "f888559e2076be242a99568766d45788c841d08be45f31028659a59b410617c2"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170942_629893\\states.csv",
+      "sha256": "6d993d11f260d9d31a7fc3f0bace95ce79272f26752fcc33757ec3b5a81b81c4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171808_309948\\states.csv",
+      "sha256": "936da3282b9b6428b393cc2c1699669bf306df1f585d57600427a3fba08f263a"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171841_203228\\states.csv",
+      "sha256": "d24f316a90adac4b58d1dc210e305575c6de5261f5807fbe49c167763b20b294"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172547_140379\\states.csv",
+      "sha256": "b7b04481572fc2c7c99d4029c104004d424c60acf7730374ec4c84e0dc32ef56"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172615_879151\\states.csv",
+      "sha256": "7438a59b620b4afcd50cfa5d68701642495f89e29bd50e499e013d07745dc225"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091539_341767\\states.csv",
+      "sha256": "4e112439c4cb7fc934e798860d36b8f3cd226c8bdd96057ab4f11bb244c68ae9"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172907_880921\\states.csv",
+      "sha256": "7b3f1e76c5b3f23f2f74b93d154150bf9ecc1664e438a2831741a57b7b8b3506"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_091933_024673\\states.csv",
+      "sha256": "b5f9184c729216321f815c459217271c90a09f383dc5e94e8dabb9426c3e1ea4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092000_812652\\states.csv",
+      "sha256": "7ca91c1d19e567a228f6091ea14a4287c675a5d9ac2dd3741141cc21bd29b2b4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092506_965886\\states.csv",
+      "sha256": "70e63e86304d45cbda3a32839af9bfa30bfb84e9fc78c63f575a7921d9e38bc7"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092442_647411\\states.csv",
+      "sha256": "ec97b937697f9ebd4336df1f0cc1b7df970a5235330eeb20064b04b4668ab567"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094002_484546\\states.csv",
+      "sha256": "8f294d87840f24ae2869ee2e59bc14007cbb413694974d51885198e3f60eada4"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094446_205436\\states.csv",
+      "sha256": "4ed76e62d4e2716bd6f70f7b498fcf472d3ab5f9f0dee1af9f494ef954b43850"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094514_048174\\states.csv",
+      "sha256": "9da19030144885688bb463a5ded50ff15383dabe188db8a967bc11c5ed44bf90"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_155012_804533\\states.csv",
+      "sha256": "1fcbffc469cb5523d3c7da39accd68f6e932f8b5cb1f9f6c42b909705ed2bac1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_154757_097385\\states.csv",
+      "sha256": "cf24fc77567dffef93ebac6be3542aa6e80544e9557fa6da2b395ab84e2b2a05"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160148_908267\\states.csv",
+      "sha256": "d2f39d6f940f93d00111f5b3894e53b567a20af11d516c0bfcde7fccae082e0f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160127_078794\\states.csv",
+      "sha256": "1bf5d8aeeacadfae653359114acb74eca62865d305d29f1523d456808929c998"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160504_264244\\states.csv",
+      "sha256": "1e3f54fa98b19c07309bc7c02c72876b0d471b4e3bee876267e7189e2284477f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160536_080339\\states.csv",
+      "sha256": "29dd7a37959d1314b82462e4cf824b03d76d747879b72b301be70709750e9205"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160918_898979\\states.csv",
+      "sha256": "4fc1d4a022f7093c5558258f1eaaeed5849b9e584f16f7cee3f648cbc9708a7f"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_160859_403725\\states.csv",
+      "sha256": "842a80aacc5b6c8312bf4a26466a1917a82f878f0d1f8000476b6ffe18bb582e"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161756_136538\\states.csv",
+      "sha256": "a7576fe4a395ece01f7746d02897152b670cac6776eabf9df3313a634998f886"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_161818_048697\\states.csv",
+      "sha256": "b9f82e1db03ea7484f0297a476d3239316d384e8f502a39c2a8c6299e0fb4bc3"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162150_897101\\states.csv",
+      "sha256": "60628021debd41246b149236f490f5e4f36948facd255fd2fadf86467a141496"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162128_868285\\states.csv",
+      "sha256": "a76f04fbd5781229d7f4571e9e48dbfab2341b0c7a3a1106709e1e4adebac1ef"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162959_862222\\states.csv",
+      "sha256": "1504e445b63aacebf94760a44348d28d084ab73efa08f3adfead4a44f2dc8506"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_162934_410202\\states.csv",
+      "sha256": "4aba73951f1cc582711d949845b96e645207fc6a4df0bd48c357a5467acde91e"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164551_198026\\states.csv",
+      "sha256": "5956470fd5c99f17fad2befef5767df801cb213b0afd09858b2ec1388f62c980"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_164524_875432\\states.csv",
+      "sha256": "cfd5da3bca8ffa462346b45a813ef4a37d7ee0d2ef03c74add8bd2a83b57bb93"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_165054_353548\\states.csv",
+      "sha256": "27d1eb5e9af90c5f2f709cbf0a4bfd02e24f8ba26469a51fa47e9006bdea7997"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_165120_878933\\states.csv",
+      "sha256": "106fb0cd7c24cd972439925d10b6ae7539a1735e24313d7283d457523029c0cd"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170552_955969\\states.csv",
+      "sha256": "7321792aa569ddc123fb1e8259a515458fe81959a42f9fa7fcfdd6467e7037c5"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_170617_738133\\states.csv",
+      "sha256": "5bafd569c25a601f758d958d8215119cecc077fd36243b2a3832e4f9398baab3"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171030_749076\\states.csv",
+      "sha256": "924aafe5ceb8280ae4bf85d0eb36373a68b539205ac8226a094ae4d8ec5cc915"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_171006_512769\\states.csv",
+      "sha256": "90ff0e4e8ab42f8ca063d59200bd02b5b6b7f045b306725614df021c4fed0cf6"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172704_045785\\states.csv",
+      "sha256": "a79896f56f7728446a67d2b708bb440792aff11164f674e794ef8b4771ed8014"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261214_172639_530639\\states.csv",
+      "sha256": "17a08a18f50c7b24f254628fac721dec09493c80130a19760aaab9b2ba6722f8"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092048_565412\\states.csv",
+      "sha256": "889b5ab8edf0e6950b353d88388466384e795bc64b376ba57744a198b33614f6"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092024_442295\\states.csv",
+      "sha256": "3f5ffd00e4bbda681ee5fd5d1bfe4b9dd3a3b3b0a4644c7dc91d9e688015dc36"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092537_513703\\states.csv",
+      "sha256": "2716d5acafd2833cec29fe2809c8b88c96e2e7dc1c40e23846a46b90ffbeece1"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_092607_151982\\states.csv",
+      "sha256": "8898d2413c01a01923d84a44eb02f06129fa01176e7050f1cc0027c71553e34c"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094052_055026\\states.csv",
+      "sha256": "1ce186280728b5d41d66dbb99666e4ce3bb37c980f3537b37514da646160b342"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094121_142573\\states.csv",
+      "sha256": "8ecfa453520e8b6a86c5606b6398368216f31f5868e0e1be8c854d2d1e60c0f5"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094603_001623\\states.csv",
+      "sha256": "1fc8b75e449e626ce0865999b4da34f4c89b5d4bd1c6b1350113fd8db5b0a7c3"
+    },
+    {
+      "path": "logs\\dual_target_airsim_20261215_094538_225875\\states.csv",
+      "sha256": "ff3fcd9085017265ec70935ee437cb3f728f3888fa34dfa574fcb4231c0ce97d"
+    }
+  ],
+  "validation_route_suffixes": [
+    "-02",
+    "-07",
+    "-10"
+  ],
+  "training_batch": "before_start_heading_alignment",
+  "pilot_batch": "with_start_heading_alignment",
+  "archive_ranking": {
+    "turn_rmse_m": {
+      "pairs": 33,
+      "same_direction": 33,
+      "measurement_mae_m_or_mps": 0.017061632021152913
+    },
+    "terminal_error_m": {
+      "pairs": 33,
+      "same_direction": 32,
+      "measurement_mae_m_or_mps": 0.019533395619524885
+    },
+    "terminal_speed_mps": {
+      "pairs": 33,
+      "same_direction": 33,
+      "measurement_mae_m_or_mps": 0.023177935691241214
+    }
+  },
+  "pilot_ranking": {
+    "turn_rmse_m": {
+      "pairs": 3,
+      "same_direction": 3,
+      "measurement_mae_m_or_mps": 0.025218726038748907
+    },
+    "terminal_error_m": {
+      "pairs": 3,
+      "same_direction": 3,
+      "measurement_mae_m_or_mps": 0.03437675968292305
+    },
+    "terminal_speed_mps": {
+      "pairs": 3,
+      "same_direction": 3,
+      "measurement_mae_m_or_mps": 0.035738765689523444
+    }
+  },
+  "archive_validation": [
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155346_612716\\states.csv",
+        "sha256": "67de71afa6cc34b9086ba6604a8235b6287e1fb47b7983dfb7081ec7bae8df84"
+      },
+      "measured": {
+        "turn_rmse_m": 0.04594226196352588,
+        "terminal_error_m": 0.10059604016985013,
+        "terminal_speed_mps": 0.12083956040399912
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04359707976717074,
+        "terminal_error_m": 0.10613658820239749,
+        "terminal_speed_mps": 0.1379017033345027
+      },
+      "route": "random-3via-02",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155143_670999\\states.csv",
+        "sha256": "9c226416d5060f74c741c3c25cf404fd0dbccad05efd51ef9da407e03707b8d8"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1172006440994919,
+        "terminal_error_m": 0.17422526639812022,
+        "terminal_speed_mps": 0.20137150231221457
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11755409189441969,
+        "terminal_error_m": 0.12713940767763407,
+        "terminal_speed_mps": 0.1795778404729704
+      },
+      "route": "random-3via-02",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161223_411819\\states.csv",
+        "sha256": "c09e7c229ed3e0fbcb826519279de26c7aebfad32849c75b3309808b7ff2f957"
+      },
+      "measured": {
+        "turn_rmse_m": 0.049562207066634875,
+        "terminal_error_m": 0.08182223649370497,
+        "terminal_speed_mps": 0.15847806310245374
+      },
+      "predicted": {
+        "turn_rmse_m": 0.050354767125013515,
+        "terminal_error_m": 0.086332214702146,
+        "terminal_speed_mps": 0.16236248866525785
+      },
+      "route": "random-3via-07",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161246_182469\\states.csv",
+        "sha256": "1943eb9fe1d9d82af159bf5994dda1d6198bf97566d2c2bd79e09f4e5f89a241"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13642260654165864,
+        "terminal_error_m": 0.1625434173990849,
+        "terminal_speed_mps": 0.20987395775425535
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10940633916151193,
+        "terminal_error_m": 0.11692218576866224,
+        "terminal_speed_mps": 0.1722239870746856
+      },
+      "route": "random-3via-07",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162301_175540\\states.csv",
+        "sha256": "98d1286c548eaadfa7a5dd4664708ddd963ca46f2b04960fa57af707b39aba63"
+      },
+      "measured": {
+        "turn_rmse_m": 0.05328469844745841,
+        "terminal_error_m": 0.07320564949219703,
+        "terminal_speed_mps": 0.11455584137463656
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04176416147141104,
+        "terminal_error_m": 0.08255991347379368,
+        "terminal_speed_mps": 0.12664652900041176
+      },
+      "route": "random-3via-10",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162240_576518\\states.csv",
+        "sha256": "a77540711dfeb3a20cd6e676f336711fc19ba0e199a5c04c3fc678081c50d535"
+      },
+      "measured": {
+        "turn_rmse_m": 0.14877062137178418,
+        "terminal_error_m": 0.1610603463758739,
+        "terminal_speed_mps": 0.21622751081615718
+      },
+      "predicted": {
+        "turn_rmse_m": 0.1105913859363895,
+        "terminal_error_m": 0.11217024166940541,
+        "terminal_speed_mps": 0.16616475997948635
+      },
+      "route": "random-3via-10",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163129_595610\\states.csv",
+        "sha256": "15de63b406df88f379c59921647fc003f9c0e733edabe19aa56d216befe3312a"
+      },
+      "measured": {
+        "turn_rmse_m": 0.050851730350625846,
+        "terminal_error_m": 0.038387640720025144,
+        "terminal_speed_mps": 0.09822762406384378
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04633195461388065,
+        "terminal_error_m": 0.03960685621638113,
+        "terminal_speed_mps": 0.12368174152051639
+      },
+      "route": "random-4via-02",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163104_677487\\states.csv",
+        "sha256": "eada11bd1b062eaad991cff4ec4f1003fc1a3b607bfd4686923dd1b1f3923d80"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11669091300513695,
+        "terminal_error_m": 0.07461264521621229,
+        "terminal_speed_mps": 0.13585036902762282
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09834583344008396,
+        "terminal_error_m": 0.11219070502155129,
+        "terminal_speed_mps": 0.19568184089344023
+      },
+      "route": "random-4via-02",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_165354_845861\\states.csv",
+        "sha256": "98ea91cc929092d87e78e4c01477740e3dc6023b08b283aca97bbd69d21ca9d4"
+      },
+      "measured": {
+        "turn_rmse_m": 0.057305190762034094,
+        "terminal_error_m": 0.03955404161182109,
+        "terminal_speed_mps": 0.0997266961367302
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04827872429533392,
+        "terminal_error_m": 0.034463536853726114,
+        "terminal_speed_mps": 0.12490301183641876
+      },
+      "route": "random-4via-07",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_165423_668116\\states.csv",
+        "sha256": "fbdbf122e67cceeec71a27c61f69ed8398182ee3f4529f470df9161f104f5b35"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13768702112928344,
+        "terminal_error_m": 0.09828662964956254,
+        "terminal_speed_mps": 0.18818956412692814
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11468004475477175,
+        "terminal_error_m": 0.11185561917983736,
+        "terminal_speed_mps": 0.22038193424148908
+      },
+      "route": "random-4via-07",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171339_548163\\states.csv",
+        "sha256": "72f9cb4ea177d8674d23468c9291c6cf40d86501cf4fbc94922c6fa079292d42"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06902035669623986,
+        "terminal_error_m": 0.10335968402885064,
+        "terminal_speed_mps": 0.18697529888355804
+      },
+      "predicted": {
+        "turn_rmse_m": 0.059504538862094385,
+        "terminal_error_m": 0.10699291396252195,
+        "terminal_speed_mps": 0.19049580969290467
+      },
+      "route": "random-4via-10",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171314_954764\\states.csv",
+        "sha256": "0c449bb4234ae5aacf5f751aec59b74a254a683178f1281e1d1c8d6ea2e65f6a"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13949673767801082,
+        "terminal_error_m": 0.14427466232719077,
+        "terminal_speed_mps": 0.22635899047128305
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11588467154684985,
+        "terminal_error_m": 0.11177706605966214,
+        "terminal_speed_mps": 0.1991969862550143
+      },
+      "route": "random-4via-10",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172020_082603\\states.csv",
+        "sha256": "09f925a244ad65c9042d9b4ca49eee9abf3d5e99dd2702c6d9006916c45322ab"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06143743178504179,
+        "terminal_error_m": 0.07211447095808668,
+        "terminal_speed_mps": 0.18596999574803302
+      },
+      "predicted": {
+        "turn_rmse_m": 0.05939394105460677,
+        "terminal_error_m": 0.08556723319692222,
+        "terminal_speed_mps": 0.18856473002774773
+      },
+      "route": "random-5via-02",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171955_769850\\states.csv",
+        "sha256": "4f5577ffdef1edafe7aa346be1be3a04c40817bef7d02dbbe8a90fe1fd45decf"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13794047039658083,
+        "terminal_error_m": 0.1256373373799567,
+        "terminal_speed_mps": 0.24037672084293513
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10834760638000372,
+        "terminal_error_m": 0.11245712297666398,
+        "terminal_speed_mps": 0.20944519046861793
+      },
+      "route": "random-5via-02",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_092913_644524\\states.csv",
+        "sha256": "10c5c181a9ac9d5b2c296982193782e49e91a18e83960193eff54d81186bf0fb"
+      },
+      "measured": {
+        "turn_rmse_m": 0.04959402994764486,
+        "terminal_error_m": 0.06595685143495313,
+        "terminal_speed_mps": 0.16922249708591466
+      },
+      "predicted": {
+        "turn_rmse_m": 0.042882722062621385,
+        "terminal_error_m": 0.07323413914810104,
+        "terminal_speed_mps": 0.17391282739762906
+      },
+      "route": "random-5via-07",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_092944_911074\\states.csv",
+        "sha256": "39adb6d060c970ad11025cdc760ea98cef55d87c37d061df04533e7ed6bcceeb"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1165185287526952,
+        "terminal_error_m": 0.13370774319486914,
+        "terminal_speed_mps": 0.2496579135893354
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10566174371777944,
+        "terminal_error_m": 0.1088751199707192,
+        "terminal_speed_mps": 0.22520803379592583
+      },
+      "route": "random-5via-07",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_094822_405988\\states.csv",
+        "sha256": "0be26e2c739859581a407cffb276c2e6b4f506f91978e96028cdb28b16315340"
+      },
+      "measured": {
+        "turn_rmse_m": 0.05519199566514004,
+        "terminal_error_m": 0.1049580819048662,
+        "terminal_speed_mps": 0.15494864841585132
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04923406593982581,
+        "terminal_error_m": 0.10226951476398376,
+        "terminal_speed_mps": 0.16473322064313878
+      },
+      "route": "random-5via-10",
+      "method": "quintic-bspline",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_094755_382671\\states.csv",
+        "sha256": "0562bfaa20c1a9b3be4be45356d3c5a2adf05068690aa746cac6e216b86e8854"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13899610723423797,
+        "terminal_error_m": 0.1341153489926995,
+        "terminal_speed_mps": 0.20910528955388955
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10674089398851497,
+        "terminal_error_m": 0.10146116833365804,
+        "terminal_speed_mps": 0.18062080412274448
+      },
+      "route": "random-5via-10",
+      "method": "quintic-bspline",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155559_313610\\states.csv",
+        "sha256": "0697c07babcc5d1f390c2497d0f2f39f8b41fa51953de384998988f0af2c1da0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06630720194403023,
+        "terminal_error_m": 0.04158717736688581,
+        "terminal_speed_mps": 0.09603247549178952
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07173538973718446,
+        "terminal_error_m": 0.026836176379752042,
+        "terminal_speed_mps": 0.12592041474142876
+      },
+      "route": "random-3via-02",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155623_309767\\states.csv",
+        "sha256": "d1e5fd742e9990e7c01c69a5fb684fe1b109d24d9e8c439ca176e703390122dd"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11410875312372742,
+        "terminal_error_m": 0.09480248812009621,
+        "terminal_speed_mps": 0.1505573377753125
+      },
+      "predicted": {
+        "turn_rmse_m": 0.1197529482115519,
+        "terminal_error_m": 0.12285762444175338,
+        "terminal_speed_mps": 0.17866801083343242
+      },
+      "route": "random-3via-02",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161333_017129\\states.csv",
+        "sha256": "eb901b051d08a3b6d2096f8bf3a24af6d1288f359e4dea6f05acb2c40de9b37a"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06855713548900476,
+        "terminal_error_m": 0.03989623527924863,
+        "terminal_speed_mps": 0.10918425193632104
+      },
+      "predicted": {
+        "turn_rmse_m": 0.06406615869568288,
+        "terminal_error_m": 0.0302196608431832,
+        "terminal_speed_mps": 0.1231164357550955
+      },
+      "route": "random-3via-07",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161312_819166\\states.csv",
+        "sha256": "03ad3f4ecb386cdb83d58255b05ff96ec486312b838d42bf6250058e2ebf413b"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11471374557020934,
+        "terminal_error_m": 0.1277128298043422,
+        "terminal_speed_mps": 0.20286042025544726
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09744122168004236,
+        "terminal_error_m": 0.1126825317189947,
+        "terminal_speed_mps": 0.1948764930850847
+      },
+      "route": "random-3via-07",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162324_238461\\states.csv",
+        "sha256": "35c298cd8f458f5b3c84cb473e92b9d6984f26a297b5d59409ddda3e49072ad0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.07924557751124105,
+        "terminal_error_m": 0.04102703502711414,
+        "terminal_speed_mps": 0.10321257502998882
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07301190388666953,
+        "terminal_error_m": 0.029988749787618434,
+        "terminal_speed_mps": 0.1171967748700276
+      },
+      "route": "random-3via-10",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162346_983919\\states.csv",
+        "sha256": "86de2050abb8cc440e4242b5857915a33bee37ac6e1e75d8a88543c0d1a479dc"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13621839348041634,
+        "terminal_error_m": 0.12188265989643905,
+        "terminal_speed_mps": 0.18725405980549356
+      },
+      "predicted": {
+        "turn_rmse_m": 0.12050669889142285,
+        "terminal_error_m": 0.11580336600557035,
+        "terminal_speed_mps": 0.17643135515688002
+      },
+      "route": "random-3via-10",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163226_841198\\states.csv",
+        "sha256": "d02d1f88365597061e365ffe859080e03951512920bd7fdab821ed1e7ca436d0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11436309286322563,
+        "terminal_error_m": 0.07954939004287896,
+        "terminal_speed_mps": 0.12908915158524328
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09521736206884096,
+        "terminal_error_m": 0.10841049659962523,
+        "terminal_speed_mps": 0.19883660311821807
+      },
+      "route": "random-4via-02",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_165513_917222\\states.csv",
+        "sha256": "095b4de892486636be350073977cea2d565f43e7558919f548ca079efbf4ae71"
+      },
+      "measured": {
+        "turn_rmse_m": 0.08014999901611247,
+        "terminal_error_m": 0.04362338363121512,
+        "terminal_speed_mps": 0.037535895914704596
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07402651880030128,
+        "terminal_error_m": 0.011034637624427404,
+        "terminal_speed_mps": 0.06714508450221454
+      },
+      "route": "random-4via-07",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_165448_108158\\states.csv",
+        "sha256": "98feabe4eebecc74c169f32cf9390273124744b9714ce0191aa3a2507dd6f52f"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11802234941286173,
+        "terminal_error_m": 0.0878987224059603,
+        "terminal_speed_mps": 0.1658674772688347
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11568707210827613,
+        "terminal_error_m": 0.11202473469717482,
+        "terminal_speed_mps": 0.2163126428744335
+      },
+      "route": "random-4via-07",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171406_159536\\states.csv",
+        "sha256": "b5dd348e0b45dc9c11af981fe8fdfe7fac228d537338c4ce185c4021c5c7aca1"
+      },
+      "measured": {
+        "turn_rmse_m": 0.08400756395071457,
+        "terminal_error_m": 0.04481657641494464,
+        "terminal_speed_mps": 0.13503796656792474
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07389974727440865,
+        "terminal_error_m": 0.03511276732978183,
+        "terminal_speed_mps": 0.14300813840765175
+      },
+      "route": "random-4via-10",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171432_960231\\states.csv",
+        "sha256": "57647f995f1d971e6ba143b1646d2367ea8fc4ce7eac07a6dd84afaa2d3e2f59"
+      },
+      "measured": {
+        "turn_rmse_m": 0.17181530892537356,
+        "terminal_error_m": 0.12447400869839154,
+        "terminal_speed_mps": 0.1961826696014865
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11634426932572534,
+        "terminal_error_m": 0.1145100109665092,
+        "terminal_speed_mps": 0.18574878849834675
+      },
+      "route": "random-4via-10",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172046_651122\\states.csv",
+        "sha256": "ceddb01fafddea52b1e3faca86c683eb02eccfb92018704dd06096c709b10b4e"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06826695827652271,
+        "terminal_error_m": 0.044756068175402425,
+        "terminal_speed_mps": 0.12628483435797438
+      },
+      "predicted": {
+        "turn_rmse_m": 0.06277041033179688,
+        "terminal_error_m": 0.03244092092872378,
+        "terminal_speed_mps": 0.13860298235288862
+      },
+      "route": "random-5via-02",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093038_900796\\states.csv",
+        "sha256": "70eb6810d927a0945e60bfd6f1a6715ac0c532506df3aad02a79e8bef024a412"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06439863501698094,
+        "terminal_error_m": 0.04200714355115122,
+        "terminal_speed_mps": 0.10220454642620098
+      },
+      "predicted": {
+        "turn_rmse_m": 0.05990508791892336,
+        "terminal_error_m": 0.025635851694875828,
+        "terminal_speed_mps": 0.11815292882716215
+      },
+      "route": "random-5via-07",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093011_747148\\states.csv",
+        "sha256": "a3585d066dfdad78c4d30112f292793b36be643b2d7a6eeb1fc9cd1f743ddcb0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13487156016518823,
+        "terminal_error_m": 0.13119945163890626,
+        "terminal_speed_mps": 0.2323456484166212
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11004211995707514,
+        "terminal_error_m": 0.1136935312441195,
+        "terminal_speed_mps": 0.20680334452430743
+      },
+      "route": "random-5via-07",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_094852_387961\\states.csv",
+        "sha256": "9f391081eb6eebffb21e8d65aca3dd99b5ad940b0f69a278fa0dc379dd2abf4d"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06046333286057037,
+        "terminal_error_m": 0.04501817760790541,
+        "terminal_speed_mps": 0.0964964154336683
+      },
+      "predicted": {
+        "turn_rmse_m": 0.061615022062049045,
+        "terminal_error_m": 0.028257322317757013,
+        "terminal_speed_mps": 0.11636115675030183
+      },
+      "route": "random-5via-10",
+      "method": "polynomial-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_094925_903912\\states.csv",
+        "sha256": "e3190294721e0ad02f3ca38b5431b8cb550ae2b94052102d9e02ea7766b50255"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13641033511239012,
+        "terminal_error_m": 0.09569040672483409,
+        "terminal_speed_mps": 0.177700220082746
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10158574473838751,
+        "terminal_error_m": 0.10627286891464167,
+        "terminal_speed_mps": 0.18789571542942268
+      },
+      "route": "random-5via-10",
+      "method": "polynomial-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155706_568083\\states.csv",
+        "sha256": "16345747acbffaf9779685394f586cc2a2d8d538d3078190741d55e8c52d3600"
+      },
+      "measured": {
+        "turn_rmse_m": 0.05452276785237985,
+        "terminal_error_m": 0.050274486101670846,
+        "terminal_speed_mps": 0.12688533609630862
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04026285219470858,
+        "terminal_error_m": 0.04337735284073726,
+        "terminal_speed_mps": 0.1374701454680275
+      },
+      "route": "random-3via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155646_624793\\states.csv",
+        "sha256": "1f110ae06bbcbf2229429aa1b5191364401d3174b21c0f54d1e7ee271ffb1f5d"
+      },
+      "measured": {
+        "turn_rmse_m": 0.14182581328794697,
+        "terminal_error_m": 0.14675008731415842,
+        "terminal_speed_mps": 0.2072989713478007
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11236992778305561,
+        "terminal_error_m": 0.12427720752561344,
+        "terminal_speed_mps": 0.18553385678876397
+      },
+      "route": "random-3via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161354_852326\\states.csv",
+        "sha256": "bc5bd8090a6303404e716d308d5b94ed236b4d54ebc9442c1fc54b87983ce8c3"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06265453114719115,
+        "terminal_error_m": 0.057419641574859064,
+        "terminal_speed_mps": 0.12309239532412487
+      },
+      "predicted": {
+        "turn_rmse_m": 0.0471780161270152,
+        "terminal_error_m": 0.04143894675775302,
+        "terminal_speed_mps": 0.1302338992023421
+      },
+      "route": "random-3via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161417_219808\\states.csv",
+        "sha256": "b9d473fa91af22f8a01c03dfec9574b59306e9faafa4b65854644a93fd152174"
+      },
+      "measured": {
+        "turn_rmse_m": 0.14198469312718373,
+        "terminal_error_m": 0.17502984292332105,
+        "terminal_speed_mps": 0.2607515246359828
+      },
+      "predicted": {
+        "turn_rmse_m": 0.1040630803458934,
+        "terminal_error_m": 0.11917438596849168,
+        "terminal_speed_mps": 0.19249651691788147
+      },
+      "route": "random-3via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162429_513552\\states.csv",
+        "sha256": "529e5bb2155f411651b25559520f1054b684e62c69cd10a457d866cc934e8708"
+      },
+      "measured": {
+        "turn_rmse_m": 0.10593005864519346,
+        "terminal_error_m": 0.050012329031818785,
+        "terminal_speed_mps": 0.1203537611832455
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04873856627375896,
+        "terminal_error_m": 0.04202228168849652,
+        "terminal_speed_mps": 0.12463568068343965
+      },
+      "route": "random-3via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163316_566550\\states.csv",
+        "sha256": "938d0ca398e3c650472e87a0ae8796a6f332b10839f394bd9329705575bc2c79"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06309436190304783,
+        "terminal_error_m": 0.04140754766309947,
+        "terminal_speed_mps": 0.03716338471459357
+      },
+      "predicted": {
+        "turn_rmse_m": 0.05549339786425943,
+        "terminal_error_m": 0.017045520487854675,
+        "terminal_speed_mps": 0.06951190171570598
+      },
+      "route": "random-4via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163252_008590\\states.csv",
+        "sha256": "c35ae5b886bd91539062bc973166273082ca913bc94be56446c19707ba05b30b"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13813974782346117,
+        "terminal_error_m": 0.07152429610531921,
+        "terminal_speed_mps": 0.13394221451106733
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10533491085358315,
+        "terminal_error_m": 0.10569552292345247,
+        "terminal_speed_mps": 0.19596494010765939
+      },
+      "route": "random-4via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_165542_462498\\states.csv",
+        "sha256": "de77bf53986bae8a8ec86f59409e2ec5021c9529b74edd5070ce0a1c40418bea"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06089732437504491,
+        "terminal_error_m": 0.04303797426421775,
+        "terminal_speed_mps": 0.047697862735709876
+      },
+      "predicted": {
+        "turn_rmse_m": 0.051282319338350243,
+        "terminal_error_m": 0.015344212093932412,
+        "terminal_speed_mps": 0.07296877356470557
+      },
+      "route": "random-4via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_170120_633622\\states.csv",
+        "sha256": "26d2cd895f6e442cc61e5b3338324eb1262aa613bac313ec802a690ad1464f51"
+      },
+      "measured": {
+        "turn_rmse_m": 0.16464641314171174,
+        "terminal_error_m": 0.11585091679083305,
+        "terminal_speed_mps": 0.17632764229230724
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11686806954504107,
+        "terminal_error_m": 0.11952525505860681,
+        "terminal_speed_mps": 0.20110862725212378
+      },
+      "route": "random-4via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171522_022217\\states.csv",
+        "sha256": "e51c782b2b6a8655033828a48ba7028b3afbd22cf8cce43fce5d8b50f0b2609b"
+      },
+      "measured": {
+        "turn_rmse_m": 0.08743764838887924,
+        "terminal_error_m": 0.06686869367510156,
+        "terminal_speed_mps": 0.15409236407708982
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07485747317600366,
+        "terminal_error_m": 0.05033753747221986,
+        "terminal_speed_mps": 0.15405279997609891
+      },
+      "route": "random-4via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171457_893960\\states.csv",
+        "sha256": "81ff1833a7e7844abff230d593c27c429c00a68bf36539188718ff938636fd7c"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1759480876889567,
+        "terminal_error_m": 0.15772677743735591,
+        "terminal_speed_mps": 0.23516699887896236
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11530421190811185,
+        "terminal_error_m": 0.11674441133171697,
+        "terminal_speed_mps": 0.1869478865238228
+      },
+      "route": "random-4via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172152_915305\\states.csv",
+        "sha256": "f518a031660d58efdd895b115357abc30b07cbc39000547d14f146d6b0b004bb"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06700693132445285,
+        "terminal_error_m": 0.05442636716331008,
+        "terminal_speed_mps": 0.13311618290267757
+      },
+      "predicted": {
+        "turn_rmse_m": 0.059204979464277774,
+        "terminal_error_m": 0.041905060709171285,
+        "terminal_speed_mps": 0.14114451800836134
+      },
+      "route": "random-5via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172129_450373\\states.csv",
+        "sha256": "0e5310c8d756a53eff1d620bb3e74fce0fd304155c788c69c776d1e82af96fe1"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1490197212759402,
+        "terminal_error_m": 0.15014916715042995,
+        "terminal_speed_mps": 0.24265415647205907
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10573169443556071,
+        "terminal_error_m": 0.11344783350970641,
+        "terminal_speed_mps": 0.2177862154991445
+      },
+      "route": "random-5via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093110_024901\\states.csv",
+        "sha256": "7d105678c6d44b806bce968efa460620c03821885b06756d460dacee36754549"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06259704866961213,
+        "terminal_error_m": 0.0539718093009844,
+        "terminal_speed_mps": 0.12296330372548461
+      },
+      "predicted": {
+        "turn_rmse_m": 0.05080036737931246,
+        "terminal_error_m": 0.03799216917392036,
+        "terminal_speed_mps": 0.12966927726909505
+      },
+      "route": "random-5via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093141_295945\\states.csv",
+        "sha256": "4051bcd532713efc20bffb130f20783999e9b767d737e6a822cfe53d4cfde8d4"
+      },
+      "measured": {
+        "turn_rmse_m": 0.15354019946046538,
+        "terminal_error_m": 0.1528573510221401,
+        "terminal_speed_mps": 0.28089433502518185
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10158829700687533,
+        "terminal_error_m": 0.11177895360928365,
+        "terminal_speed_mps": 0.21003281175043279
+      },
+      "route": "random-5via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_095019_292332\\states.csv",
+        "sha256": "d9fb4fdd35c897c369c5da6836eb96f75c51ce4fbd5b6fce2241943ddcda1764"
+      },
+      "measured": {
+        "turn_rmse_m": 0.05032137584776816,
+        "terminal_error_m": 0.05792905121505327,
+        "terminal_speed_mps": 0.1221167219402025
+      },
+      "predicted": {
+        "turn_rmse_m": 0.04792666777597991,
+        "terminal_error_m": 0.04185224277095154,
+        "terminal_speed_mps": 0.12976589936144045
+      },
+      "route": "random-5via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_094954_290264\\states.csv",
+        "sha256": "ea2cb80959d0d811ee2121f3f7e9093b3e773426322d14537ff6f8cbb811662c"
+      },
+      "measured": {
+        "turn_rmse_m": 0.14332234072359787,
+        "terminal_error_m": 0.14375083015013956,
+        "terminal_speed_mps": 0.2324217977965461
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10329347755790669,
+        "terminal_error_m": 0.10140455454179734,
+        "terminal_speed_mps": 0.2067454671262374
+      },
+      "route": "random-5via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155730_265451\\states.csv",
+        "sha256": "968af7a532d0508a68056094ede743e8aefa4cce0840e2ad7aeadc8665ea2433"
+      },
+      "measured": {
+        "turn_rmse_m": 0.0665059886494839,
+        "terminal_error_m": 0.041658278632243306,
+        "terminal_speed_mps": 0.09613379570202722
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07218326939438517,
+        "terminal_error_m": 0.026125912238674772,
+        "terminal_speed_mps": 0.12566644288060747
+      },
+      "route": "random-3via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_155754_266101\\states.csv",
+        "sha256": "58da98ce6e061fa2623dd785afab623b18630e2ce22a30a1bd10441439d774e9"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11223253597666592,
+        "terminal_error_m": 0.09608883362323567,
+        "terminal_speed_mps": 0.15284925094616864
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11992848032595618,
+        "terminal_error_m": 0.11781907023355083,
+        "terminal_speed_mps": 0.20021221065651953
+      },
+      "route": "random-3via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161456_379802\\states.csv",
+        "sha256": "6a599a74d27b94880a38862490dd37f26dd3ce2b75e53b4f366236b857cf270a"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06978868928477737,
+        "terminal_error_m": 0.03989287025754927,
+        "terminal_speed_mps": 0.10489591755712971
+      },
+      "predicted": {
+        "turn_rmse_m": 0.06410149310646161,
+        "terminal_error_m": 0.028794965192407887,
+        "terminal_speed_mps": 0.11914078153034852
+      },
+      "route": "random-3via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_161436_446148\\states.csv",
+        "sha256": "e4305cf39e6c9e7e576db8509dac4a8e6255257ceb81811855dcc1b585752f2e"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11502601670019665,
+        "terminal_error_m": 0.12944688981565913,
+        "terminal_speed_mps": 0.20722721389715756
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09734017165301637,
+        "terminal_error_m": 0.11571635785718609,
+        "terminal_speed_mps": 0.18448610816673147
+      },
+      "route": "random-3via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162459_532603\\states.csv",
+        "sha256": "9765a0eac926f0f3fb1ee98505404819b94eb51df9a59146c943c30793d33fa1"
+      },
+      "measured": {
+        "turn_rmse_m": 0.0778496631297216,
+        "terminal_error_m": 0.041118278703694694,
+        "terminal_speed_mps": 0.1016878465191789
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07199379686404477,
+        "terminal_error_m": 0.028859412152750803,
+        "terminal_speed_mps": 0.1153141123875697
+      },
+      "route": "random-3via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_162522_965804\\states.csv",
+        "sha256": "438768279ae0495289d9a029615652830e652046fd98c934c9151252f89ec94a"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13556944747095245,
+        "terminal_error_m": 0.12497815985957283,
+        "terminal_speed_mps": 0.18797181446840558
+      },
+      "predicted": {
+        "turn_rmse_m": 0.1209998822379866,
+        "terminal_error_m": 0.11736846703859478,
+        "terminal_speed_mps": 0.17373469646852338
+      },
+      "route": "random-3via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163345_429278\\states.csv",
+        "sha256": "9cd9ada54de13fcf0fb780b14cb215032efde3c3c0b3883e82134f2314161e63"
+      },
+      "measured": {
+        "turn_rmse_m": 0.05781342381321982,
+        "terminal_error_m": 0.042869989431833753,
+        "terminal_speed_mps": 0.034384529400470425
+      },
+      "predicted": {
+        "turn_rmse_m": 0.05423792950558806,
+        "terminal_error_m": 0.013892926188784144,
+        "terminal_speed_mps": 0.06648644339713553
+      },
+      "route": "random-4via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_163415_384701\\states.csv",
+        "sha256": "f2a422c93ac6e440cc0ade389e7be2f14cbcfc582317d2fc569489133aa52e43"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11239111310583072,
+        "terminal_error_m": 0.0759806046715427,
+        "terminal_speed_mps": 0.13226830076730428
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09456919495237978,
+        "terminal_error_m": 0.11066612640082159,
+        "terminal_speed_mps": 0.19334683187645388
+      },
+      "route": "random-4via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_170210_874446\\states.csv",
+        "sha256": "480e126580c9de2a3db96e378d1a70509cec2ceb1bb84650e24dd8d968907a0c"
+      },
+      "measured": {
+        "turn_rmse_m": 0.08077490753348537,
+        "terminal_error_m": 0.043465415286198426,
+        "terminal_speed_mps": 0.033616568446988425
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07535835733464584,
+        "terminal_error_m": 0.011157508819487691,
+        "terminal_speed_mps": 0.06392528783431023
+      },
+      "route": "random-4via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_170144_800360\\states.csv",
+        "sha256": "bea7d5e0d0e8391cb6a78bce79490c3c6fadc67e519a1e8ae1c5d908a6c4cb03"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11689570646401384,
+        "terminal_error_m": 0.09121774084120582,
+        "terminal_speed_mps": 0.16889256636613026
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11561884724199209,
+        "terminal_error_m": 0.11427378836252657,
+        "terminal_speed_mps": 0.20010747336139184
+      },
+      "route": "random-4via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171548_577020\\states.csv",
+        "sha256": "7150754c68d3f6243ef8e298500b972fa59cda1bb0b61bc5b689667552d7a8c7"
+      },
+      "measured": {
+        "turn_rmse_m": 0.08577049946326647,
+        "terminal_error_m": 0.044699355416790286,
+        "terminal_speed_mps": 0.13255644204288503
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07465495942950792,
+        "terminal_error_m": 0.03372551199283374,
+        "terminal_speed_mps": 0.13960659755516264
+      },
+      "route": "random-4via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_171614_552947\\states.csv",
+        "sha256": "a7b6fe5a69c987ba535d040cc75e23e0f3453fefc7e0e30f87605de6795b5059"
+      },
+      "measured": {
+        "turn_rmse_m": 0.16855376291138463,
+        "terminal_error_m": 0.12317354438512904,
+        "terminal_speed_mps": 0.20012256601252296
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11584140020324162,
+        "terminal_error_m": 0.11319735755096444,
+        "terminal_speed_mps": 0.19159653277104255
+      },
+      "route": "random-4via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172219_649770\\states.csv",
+        "sha256": "4feb2d29c28026e83cd3c58c26c8973ad15bc8abd330e0bc0d23993ddf88ee7f"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06901069718700874,
+        "terminal_error_m": 0.04444344570072399,
+        "terminal_speed_mps": 0.11751648646622849
+      },
+      "predicted": {
+        "turn_rmse_m": 0.06321306229161121,
+        "terminal_error_m": 0.030859694387529824,
+        "terminal_speed_mps": 0.13102161738534868
+      },
+      "route": "random-5via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261214_172246_889423\\states.csv",
+        "sha256": "f87ade66a97baa55e7957583c18b6c155b280b3120bee03f0a4706d1ef1b0ae0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.12974441129366496,
+        "terminal_error_m": 0.12346922671115401,
+        "terminal_speed_mps": 0.21753614589227688
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09550235053275671,
+        "terminal_error_m": 0.11455175132133212,
+        "terminal_speed_mps": 0.210858162479566
+      },
+      "route": "random-5via-02",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093234_720899\\states.csv",
+        "sha256": "022d475e2ec23776c1888375ec15819053aaec8b04032b25e0e14d90f719bbc5"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06515127786113437,
+        "terminal_error_m": 0.04229264008937624,
+        "terminal_speed_mps": 0.09476825550765096
+      },
+      "predicted": {
+        "turn_rmse_m": 0.06066359133235529,
+        "terminal_error_m": 0.024462299757350158,
+        "terminal_speed_mps": 0.11184574748704013
+      },
+      "route": "random-5via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_093206_709567\\states.csv",
+        "sha256": "77a04f62119152a74065ca0e44679b927ca0514142e9989d93c841e5b9a5d227"
+      },
+      "measured": {
+        "turn_rmse_m": 0.13325355989661525,
+        "terminal_error_m": 0.12834822824049727,
+        "terminal_speed_mps": 0.23314524533319925
+      },
+      "predicted": {
+        "turn_rmse_m": 0.11051807906373957,
+        "terminal_error_m": 0.11048039586891534,
+        "terminal_speed_mps": 0.22526308595557074
+      },
+      "route": "random-5via-07",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_095049_486926\\states.csv",
+        "sha256": "b7dafbaed42184d07305c3eb09f3d6b1236a98e8850ee25c345afba42abefba5"
+      },
+      "measured": {
+        "turn_rmse_m": 0.06147981444723983,
+        "terminal_error_m": 0.045081763625316,
+        "terminal_speed_mps": 0.09531606787144296
+      },
+      "predicted": {
+        "turn_rmse_m": 0.0620799601933526,
+        "terminal_error_m": 0.02762253917501889,
+        "terminal_speed_mps": 0.11518301319483394
+      },
+      "route": "random-5via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "ordinary"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261215_095119_693231\\states.csv",
+        "sha256": "db8cc6e0db1f44b62b115be1a42482407025f0b788c2aac8c0bc9b372aba2559"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1347986390761852,
+        "terminal_error_m": 0.09720288066249833,
+        "terminal_speed_mps": 0.17940791688128363
+      },
+      "predicted": {
+        "turn_rmse_m": 0.10085275521163761,
+        "terminal_error_m": 0.10457849557050891,
+        "terminal_speed_mps": 0.19635228949711322
+      },
+      "route": "random-5via-10",
+      "method": "quintic-bspline-minsnap",
+      "timing": "g2"
+    }
+  ],
+  "pilot_validation": [
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_100245_856191\\states.csv",
+        "sha256": "14139b0fdf5c4199ba6629c9bb81e056a98b8afbe2dff25cf7a17400807367df"
+      },
+      "measured": {
+        "turn_rmse_m": 0.12213457880510359,
+        "terminal_error_m": 0.11810509946870047,
+        "terminal_speed_mps": 0.1788109930825878
+      },
+      "predicted": {
+        "turn_rmse_m": 0.09794386080064761,
+        "terminal_error_m": 0.10377812245057919,
+        "terminal_speed_mps": 0.1689711823615713
+      },
+      "route": "random-3via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "uniform"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_100308_420738\\states.csv",
+        "sha256": "8114692fae1f99d5bb84bdb9ea70434e0e09fbf62387077d13a28e4df3cfd4ea"
+      },
+      "measured": {
+        "turn_rmse_m": 0.09916727729466764,
+        "terminal_error_m": 0.14150519324608982,
+        "terminal_speed_mps": 0.19799874719183436
+      },
+      "predicted": {
+        "turn_rmse_m": 0.08354551384341842,
+        "terminal_error_m": 0.12399227021430649,
+        "terminal_speed_mps": 0.18762272614821163
+      },
+      "route": "random-3via-02",
+      "method": "spatial-quintic-ph",
+      "timing": "local"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_100021_680120\\states.csv",
+        "sha256": "5ddcdc84920b3db6eb1db897090a8f085650baae438fea293a8d58b45aee8fbd"
+      },
+      "measured": {
+        "turn_rmse_m": 0.11155326883196663,
+        "terminal_error_m": 0.12352763798398987,
+        "terminal_speed_mps": 0.17740553851279597
+      },
+      "predicted": {
+        "turn_rmse_m": 0.08391397713213476,
+        "terminal_error_m": 0.09345418010935538,
+        "terminal_speed_mps": 0.1544733282756567
+      },
+      "route": "random-3via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "uniform"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_100044_460603\\states.csv",
+        "sha256": "1a6f450decffee6049d8ab26975ae681cff3fe390f1355778379791b667de9d9"
+      },
+      "measured": {
+        "turn_rmse_m": 0.09710347994883742,
+        "terminal_error_m": 0.2229350306693953,
+        "terminal_speed_mps": 0.3110540689699461
+      },
+      "predicted": {
+        "turn_rmse_m": 0.073039524455874,
+        "terminal_error_m": 0.1165947957025105,
+        "terminal_speed_mps": 0.18361688362343387
+      },
+      "route": "random-3via-07",
+      "method": "spatial-quintic-ph",
+      "timing": "local"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_095558_180441\\states.csv",
+        "sha256": "99cd29c706a3e2792cb3dc477aa4255f17e398eb45edc08960b4d7d592ae2c55"
+      },
+      "measured": {
+        "turn_rmse_m": 0.1232159046414873,
+        "terminal_error_m": 0.10692396784993641,
+        "terminal_speed_mps": 0.16450705358049458
+      },
+      "predicted": {
+        "turn_rmse_m": 0.08808908501269261,
+        "terminal_error_m": 0.0893295238014953,
+        "terminal_speed_mps": 0.13951776687866407
+      },
+      "route": "random-3via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "uniform"
+    },
+    {
+      "source": {
+        "path": "logs\\dual_target_airsim_20261216_095621_547496\\states.csv",
+        "sha256": "5cbd3e52160e0233d9969eaf31c1d509d26bab80871bd4b4d339dc083098bed0"
+      },
+      "measured": {
+        "turn_rmse_m": 0.10160823553490307,
+        "terminal_error_m": 0.12535579867158722,
+        "terminal_speed_mps": 0.17641578440456826
+      },
+      "predicted": {
+        "turn_rmse_m": 0.07693842757970476,
+        "terminal_error_m": 0.10494327751391393,
+        "terminal_speed_mps": 0.1575577043175488
+      },
+      "route": "random-3via-10",
+      "method": "spatial-quintic-ph",
+      "timing": "local"
+    }
+  ],
+  "coefficients": [
+    [
+      [
+        -0.01388620307916436,
+        -0.0017734498091293057
+      ],
+      [
+        -0.011686790853250919,
+        0.011394890680998788
+      ],
+      [
+        -0.007370283860723408,
+        0.020151571920676018
+      ],
+      [
+        -0.002895070944816266,
+        0.018974610318482896
+      ],
+      [
+        0.0016220067395940766,
+        0.014056153368331667
+      ],
+      [
+        0.005922796167812862,
+        0.006383421333385853
+      ],
+      [
+        0.00882251880978786,
+        -0.0028215861150522052
+      ],
+      [
+        0.012909069281369869,
+        -0.010796484622536233
+      ],
+      [
+        0.01422168099801491,
+        -0.019981965985944084
+      ],
+      [
+        0.013698746414950452,
+        -0.028626290120929095
+      ],
+      [
+        0.03460272442486989,
+        -0.024609596055965972
+      ],
+      [
+        0.00824442178513392,
+        -0.020194039167622625
+      ],
+      [
+        -0.010944565325033125,
+        -0.09075416892711585
+      ],
+      [
+        -0.008291933136252564,
+        -0.007292440749569404
+      ],
+      [
+        -0.005847445925878855,
+        0.0064409107719433385
+      ],
+      [
+        -0.010895941780653248,
+        0.008616986130954088
+      ],
+      [
+        -0.0025429737515234824,
+        0.023211628232110065
+      ],
+      [
+        0.0007437889230820202,
+        0.020918803872546247
+      ],
+      [
+        -0.028523759642739184,
+        0.003798083715793217
+      ],
+      [
+        0.0663323322689745,
+        0.06219928270847665
+      ],
+      [
+        -0.10850120544795754,
+        -0.059705048612039686
+      ],
+      [
+        0.08852318248180925,
+        0.09062113481889918
+      ]
+    ],
+    [
+      [
+        -0.03374947501985769,
+        0.02639152373757219
+      ],
+      [
+        -0.03115166658134053,
+        0.022539775691002226
+      ],
+      [
+        -0.023647685206904464,
+        0.01767136635170921
+      ],
+      [
+        -0.014955751588660053,
+        0.011303488569283612
+      ],
+      [
+        -0.008576479586754272,
+        0.0037590364339718965
+      ],
+      [
+        -0.002952039394230445,
+        -0.0018416441789553247
+      ],
+      [
+        0.00033988666692633026,
+        -0.008069629703134722
+      ],
+      [
+        0.004722531545222104,
+        -0.013409754332425238
+      ],
+      [
+        0.007054073792705548,
+        -0.02160304730497361
+      ],
+      [
+        0.00546120926602051,
+        -0.031030704657068878
+      ],
+      [
+        0.033237943585365276,
+        -0.02917307164977729
+      ],
+      [
+        -0.03371457422366086,
+        -0.0454392225603458
+      ],
+      [
+        0.029768101732122677,
+        0.03054182528168555
+      ],
+      [
+        -0.001615389726338776,
+        -0.011887972152518338
+      ],
+      [
+        0.00898376883409483,
+        -0.0012348443934573137
+      ],
+      [
+        0.008348767078390594,
+        -0.015549474971397135
+      ],
+      [
+        0.006452164343445123,
+        -0.008569642795898723
+      ],
+      [
+        0.01885855086531754,
+        -0.002564989478771251
+      ],
+      [
+        -0.02760945838405272,
+        -0.031042355986312036
+      ],
+      [
+        0.08148826074446698,
+        0.014684884247740103
+      ],
+      [
+        -0.11357196782870532,
+        -0.022798190563788776
+      ],
+      [
+        0.09614617649343081,
+        0.014142725365042847
+      ]
+    ]
+  ],
+  "sources": [
+    {
+      "path": "outputs\\small_field_30_routes_no_thrust_step_20261214\\逐次实验.csv",
+      "sha256": "a9a6ba4f35ee8017c2a639af01e6611db554cf613506f3d417304fb5f77d4bba"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-01\\plans.json",
+      "sha256": "28d53dfdefa53d8f0100e48095ad9f795b1cbeb435d4db0a6aba7ad4543d813b"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-02\\plans.json",
+      "sha256": "cfbce83f90573af8533ff35f953b54751d40c3ca255bf28bf4a7a07fa3889300"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-03\\plans.json",
+      "sha256": "6092c62e4f5719be52663328c86b34bab1102067cc29c33f41927c7e73b647c9"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-04\\plans.json",
+      "sha256": "3e1b0ac4c717b097f3abe5dd02356ce43765507bf3b9a384f340da88202018da"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-05\\plans.json",
+      "sha256": "c73814e07b170c6417afb4685c8356ff2248bb5db7807fe66a88cb752c575dc4"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-06\\plans.json",
+      "sha256": "f9eb1bd2f87c556946f79108350afe5df6c889be52d040de31e1f379a259e114"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-07\\plans.json",
+      "sha256": "167557d512ae241f63dbbc75bc5ed1d0b757287504af3c0454f30021da40b707"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-08\\plans.json",
+      "sha256": "df1a9bcf785b4e6318190a0afea7b09f2e061eee038116e41bd1903426360445"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-09\\plans.json",
+      "sha256": "00ceeeefc037deff8a6b3ed1c59fcd4aa4cc6565add8eea4b624ebf86a43764d"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-10\\plans.json",
+      "sha256": "a76e8de168c37193927285f9588d01c7e07f649c12475833d59f477f806c4b8e"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-01\\plans.json",
+      "sha256": "edc9bea8c3b42aaf4d343836c1878ddca9c31e8ae866b9feaecd5b6aafefc010"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-02\\plans.json",
+      "sha256": "ecf7c44966e95f3b575fa39d0940c172b9bc01e668ca3b67dba5584ce061f7ba"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-03\\plans.json",
+      "sha256": "9db993f98f60758d1e044a3cb91cd6a154926eeb423f99877b4c15b40e9017ea"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-04\\plans.json",
+      "sha256": "935de446a0d67a0f4d138b07befc013a7e97d4887d132a0509c9b8d51029e728"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-05\\plans.json",
+      "sha256": "35459682a2f2eec48577983a19061cf628fdc11fffa73a46ddcf2fa5370eeb0c"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-06\\plans.json",
+      "sha256": "44d92d6118fa3885eff481a92c69a0201c2e91adf6d953bb46d9c710d357aee7"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-07\\plans.json",
+      "sha256": "affbdc43c7f8cffdb6cb730da612c4c9468b4ad7216f60420c65a7ca91eaefa0"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-08\\plans.json",
+      "sha256": "66688f1e97c9f5c3acac09fd4e6bc8fe974f5b6a2f61480573d67a03429e63f6"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-09\\plans.json",
+      "sha256": "1e99adb65c931843e52a12bb385bee7a818a9086754f7512f6e18cdf06c2a848"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-10\\plans.json",
+      "sha256": "f03d107f6dfb2955c5084810fcf015c9640e63b65084366a8d4afcc42d1460a8"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-01\\plans.json",
+      "sha256": "d29c58e11783d921c4c7507e742046254cf8916fff340e128466f17b5eed3010"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-02\\plans.json",
+      "sha256": "20456c9c2af06ea074d218f01973824573bb23a6ff4c8f2dd697acef364f41e1"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-03\\plans.json",
+      "sha256": "d3ad4c9c23412dee4460ffdbaf913090c47951ef629691193f0402a74e147257"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-04\\plans.json",
+      "sha256": "3f9b754b7b211daba7cd825e7abeb9f7e9d08f884a46cb2b338480e436d501b1"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-05\\plans.json",
+      "sha256": "d99af71ddebd8abf4fbf9e5bc2ba62401bee8be27b531fb787059dc8260be32f"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-06\\plans.json",
+      "sha256": "5d39a1d64d650733bc05c91d071c12c6e5fc2f6dead5e62f42f0926993b8f5c2"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-07\\plans.json",
+      "sha256": "ed09e223d277f2cc0f0b4b88465487b702316b2dab740ff5d3ae000464bf5d02"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-08\\plans.json",
+      "sha256": "cfc9bcc1e5328163382987fdb25a3fff2a92378bfe862d542fe4bd7102a30159"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-09\\plans.json",
+      "sha256": "22a5f595af368fd4537c3826cc2b057ec5923a40cd1e727fc85e6c563bc9744d"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-10\\plans.json",
+      "sha256": "8dd270724c2980ef8d220bb7b5336b1a292cac47113eda51fc93c8a807fd7c58"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\random-3via-02\\references.json",
+      "sha256": "6aa1ec672b9cfad38558c3f6ce57ebf08cdbc2178ceeddc0a00c3ba6509800a9"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\random-3via-02\\campaign.json",
+      "sha256": "e69dca2e602dfed8d58c0f1846c6599bac822ddc8f3562db2917e7cfdc00f058"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\random-3via-07\\references.json",
+      "sha256": "b0e980499063b0b65a30e75e41d2446ec545079beb0fdc809ef181266fd5215b"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\random-3via-07\\campaign.json",
+      "sha256": "3220dbde9a255f1ab57f290091e285c379ca06a82080b44939081685c7a98e3d"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\references.json",
+      "sha256": "4326228c35af72f1bd13971299e2e822ffd82663e272ab441ab76bd7d7b4b228"
+    },
+    {
+      "path": "reports\\small_field_g3_pilot_20261216\\campaign.json",
+      "sha256": "0aa371b131d3739e6022e1f45b196c17758f4feeb3d8035d8d93f7e8c1f9f3f6"
+    }
+  ],
+  "optimizer_sources": [
+    {
+      "path": "python\\run_g3_retiming.py",
+      "sha256": "7e0dc835d0e637a1f2aebfe9d34bde4a51be2a780f2a52dbf6b768accb163878"
+    },
+    {
+      "path": "python\\trajectory_research\\g3_retiming.py",
+      "sha256": "110a038ae9ea4a4be02e37912f00b9e7b29370e60cb0d7b570fb3446b1b9ef96"
+    }
+  ],
+  "airsim_new_calls": 0,
+  "rotor_thrust_recomputed": false
+}

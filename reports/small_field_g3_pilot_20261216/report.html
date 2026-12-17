@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmallField · G3 局部调速对照</title>
+<script src="plotly.min.js"></script>
+<style>
+:root{color-scheme:light;--ink:#152b35;--muted:#4d6368;--line:#d5e2e3;--accent:#086c63;--panel:#fff;--back:#f2f7f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:15px/1.55 "Source Sans 3","Microsoft YaHei UI",system-ui,sans-serif}
+header{color:white;background:#153c40;padding:32px max(24px,calc((100vw - 1200px)/2))}
+header h1{margin:0 0 4px;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em}
+header p{margin:4px 0;color:#e0eeeb} header strong{color:white}
+main{max-width:1248px;margin:auto;padding:22px 24px 40px;display:grid;gap:18px}
+section{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px;min-width:0}
+h2{font-size:20px;margin:0 0 8px} p{margin:4px 0 12px} .note{color:var(--muted);font-size:14px}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #087f78;outline-offset:2px}
+.table-wrap{overflow:auto} table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 11px;border-bottom:1px solid #e0e8e8} th{background:#edf5f4;font-weight:620;font-size:13px;color:#244c50}
+td:first-child,th:first-child{text-align:left} tbody tr:last-child td{border-bottom:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plot{width:100%;height:305px} #scene{height:440px}
+.toolbar{display:flex;flex-wrap:wrap;min-height:38px;gap:10px;align-items:center}
+.toolbar label{display:inline-flex;align-items:center;gap:5px}
+.toolbar input[type=range]{flex:1;min-width:130px;accent-color:var(--accent)} .toolbar output{min-width:5em;font-variant-numeric:tabular-nums}
+button,select{background:white;border:1px solid #92b5b4;border-radius:6px;padding:5px 10px;color:var(--ink);font:inherit} button{cursor:pointer} button:hover{background:#edf5f4}
+.files{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0}
+@media(max-width:760px){main{padding:12px}.split{grid-template-columns:1fr}#scene{height:360px}}
+</style>
+</head>
+<body>
+<header>
+<h1>SmallField · G3 局部调速对照</h1>
+<p>@@ROUTE@@ · 三维 C² 五次 PH · 共同起步航向与跟踪设置 · <strong>@@PASS@@</strong></p>
+<p>@@RESULT@@</p>
+<p><a style="color:#d5f6ee" href="../index.html">全部航线</a></p>
+</header>
+<main>
+<section aria-labelledby="summary"><h2 id="summary">分组汇总</h2>@@SUMMARY@@
+<p class="note">终点数据取参考结束时或之后的首个实测样本。准备与指令至落地使用墙钟，跟踪使用 AirSim 时钟。</p>
+<p class="note">@@PLAN@@</p></section>
+<section aria-labelledby="turns"><h2 id="turns">弯道与航点</h2>@@TURNS@@
+<p class="note">航点按顺序验收，半径 0.30 m。弯道区间依据 G2 参考法向加速度超过 1.00 m/s² 的范围。每个区间在共同路径参数上等距重采样 201 点后计算横向 RMSE。</p></section>
+<section aria-labelledby="replay"><h2 id="replay">三维回放</h2>
+<div class="toolbar" id="replay-toolbar">
+<button id="play" type="button">播放</button>
+<input id="clock" aria-label="飞行时间" type="range" min="0" value="0" step="0.01"><output id="time" for="clock">0.00 s</output>
+<label>倍速 <select id="rate"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</div>
+<div class="toolbar" id="groups" aria-label="回放组别"></div>
+<div id="scene" aria-label="三组参考和实测三维轨迹"></div>
+<p class="note">轨迹颜色对应组别，虚线为共同几何参考，移动标记为相应时刻的实测位置。拖动可旋转，滚轮可缩放。</p></section>
+<section aria-labelledby="reference"><h2 id="reference">参考速度与加速度</h2>
+<div class="split"><div class="plot" id="profile-speed"></div><div class="plot" id="profile-accel"></div></div>
+<p class="note">灰底为按 G2 划定的弯道区间。横轴是同一几何路径上的参数百分比。局部调速采用 0.20 s 提前量和 0.18 s 平滑尺度，连续极值预检需要补充拉长 @@CORRECTION@@。</p></section>
+<section aria-labelledby="measured"><h2 id="measured">实测速度、加速度与跟踪误差</h2>
+<div class="split"><div class="plot" id="measured-speed"></div><div class="plot" id="measured-accel"></div><div class="plot" id="cross-error"></div><div class="plot" id="total-error"></div></div>
+<p class="note">横向误差是位置误差在参考切线法平面上的分量。参考速度低于 0.20 m/s 的帧留空，逐帧表同时保留带符号的沿路径误差。</p></section>
+<section aria-labelledby="data"><h2 id="data">数据与回执</h2>
+<div class="files">
+<a href="data/分组汇总.csv">分组汇总</a><a href="data/航点验收.csv">航点验收</a><a href="data/弯道横向误差.csv">弯道横向误差</a>
+<a href="data/参考预检.csv">参考预检</a><a href="data/参考速度加速度.csv">参考剖面</a>
+<a href="data/g2_telemetry.csv">G2 逐帧</a><a href="data/uniform_telemetry.csv">等比例减速逐帧</a><a href="data/local_telemetry.csv">局部调速逐帧</a>
+<a href="data/来源与计算.json">来源与计算说明</a><a href="data/references.json">冻结参考</a><a href="data/campaign.json">飞行审计</a>
+@@INVALID@@
+</div></section>
+</main>
+<script id="experiment" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("experiment").textContent);
+const options = {responsive:true, displaylogo:false, modeBarButtonsToRemove:["lasso2d","select2d"]};
+const layout = {font:{family:'Microsoft YaHei UI, sans-serif',size:13,color:'#29484e'},
+                paper_bgcolor:"#fff",plot_bgcolor:"#fff",margin:{l:62,r:20,t:44,b:50},
+                legend:{orientation:"h",x:0,y:-0.21},showlegend:false};
+function line(group, x, y) {
+  return {type:"scatter",mode:"lines",x,y,name:group.label,line:{color:group.color,width:2.5},
+          hovertemplate:"%{x:.2f} · %{y:.3f}<extra>"+group.label+"</extra>"};
+}
+function chart(id, series, title, xLabel, yLabel, turnShade, limit) {
+  const shapes = turnShade ? data.bands.map(([x0,x1]) =>
+    ({type:"rect",xref:"x",yref:"paper",x0,x1,y0:0,y1:1,fillcolor:"#576c76",opacity:.12,line:{width:0},layer:"below"})) : [];
+  if (limit != null) shapes.push({type:"line",xref:"paper",yref:"y",x0:0,x1:1,y0:limit,y1:limit,line:{color:"#8a5360",dash:"dot",width:1}});
+  return Plotly.newPlot(id, series, {...layout,title:{text:title,x:.05,font:{size:16}},
+    xaxis:{title:xLabel,gridcolor:"#e6efed"},yaxis:{title:yLabel,rangemode:"tozero",gridcolor:"#e6efed"},shapes}, options);
+}
+const phaseLabel = "共同路径参数 (%)";
+const tLabel = "跟踪时间 (s)";
+const scale = (seq, factor) => seq.map(v => v == null ? null : v * factor);
+const charts = [
+  chart("profile-speed", data.scene.map(g=>line(g,data.phase,g.profile_speed)), "参考速度",phaseLabel,"m/s",true,1.6),
+  chart("profile-accel", data.scene.map(g=>line(g,data.phase,g.profile_accel)), "参考加速度",phaseLabel,"m/s²",true,1.5),
+  chart("measured-speed", data.scene.map(g=>line(g,g.time,g.speed)), "实测速度",tLabel,"m/s",false),
+  chart("measured-accel", data.scene.map(g=>line(g,g.time,g.acceleration)), "实测加速度",tLabel,"m/s²",false),
+  chart("cross-error", data.scene.map(g=>line(g,scale(g.phase,100/data.phase_end),scale(g.transverse,100))), "横向误差",phaseLabel,"cm",true),
+  chart("total-error", data.scene.map(g=>line(g,g.time,scale(g.position_error,100))), "同步位置误差",tLabel,"cm",false)
+];
+function xyz(points) { return {x:points.map(p=>p[0]),y:points.map(p=>p[1]),z:points.map(p=>p[2])}; }
+const fix = {type:"scatter3d",mode:"lines",...xyz(data.scene[0].reference),name:"共同参考",
+             line:{color:"#6c7a81",dash:"dash",width:4},hoverinfo:"skip"};
+const markerLabels = ["S", "W1", "W2", "W3", "E"];
+const markers = {type:"scatter3d",mode:"markers+text",...xyz(data.points),showlegend:false,text:markerLabels,
+                 textposition:"top center",marker:{size:5,color:["#1a655c","#1a655c","#1a655c","#1a655c","#bf2727"]}};
+const paths = data.scene.map(g=>({type:"scatter3d",mode:"lines",...xyz(g.actual),name:g.label,
+                                 line:{color:g.color,width:4},hovertemplate:"%{x:.2f}, %{y:.2f}, %{z:.2f} m<extra>"+g.label+"</extra>"}));
+const cursors = data.scene.map(g=>({type:"scatter3d",mode:"markers",...xyz([g.actual[0]]),showlegend:false,
+                                   marker:{color:g.color,size:7,line:{color:"#fff",width:1.5}},hoverinfo:"skip"}));
+const sceneId = document.getElementById("scene");
+const scenePlot = Plotly.newPlot(sceneId, [fix, markers, ...paths, ...cursors], {
+  ...layout, showlegend:true, uirevision:"pilot",margin:{l:0,r:0,t:4,b:0},
+  legend:{orientation:"h",x:0,y:1.06},
+  scene:{aspectmode:"data",xaxis:{title:"X (m)"},yaxis:{title:"Y (m)"},zaxis:{title:"Z (m)",range:[0,2.1]},
+         camera:{eye:{x:1.35,y:-1.55,z:1.3}}}}, options);
+const clock = document.getElementById("clock");
+const display = document.getElementById("time");
+const play = document.getElementById("play");
+const rate = document.getElementById("rate");
+const ticks = data.scene.map(g=>g.time.at(-1));
+const maxTime = Math.max(...ticks);
+clock.max = maxTime;
+const groupSelection = data.scene.map(g=>{
+  const label = document.createElement("label");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = true;
+  checkbox.style.accentColor = g.color;
+  label.append(checkbox, g.label);
+  document.getElementById("groups").append(label);
+  return checkbox;
+});
+function nearest(time, at) {
+  let low = 0, high = time.length - 1;
+  while (low < high) {
+    const middle = Math.floor((low+high)/2);
+    if (time[middle] < at) low = middle+1;
+    else high = middle;
+  }
+  return low > 0 && at - time[low-1] < time[low] - at ? low-1 : low;
+}
+const cursorIndices = data.scene.map((_,i)=>i+2+paths.length);
+function draw(at) {
+  display.textContent = at.toFixed(2) + " s";
+  const points = data.scene.map(g=>g.actual[nearest(g.time, at)]);
+  Plotly.restyle(sceneId,{x:points.map(v=>[v[0]]),y:points.map(v=>[v[1]]),z:points.map(v=>[v[2]]),
+                         visible:groupSelection.map((control,i)=>control.checked && at <= ticks[i]+.015)},cursorIndices);
+}
+let frame = null, previous = 0, displayedAt = 0;
+function stop() {
+  if (frame !== null) cancelAnimationFrame(frame);
+  frame = null;
+  play.textContent = "播放";
+}
+function animate(now) {
+  if (now - previous >= 30) {
+    displayedAt = Math.min(maxTime, displayedAt + (now-previous)/1000 * Number(rate.value));
+    previous = now;
+    clock.value = displayedAt;
+    draw(displayedAt);
+  }
+  if (displayedAt >= maxTime) stop();
+  else frame = requestAnimationFrame(animate);
+}
+Promise.all([scenePlot,...charts]).then(()=>{
+  clock.addEventListener("input",()=>{stop();displayedAt=Number(clock.value);draw(displayedAt);});
+  play.addEventListener("click",()=>{
+    if (frame !== null) { stop(); return; }
+    if (displayedAt >= maxTime-.015) displayedAt=0;
+    play.textContent="暂停";
+    previous=performance.now();
+    frame=requestAnimationFrame(animate);
+  });
+  groupSelection.forEach((control,i)=>control.addEventListener("change",()=>{
+    Plotly.restyle(sceneId,{visible:control.checked},[i+2]);
+    draw(displayedAt);
+  }));
+  document.documentElement.dataset.chartsReady = "true";
+});
+</script>
+</body></html>

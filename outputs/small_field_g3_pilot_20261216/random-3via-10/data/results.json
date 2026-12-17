@@ -1,0 +1,117 @@
+{
+  "route": "random-3via-10",
+  "summary": [
+    {
+      "group": "g2",
+      "outcome": "通过",
+      "reference_s": 8.07224594423798,
+      "preparation_s": 2.068594799959101,
+      "tracking_s": 8.091172608,
+      "command_to_landed_wall_s": 14.27984719997039,
+      "position_rmse_m": 0.16412418722263633,
+      "along_rmse_m": 0.09599998096482988,
+      "transverse_rmse_m": 0.14955987358630765,
+      "terminal_error_m": 0.15202220829973612,
+      "terminal_speed_mps": 0.2324641258956099,
+      "peak_tilt_deg": 12.521034676984593,
+      "max_gap_s": 0.03300070399999999,
+      "samples": 376,
+      "projected_samples": 311,
+      "safe_landing": true,
+      "fingerprint": "52394b699a818acab99c16f69e6699bc9e7bc4f42133b2066df22070ffcaccf3"
+    },
+    {
+      "group": "uniform",
+      "outcome": "通过",
+      "reference_s": 9.095172833299516,
+      "preparation_s": 2.1278229000163265,
+      "tracking_s": 9.099194112000001,
+      "command_to_landed_wall_s": 15.466619800019544,
+      "position_rmse_m": 0.12240081353744482,
+      "along_rmse_m": 0.0761641870111197,
+      "transverse_rmse_m": 0.10895882448258264,
+      "terminal_error_m": 0.10638578299008765,
+      "terminal_speed_mps": 0.16789442482936168,
+      "peak_tilt_deg": 10.022749233464863,
+      "max_gap_s": 0.03300070399999999,
+      "samples": 422,
+      "projected_samples": 346,
+      "safe_landing": true,
+      "fingerprint": "52394b699a818acab99c16f69e6699bc9e7bc4f42133b2066df22070ffcaccf3"
+    },
+    {
+      "group": "local",
+      "outcome": "通过",
+      "reference_s": 9.095172833299515,
+      "preparation_s": 2.0818531999830157,
+      "tracking_s": 9.105194240000001,
+      "command_to_landed_wall_s": 15.275275799969677,
+      "position_rmse_m": 0.11055736524453116,
+      "along_rmse_m": 0.07109889570303475,
+      "transverse_rmse_m": 0.09441913142538384,
+      "terminal_error_m": 0.12383601629970448,
+      "terminal_speed_mps": 0.18608199896182295,
+      "peak_tilt_deg": 10.427715213319159,
+      "max_gap_s": 0.03900083200000015,
+      "samples": 421,
+      "projected_samples": 353,
+      "safe_landing": true,
+      "fingerprint": "52394b699a818acab99c16f69e6699bc9e7bc4f42133b2066df22070ffcaccf3"
+    }
+  ],
+  "turns": [
+    {
+      "group": "g2",
+      "turn": 1,
+      "phase_start": 1.7212607626679468,
+      "phase_end": 5.626810746431773,
+      "telemetry_samples": 121,
+      "transverse_rmse_m": 0.18738377301231293
+    },
+    {
+      "group": "g2",
+      "turn": 2,
+      "phase_start": 6.27882104479681,
+      "phase_end": 9.083678545587286,
+      "telemetry_samples": 66,
+      "transverse_rmse_m": 0.14357603414616563
+    },
+    {
+      "group": "uniform",
+      "turn": 1,
+      "phase_start": 1.7212607626679468,
+      "phase_end": 5.626810746431773,
+      "telemetry_samples": 135,
+      "transverse_rmse_m": 0.138145705874154
+    },
+    {
+      "group": "uniform",
+      "turn": 2,
+      "phase_start": 6.27882104479681,
+      "phase_end": 9.083678545587286,
+      "telemetry_samples": 74,
+      "transverse_rmse_m": 0.09481200457499794
+    },
+    {
+      "group": "local",
+      "turn": 1,
+      "phase_start": 1.7212607626679468,
+      "phase_end": 5.626810746431773,
+      "telemetry_samples": 144,
+      "transverse_rmse_m": 0.1094292582474648
+    },
+    {
+      "group": "local",
+      "turn": 2,
+      "phase_start": 6.27882104479681,
+      "phase_end": 9.083678545587286,
+      "telemetry_samples": 79,
+      "transverse_rmse_m": 0.0878925908292155
+    }
+  ],
+  "combined_turns_m": [
+    0.16692326975210936,
+    0.11847690125716004,
+    0.09924683895032184
+  ]
+}

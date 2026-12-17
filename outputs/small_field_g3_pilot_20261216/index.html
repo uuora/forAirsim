@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmallField · G3 三条航线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f6;color:#152b35;font:15px/1.55 "Microsoft YaHei UI",system-ui,sans-serif}
+header{background:#153c40;color:#fff;padding:30px max(22px,calc((100vw - 1080px)/2))}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:6px 0;color:#e0eeeb}
+main{max-width:1124px;margin:auto;padding:22px;display:grid;gap:14px}
+section{background:#fff;border:1px solid #d5e2e3;border-radius:10px;padding:18px}h2{font-size:19px;margin:0}section p{margin:5px 0 12px;color:#4d6368}
+a{color:#086c63}header a{color:#d5f6ee}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #e0e8e8}th{background:#edf5f4}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}
+</style>
+<header><h1>SmallField · G3 局部调速对照</h1>
+<p>三维 C² 五次 PH · 三条航线 · 9/9 项通过独立审计</p>
+<p><a href="跨航线汇总.csv">下载跨航线汇总 CSV</a></p></header>
+<main><section><h2><a href="random-3via-10/index.html">random-3via-10 · 大转弯</a></h2><p>等时长对照的弯道横向 RMSE 变化 -1.92 cm。</p><div class='table-wrap'><table><thead><tr><th scope='col'>组别</th><th scope='col'>验收</th><th scope='col'>参考 (s)</th><th scope='col'>跟踪 (s)</th><th scope='col'>弯道横向 RMSE (cm)</th><th scope='col'>终点误差 (cm)</th></tr></thead><tbody><tr><td>G2 · TOPPQuad</td><td>通过</td><td>8.072</td><td>8.091</td><td>16.69</td><td>15.20</td></tr><tr><td>G2 · 等比例减速</td><td>通过</td><td>9.095</td><td>9.099</td><td>11.85</td><td>10.64</td></tr><tr><td>G3 · 局部调速</td><td>通过</td><td>9.095</td><td>9.105</td><td>9.92</td><td>12.38</td></tr></tbody></table></div></section><section><h2><a href="random-3via-07/index.html">random-3via-07 · 较缓转弯</a></h2><p>等时长对照的弯道横向 RMSE 变化 -1.49 cm。</p><div class='table-wrap'><table><thead><tr><th scope='col'>组别</th><th scope='col'>验收</th><th scope='col'>参考 (s)</th><th scope='col'>跟踪 (s)</th><th scope='col'>弯道横向 RMSE (cm)</th><th scope='col'>终点误差 (cm)</th></tr></thead><tbody><tr><td>G2 · TOPPQuad</td><td>通过</td><td>8.081</td><td>8.103</td><td>15.16</td><td>17.03</td></tr><tr><td>G2 · 等比例减速</td><td>通过</td><td>9.011</td><td>9.012</td><td>11.20</td><td>12.34</td></tr><tr><td>G3 · 局部调速</td><td>通过</td><td>9.011</td><td>9.018</td><td>9.72</td><td>22.14</td></tr></tbody></table></div></section><section><h2><a href="random-3via-02/index.html">random-3via-02 · 短末段</a></h2><p>等时长对照的弯道横向 RMSE 变化 -2.30 cm。</p><div class='table-wrap'><table><thead><tr><th scope='col'>组别</th><th scope='col'>验收</th><th scope='col'>参考 (s)</th><th scope='col'>跟踪 (s)</th><th scope='col'>弯道横向 RMSE (cm)</th><th scope='col'>终点误差 (cm)</th></tr></thead><tbody><tr><td>G2 · TOPPQuad</td><td>通过</td><td>8.848</td><td>8.853</td><td>14.75</td><td>14.53</td></tr><tr><td>G2 · 等比例减速</td><td>通过</td><td>9.497</td><td>9.510</td><td>12.21</td><td>11.61</td></tr><tr><td>G3 · 局部调速</td><td>通过</td><td>9.497</td><td>9.498</td><td>9.92</td><td>14.13</td></tr></tbody></table></div></section>
+<section><h2>数据来源</h2><p>各航线页面含三维回放、速度和加速度曲线、航点验收、逐帧遥测及冻结参考。每条路线每组一次。G2 复用存档求解，跟踪按 AirSim 时间统计。</p></section>
+</main></html>
