@@ -12,4 +12,5 @@ outputs/small_field_g3_pilot_20261216/**/data/** -text whitespace=cr-at-eol
 reports/small_field_g3_terminal_refined_20261216/validation.json -text whitespace=cr-at-eol
 reports/g4_b_20261217/** -text whitespace=cr-at-eol
 reports/g4_c_20261217/** -text whitespace=cr-at-eol
+reports/g4_joint_20261218/** -text whitespace=cr-at-eol
 打开几何控制实验.cmd -text whitespace=cr-at-eol

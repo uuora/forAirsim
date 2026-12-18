@@ -1,0 +1,734 @@
+{
+  "startup": {
+    "stats": {
+      "normal": {
+        "n": 19,
+        "passed": 14,
+        "exceeded": 5,
+        "gap_ms": 99.002112,
+        "post_settle_ms": 60.53690001135692
+      },
+      "cached": {
+        "n": 19,
+        "passed": 16,
+        "exceeded": 3,
+        "gap_ms": 81.001728,
+        "post_settle_ms": 43.449700009659864
+      }
+    },
+    "rows": [
+      {
+        "key": "1/holdout-5via-03/b",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 61.32029999571387,
+        "run": "logs/dual_target_airsim_20261218_160527_741623"
+      },
+      {
+        "key": "1/holdout-5via-03/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 84.001792,
+        "exceeded": false,
+        "post_settle_ms": 43.01829999894835,
+        "run": "logs/dual_target_airsim_20261218_160600_843498"
+      },
+      {
+        "key": "1/holdout-5via-03/ab",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 60.79799999133684,
+        "run": "logs/dual_target_airsim_20261218_160644_334751"
+      },
+      {
+        "key": "1/holdout-5via-03/ab",
+        "mode": "cached",
+        "status": "runtime_failed",
+        "gap_ms": 120.00255999999999,
+        "exceeded": true,
+        "post_settle_ms": 81.34699999936856,
+        "run": "logs/dual_target_airsim_20261218_160633_856594"
+      },
+      {
+        "key": "2/holdout-3via-01/b",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 59.398800003691576,
+        "run": "logs/dual_target_airsim_20261218_160717_330672"
+      },
+      {
+        "key": "2/holdout-3via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 78.00166399999999,
+        "exceeded": false,
+        "post_settle_ms": 34.67800001089927,
+        "run": "logs/dual_target_airsim_20261218_160746_723149"
+      },
+      {
+        "key": "2/holdout-3via-01/a",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 59.046399997896515,
+        "run": "logs/dual_target_airsim_20261218_160845_336561"
+      },
+      {
+        "key": "2/holdout-3via-01/a",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.449700009659864,
+        "run": "logs/dual_target_airsim_20261218_160815_906055"
+      },
+      {
+        "key": "2/holdout-3via-01/smooth",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 60.68049999885261,
+        "run": "logs/dual_target_airsim_20261218_160914_707996"
+      },
+      {
+        "key": "2/holdout-3via-01/smooth",
+        "mode": "cached",
+        "status": "runtime_failed",
+        "gap_ms": 126.00268799999999,
+        "exceeded": true,
+        "post_settle_ms": 88.63480000582058,
+        "run": "logs/dual_target_airsim_20261218_160943_959861"
+      },
+      {
+        "key": "2/holdout-4via-01/b",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 60.05600000207778,
+        "run": "logs/dual_target_airsim_20261218_161026_654096"
+      },
+      {
+        "key": "2/holdout-4via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 78.00166399999999,
+        "exceeded": false,
+        "post_settle_ms": 43.40689998934977,
+        "run": "logs/dual_target_airsim_20261218_160954_591728"
+      },
+      {
+        "key": "2/holdout-4via-01/abc",
+        "mode": "normal",
+        "status": "runtime_failed",
+        "gap_ms": 138.00294399999999,
+        "exceeded": true,
+        "post_settle_ms": 61.062099994160235,
+        "run": "logs/dual_target_airsim_20261218_161058_559492"
+      },
+      {
+        "key": "2/holdout-4via-01/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.96969999652356,
+        "run": "logs/dual_target_airsim_20261218_161108_957179"
+      },
+      {
+        "key": "2/holdout-4via-01/g2",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 72.001536,
+        "exceeded": false,
+        "post_settle_ms": 42.378300000564195,
+        "run": "logs/dual_target_airsim_20261218_161210_967331"
+      },
+      {
+        "key": "2/holdout-4via-01/g2",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 27.20440000121016,
+        "run": "logs/dual_target_airsim_20261218_161140_948224"
+      },
+      {
+        "key": "2/holdout-4via-01/smooth",
+        "mode": "normal",
+        "status": "runtime_failed",
+        "gap_ms": 102.00217599999999,
+        "exceeded": true,
+        "post_settle_ms": 59.894500009249896,
+        "run": "logs/dual_target_airsim_20261218_161240_974496"
+      },
+      {
+        "key": "2/holdout-4via-01/smooth",
+        "mode": "cached",
+        "status": "runtime_failed",
+        "gap_ms": 120.00255999999999,
+        "exceeded": true,
+        "post_settle_ms": 80.8785999979591,
+        "run": "logs/dual_target_airsim_20261218_161251_291413"
+      },
+      {
+        "key": "2/holdout-4via-02/smooth",
+        "mode": "normal",
+        "status": "runtime_failed",
+        "gap_ms": 138.00294399999999,
+        "exceeded": true,
+        "post_settle_ms": 96.5213000017684,
+        "run": "logs/dual_target_airsim_20261218_161331_947050"
+      },
+      {
+        "key": "2/holdout-4via-02/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 42.223000011290424,
+        "run": "logs/dual_target_airsim_20261218_161301_957751"
+      },
+      {
+        "key": "3/holdout-4via-01/smooth",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 52.99140000715852,
+        "run": "logs/dual_target_airsim_20261218_161342_386582"
+      },
+      {
+        "key": "3/holdout-4via-01/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.66550000850111,
+        "run": "logs/dual_target_airsim_20261218_161414_420168"
+      },
+      {
+        "key": "3/holdout-4via-02/jerk",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 61.50300000444986,
+        "run": "logs/dual_target_airsim_20261218_161516_239147"
+      },
+      {
+        "key": "3/holdout-4via-02/jerk",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 84.001792,
+        "exceeded": false,
+        "post_settle_ms": 43.93450000497978,
+        "run": "logs/dual_target_airsim_20261218_161446_263924"
+      },
+      {
+        "key": "3/holdout-5via-01/b",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 61.32449999859091,
+        "run": "logs/dual_target_airsim_20261218_161546_190545"
+      },
+      {
+        "key": "3/holdout-5via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.917100003454834,
+        "run": "logs/dual_target_airsim_20261218_161618_270733"
+      },
+      {
+        "key": "3/holdout-5via-02/bc",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 60.39220000093337,
+        "run": "logs/dual_target_airsim_20261218_161720_888799"
+      },
+      {
+        "key": "3/holdout-5via-02/bc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.73649999615736,
+        "run": "logs/dual_target_airsim_20261218_161650_240203"
+      },
+      {
+        "key": "3/holdout-5via-02/ab",
+        "mode": "normal",
+        "status": "runtime_failed",
+        "gap_ms": 102.00217599999999,
+        "exceeded": true,
+        "post_settle_ms": 72.80590001028031,
+        "run": "logs/dual_target_airsim_20261218_161750_922495"
+      },
+      {
+        "key": "3/holdout-5via-02/ab",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 60.001279999999994,
+        "exceeded": false,
+        "post_settle_ms": 26.65280000655912,
+        "run": "logs/dual_target_airsim_20261218_161801_026040"
+      },
+      {
+        "key": "3/holdout-5via-02/b",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 93.001984,
+        "exceeded": false,
+        "post_settle_ms": 59.86399999528658,
+        "run": "logs/dual_target_airsim_20261218_161900_415128"
+      },
+      {
+        "key": "3/holdout-5via-02/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 25.173600006382912,
+        "run": "logs/dual_target_airsim_20261218_161830_709036"
+      },
+      {
+        "key": "3/holdout-5via-02/a",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 96.002048,
+        "exceeded": false,
+        "post_settle_ms": 59.90979999478441,
+        "run": "logs/dual_target_airsim_20261218_161930_221540"
+      },
+      {
+        "key": "3/holdout-5via-02/a",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 35.463699998217635,
+        "run": "logs/dual_target_airsim_20261218_162001_122646"
+      },
+      {
+        "key": "3/holdout-5via-02/abc",
+        "mode": "normal",
+        "status": "runtime_failed",
+        "gap_ms": 102.00217599999999,
+        "exceeded": true,
+        "post_settle_ms": 60.53690001135692,
+        "run": "logs/dual_target_airsim_20261218_162102_900277"
+      },
+      {
+        "key": "3/holdout-5via-02/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 35.19660000165459,
+        "run": "logs/dual_target_airsim_20261218_162032_012465"
+      },
+      {
+        "key": "3/holdout-5via-03/abc",
+        "mode": "normal",
+        "status": "passed",
+        "gap_ms": 99.002112,
+        "exceeded": false,
+        "post_settle_ms": 61.92249999730848,
+        "run": "logs/dual_target_airsim_20261218_162113_478031"
+      },
+      {
+        "key": "3/holdout-5via-03/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 44.05199999746401,
+        "run": "logs/dual_target_airsim_20261218_162146_545586"
+      }
+    ],
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\startup\\campaign.json",
+      "sha256": "198771cc157a02dabfe3c5dbdc103f25760934e0bd679b861f6bd3d17016d2c2"
+    }
+  },
+  "startup_compact": {
+    "stats": {
+      "cached": {
+        "n": 19,
+        "passed": 18,
+        "exceeded": 1,
+        "gap_ms": 60.001279999999994,
+        "post_settle_ms": 26.273600000422448
+      },
+      "compact": {
+        "n": 19,
+        "passed": 19,
+        "exceeded": 0,
+        "gap_ms": 24.000512,
+        "post_settle_ms": 2.6922999968519434
+      }
+    },
+    "rows": [
+      {
+        "key": "1/holdout-5via-03/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 42.55429998738691,
+        "run": "logs/dual_target_airsim_20261218_162432_781685"
+      },
+      {
+        "key": "1/holdout-5via-03/b",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.3871999874245375,
+        "run": "logs/dual_target_airsim_20261218_162505_199030"
+      },
+      {
+        "key": "1/holdout-5via-03/ab",
+        "mode": "cached",
+        "status": "runtime_failed",
+        "gap_ms": 126.00268799999999,
+        "exceeded": true,
+        "post_settle_ms": 91.0790000052657,
+        "run": "logs/dual_target_airsim_20261218_162610_982290"
+      },
+      {
+        "key": "1/holdout-5via-03/ab",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 3.0270999995991588,
+        "run": "logs/dual_target_airsim_20261218_162537_912083"
+      },
+      {
+        "key": "2/holdout-3via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.605899991234764,
+        "run": "logs/dual_target_airsim_20261218_162621_582461"
+      },
+      {
+        "key": "2/holdout-3via-01/b",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 27.000576,
+        "exceeded": false,
+        "post_settle_ms": 3.2300000020768493,
+        "run": "logs/dual_target_airsim_20261218_162651_082599"
+      },
+      {
+        "key": "2/holdout-3via-01/a",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 26.273600000422448,
+        "run": "logs/dual_target_airsim_20261218_162750_078519"
+      },
+      {
+        "key": "2/holdout-3via-01/a",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 27.000576,
+        "exceeded": false,
+        "post_settle_ms": 2.734000008786097,
+        "run": "logs/dual_target_airsim_20261218_162720_473878"
+      },
+      {
+        "key": "2/holdout-3via-01/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.6047000112012,
+        "run": "logs/dual_target_airsim_20261218_162819_098162"
+      },
+      {
+        "key": "2/holdout-3via-01/smooth",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.893000011681579,
+        "run": "logs/dual_target_airsim_20261218_162848_880598"
+      },
+      {
+        "key": "2/holdout-4via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 54.001152,
+        "exceeded": false,
+        "post_settle_ms": 21.46340000035707,
+        "run": "logs/dual_target_airsim_20261218_162949_629546"
+      },
+      {
+        "key": "2/holdout-4via-01/b",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 3.1740000122226775,
+        "run": "logs/dual_target_airsim_20261218_162918_273925"
+      },
+      {
+        "key": "2/holdout-4via-01/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 90.00192,
+        "exceeded": false,
+        "post_settle_ms": 20.699600005173124,
+        "run": "logs/dual_target_airsim_20261218_163020_554987"
+      },
+      {
+        "key": "2/holdout-4via-01/abc",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 21.000448,
+        "exceeded": false,
+        "post_settle_ms": 1.9939000048907474,
+        "run": "logs/dual_target_airsim_20261218_163051_220452"
+      },
+      {
+        "key": "2/holdout-4via-01/g2",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 39.000831999999996,
+        "exceeded": false,
+        "post_settle_ms": 13.731400002143346,
+        "run": "logs/dual_target_airsim_20261218_163150_470883"
+      },
+      {
+        "key": "2/holdout-4via-01/g2",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 1.896300003863871,
+        "run": "logs/dual_target_airsim_20261218_163121_511138"
+      },
+      {
+        "key": "2/holdout-4via-01/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 54.001152,
+        "exceeded": false,
+        "post_settle_ms": 25.90440001222305,
+        "run": "logs/dual_target_airsim_20261218_163219_176976"
+      },
+      {
+        "key": "2/holdout-4via-01/smooth",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.1338999940780923,
+        "run": "logs/dual_target_airsim_20261218_163251_308912"
+      },
+      {
+        "key": "2/holdout-4via-02/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 60.001279999999994,
+        "exceeded": false,
+        "post_settle_ms": 22.117300002719276,
+        "run": "logs/dual_target_airsim_20261218_163350_976598"
+      },
+      {
+        "key": "2/holdout-4via-02/smooth",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.0973000064259395,
+        "run": "logs/dual_target_airsim_20261218_163322_156563"
+      },
+      {
+        "key": "3/holdout-4via-01/smooth",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 25.519200004055165,
+        "run": "logs/dual_target_airsim_20261218_163419_912033"
+      },
+      {
+        "key": "3/holdout-4via-01/smooth",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 1.9598999933805317,
+        "run": "logs/dual_target_airsim_20261218_163450_921647"
+      },
+      {
+        "key": "3/holdout-4via-02/jerk",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 60.001279999999994,
+        "exceeded": false,
+        "post_settle_ms": 26.100400005816482,
+        "run": "logs/dual_target_airsim_20261218_163550_753294"
+      },
+      {
+        "key": "3/holdout-4via-02/jerk",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 21.000448,
+        "exceeded": false,
+        "post_settle_ms": 2.0745000074384734,
+        "run": "logs/dual_target_airsim_20261218_163521_795972"
+      },
+      {
+        "key": "3/holdout-5via-01/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 81.001728,
+        "exceeded": false,
+        "post_settle_ms": 43.39199999230914,
+        "run": "logs/dual_target_airsim_20261218_163619_681205"
+      },
+      {
+        "key": "3/holdout-5via-01/b",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.6922999968519434,
+        "run": "logs/dual_target_airsim_20261218_163652_258729"
+      },
+      {
+        "key": "3/holdout-5via-02/bc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 78.00166399999999,
+        "exceeded": false,
+        "post_settle_ms": 40.37859999516513,
+        "run": "logs/dual_target_airsim_20261218_163755_305197"
+      },
+      {
+        "key": "3/holdout-5via-02/bc",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.9962000116938725,
+        "run": "logs/dual_target_airsim_20261218_163724_450575"
+      },
+      {
+        "key": "3/holdout-5via-02/ab",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 84.001792,
+        "exceeded": false,
+        "post_settle_ms": 44.426099993870594,
+        "run": "logs/dual_target_airsim_20261218_163826_072542"
+      },
+      {
+        "key": "3/holdout-5via-02/ab",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 27.000576,
+        "exceeded": false,
+        "post_settle_ms": 5.078100002720021,
+        "run": "logs/dual_target_airsim_20261218_163857_192168"
+      },
+      {
+        "key": "3/holdout-5via-02/b",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 60.001279999999994,
+        "exceeded": false,
+        "post_settle_ms": 25.032900011865422,
+        "run": "logs/dual_target_airsim_20261218_163958_201837"
+      },
+      {
+        "key": "3/holdout-5via-02/b",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 27.000576,
+        "exceeded": false,
+        "post_settle_ms": 6.026499992003664,
+        "run": "logs/dual_target_airsim_20261218_163928_039602"
+      },
+      {
+        "key": "3/holdout-5via-02/a",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 26.110399994649924,
+        "run": "logs/dual_target_airsim_20261218_164028_083282"
+      },
+      {
+        "key": "3/holdout-5via-02/a",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 21.000448,
+        "exceeded": false,
+        "post_settle_ms": 2.347000001464039,
+        "run": "logs/dual_target_airsim_20261218_164057_676788"
+      },
+      {
+        "key": "3/holdout-5via-02/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 57.001216,
+        "exceeded": false,
+        "post_settle_ms": 26.601599995046854,
+        "run": "logs/dual_target_airsim_20261218_164157_318165"
+      },
+      {
+        "key": "3/holdout-5via-02/abc",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 30.000639999999997,
+        "exceeded": false,
+        "post_settle_ms": 8.795100002316758,
+        "run": "logs/dual_target_airsim_20261218_164127_320629"
+      },
+      {
+        "key": "3/holdout-5via-03/abc",
+        "mode": "cached",
+        "status": "passed",
+        "gap_ms": 60.001279999999994,
+        "exceeded": false,
+        "post_settle_ms": 28.3460000064224,
+        "run": "logs/dual_target_airsim_20261218_164227_250827"
+      },
+      {
+        "key": "3/holdout-5via-03/abc",
+        "mode": "compact",
+        "status": "passed",
+        "gap_ms": 24.000512,
+        "exceeded": false,
+        "post_settle_ms": 2.455200010444969,
+        "run": "logs/dual_target_airsim_20261218_164259_298778"
+      }
+    ],
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\startup_compact\\campaign.json",
+      "sha256": "a3ee8087fb2d733f949817b14bfe8a474f0978886a69c37d340d40ffa0baf77e"
+    }
+  }
+}

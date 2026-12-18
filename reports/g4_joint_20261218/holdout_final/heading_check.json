@@ -1,0 +1,690 @@
+{
+  "runs": {
+    "1/holdout-3via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-3via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-3via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-3via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-3via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-3via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-3via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-3via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-3via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-3via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-3via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-3via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-3via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-3via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-3via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-4via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-4via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-02/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-02/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-02/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-02/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-02/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-4via-02/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-02/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-4via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-4via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-4via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-4via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-4via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-5via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "1/holdout-5via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-5via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "1/holdout-5via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-5via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 141
+    },
+    "1/holdout-5via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-5via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-02/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-5via-02/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-02/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-5via-02/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-5via-02/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-02/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-02/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "1/holdout-5via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "1/holdout-5via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "1/holdout-5via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "1/holdout-5via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-3via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "2/holdout-3via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-3via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-3via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "2/holdout-3via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-3via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-3via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-3via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-3via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-3via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-3via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "2/holdout-3via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-3via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-4via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-4via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-4via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-02/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-02/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-4via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-02/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 141
+    },
+    "2/holdout-4via-02/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 142
+    },
+    "2/holdout-4via-02/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-4via-02/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-4via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-4via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "2/holdout-5via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-02/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "2/holdout-5via-02/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-02/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-02/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-02/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-02/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-02/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "2/holdout-5via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 134
+    },
+    "2/holdout-5via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "2/holdout-5via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "2/holdout-5via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-3via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-3via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-3via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "3/holdout-3via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-3via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-3via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-4via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-4via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-01/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-4via-02/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-4via-02/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-4via-02/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "3/holdout-4via-02/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 141
+    },
+    "3/holdout-4via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-4via-02/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "3/holdout-4via-02/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 139
+    },
+    "3/holdout-4via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 135
+    },
+    "3/holdout-4via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-4via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-4via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-03/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-4via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-4via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-5via-01/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-5via-01/abc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 137
+    },
+    "3/holdout-5via-01/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-01/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 141
+    },
+    "3/holdout-5via-01/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-5via-01/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "3/holdout-5via-01/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-02/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 136
+    },
+    "3/holdout-5via-02/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-02/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "3/holdout-5via-03/g2": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-03/smooth": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "3/holdout-5via-03/jerk": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-03/a": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    },
+    "3/holdout-5via-03/b": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-03/ab": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 138
+    },
+    "3/holdout-5via-03/bc": {
+      "max_yaw_change_rad": 0.0,
+      "extra_commands": 140
+    }
+  },
+  "sources": [
+    {
+      "path": "python\\dual_target_control\\g4_observation.py",
+      "sha256": "ca26f3bc965feb5a342bb278825c3ed0093f00a5ae34edc15a6f8667654f7cd9"
+    },
+    {
+      "path": "python\\run_g4_observation.py",
+      "sha256": "3a3aeaeb1c944843f9c4609a1193e075962a71072c727ef1436511fbbd855937"
+    }
+  ]
+}

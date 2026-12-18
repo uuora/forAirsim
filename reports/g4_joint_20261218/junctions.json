@@ -1,0 +1,2786 @@
+{
+  "paths": 30,
+  "junctions": 120,
+  "speeds_per_junction": 2000,
+  "strict": 1,
+  "disconnected_example": 1,
+  "engineering_budget": 0.45,
+  "max_error": 2.220446049250313e-16,
+  "inputs": [
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-01\\plans.json",
+      "sha256": "28d53dfdefa53d8f0100e48095ad9f795b1cbeb435d4db0a6aba7ad4543d813b"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-02\\plans.json",
+      "sha256": "cfbce83f90573af8533ff35f953b54751d40c3ca255bf28bf4a7a07fa3889300"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-03\\plans.json",
+      "sha256": "6092c62e4f5719be52663328c86b34bab1102067cc29c33f41927c7e73b647c9"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-04\\plans.json",
+      "sha256": "3e1b0ac4c717b097f3abe5dd02356ce43765507bf3b9a384f340da88202018da"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-05\\plans.json",
+      "sha256": "c73814e07b170c6417afb4685c8356ff2248bb5db7807fe66a88cb752c575dc4"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-06\\plans.json",
+      "sha256": "f9eb1bd2f87c556946f79108350afe5df6c889be52d040de31e1f379a259e114"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-07\\plans.json",
+      "sha256": "167557d512ae241f63dbbc75bc5ed1d0b757287504af3c0454f30021da40b707"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-08\\plans.json",
+      "sha256": "df1a9bcf785b4e6318190a0afea7b09f2e061eee038116e41bd1903426360445"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-09\\plans.json",
+      "sha256": "00ceeeefc037deff8a6b3ed1c59fcd4aa4cc6565add8eea4b624ebf86a43764d"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-10\\plans.json",
+      "sha256": "a76e8de168c37193927285f9588d01c7e07f649c12475833d59f477f806c4b8e"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-01\\plans.json",
+      "sha256": "edc9bea8c3b42aaf4d343836c1878ddca9c31e8ae866b9feaecd5b6aafefc010"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-02\\plans.json",
+      "sha256": "ecf7c44966e95f3b575fa39d0940c172b9bc01e668ca3b67dba5584ce061f7ba"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-03\\plans.json",
+      "sha256": "9db993f98f60758d1e044a3cb91cd6a154926eeb423f99877b4c15b40e9017ea"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-04\\plans.json",
+      "sha256": "935de446a0d67a0f4d138b07befc013a7e97d4887d132a0509c9b8d51029e728"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-05\\plans.json",
+      "sha256": "35459682a2f2eec48577983a19061cf628fdc11fffa73a46ddcf2fa5370eeb0c"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-06\\plans.json",
+      "sha256": "44d92d6118fa3885eff481a92c69a0201c2e91adf6d953bb46d9c710d357aee7"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-07\\plans.json",
+      "sha256": "affbdc43c7f8cffdb6cb730da612c4c9468b4ad7216f60420c65a7ca91eaefa0"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-08\\plans.json",
+      "sha256": "66688f1e97c9f5c3acac09fd4e6bc8fe974f5b6a2f61480573d67a03429e63f6"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-09\\plans.json",
+      "sha256": "1e99adb65c931843e52a12bb385bee7a818a9086754f7512f6e18cdf06c2a848"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-4via-10\\plans.json",
+      "sha256": "f03d107f6dfb2955c5084810fcf015c9640e63b65084366a8d4afcc42d1460a8"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-01\\plans.json",
+      "sha256": "d29c58e11783d921c4c7507e742046254cf8916fff340e128466f17b5eed3010"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-02\\plans.json",
+      "sha256": "20456c9c2af06ea074d218f01973824573bb23a6ff4c8f2dd697acef364f41e1"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-03\\plans.json",
+      "sha256": "d3ad4c9c23412dee4460ffdbaf913090c47951ef629691193f0402a74e147257"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-04\\plans.json",
+      "sha256": "3f9b754b7b211daba7cd825e7abeb9f7e9d08f884a46cb2b338480e436d501b1"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-05\\plans.json",
+      "sha256": "d99af71ddebd8abf4fbf9e5bc2ba62401bee8be27b531fb787059dc8260be32f"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-06\\plans.json",
+      "sha256": "5d39a1d64d650733bc05c91d071c12c6e5fc2f6dead5e62f42f0926993b8f5c2"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-07\\plans.json",
+      "sha256": "ed09e223d277f2cc0f0b4b88465487b702316b2dab740ff5d3ae000464bf5d02"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-08\\plans.json",
+      "sha256": "cfc9bcc1e5328163382987fdb25a3fff2a92378bfe862d542fe4bd7102a30159"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-09\\plans.json",
+      "sha256": "22a5f595af368fd4537c3826cc2b057ec5923a40cd1e727fc85e6c563bc9744d"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-5via-10\\plans.json",
+      "sha256": "8dd270724c2980ef8d220bb7b5336b1a292cac47113eda51fc93c8a807fd7c58"
+    }
+  ],
+  "rows": [
+    {
+      "route": "random-3via-01",
+      "waypoint": 1,
+      "phase_s": 3.370086446908955,
+      "maximum_speed_mps": 0.9818858062409201,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.17475839164245482
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            0.9818858062409201
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-01",
+      "waypoint": 2,
+      "phase_s": 5.674067258923029,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.18779942153631243
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4435123571169983
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-3via-01",
+      "waypoint": 3,
+      "phase_s": 8.269710135885918,
+      "maximum_speed_mps": 1.2583445942146745,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21152402551779154
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2583445942146745
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-3via-02",
+      "waypoint": 1,
+      "phase_s": 2.38057560564561,
+      "maximum_speed_mps": 1.4628032964138267,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2418016498269877
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4628032964138267
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-3via-02",
+      "waypoint": 2,
+      "phase_s": 6.399983628250142,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3152261450252126
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-02",
+      "waypoint": 3,
+      "phase_s": 10.683942034718555,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.31339476763014307
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-3via-03",
+      "waypoint": 1,
+      "phase_s": 2.938158086000637,
+      "maximum_speed_mps": 1.1362673702278783,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21853354475186304
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1362673702278783
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-03",
+      "waypoint": 2,
+      "phase_s": 4.774569266692399,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21572958029244718
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5996072810964783
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-3via-03",
+      "waypoint": 3,
+      "phase_s": 8.19537671573493,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.48166583973537325
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-3via-04",
+      "waypoint": 1,
+      "phase_s": 4.1602121576523095,
+      "maximum_speed_mps": 1.1579044359921553,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24988657779997236
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1579044359921553
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-3via-04",
+      "waypoint": 2,
+      "phase_s": 6.293923261542184,
+      "maximum_speed_mps": 1.04041160662437,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.23221304329327258
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.04041160662437
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-3via-04",
+      "waypoint": 3,
+      "phase_s": 10.21547869562863,
+      "maximum_speed_mps": 1.3766233290792842,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.23569155211776976
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3766233290792842
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-3via-05",
+      "waypoint": 1,
+      "phase_s": 2.959242664801896,
+      "maximum_speed_mps": 1.2145210935331365,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24150314542331833
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2145210935331365
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-3via-05",
+      "waypoint": 2,
+      "phase_s": 6.2211374603503495,
+      "maximum_speed_mps": 1.1962231684474625,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.28631711832551454
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1962231684474625
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-05",
+      "waypoint": 3,
+      "phase_s": 8.414060189908593,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.4655890559797394
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-3via-06",
+      "waypoint": 1,
+      "phase_s": 2.710742332297681,
+      "maximum_speed_mps": 1.4129791717235638,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.253857355615372
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4129791717235638
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-3via-06",
+      "waypoint": 2,
+      "phase_s": 7.013266507866534,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.5493902682029749
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-18
+    },
+    {
+      "route": "random-3via-06",
+      "waypoint": 3,
+      "phase_s": 11.315699579411667,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.6989927982152788
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 3.469446951953614e-18
+    },
+    {
+      "route": "random-3via-07",
+      "waypoint": 1,
+      "phase_s": 2.2387340791149244,
+      "maximum_speed_mps": 1.4191436960398063,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.25225850244212544
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4191436960398063
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-3via-07",
+      "waypoint": 2,
+      "phase_s": 5.783607778858288,
+      "maximum_speed_mps": 1.4569282974874884,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24737194715950225
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4569282974874884
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-3via-07",
+      "waypoint": 3,
+      "phase_s": 8.14775808009936,
+      "maximum_speed_mps": 1.1953355724587362,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21728405926562344
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1953355724587362
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-3via-08",
+      "waypoint": 1,
+      "phase_s": 3.148320455112057,
+      "maximum_speed_mps": 1.3981184584568096,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2621639131915546
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3981184584568096
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-08",
+      "waypoint": 2,
+      "phase_s": 5.39980491231401,
+      "maximum_speed_mps": 1.3040676227884676,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3277696906501106
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3040676227884676
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.3877787807814457e-17
+    },
+    {
+      "route": "random-3via-08",
+      "waypoint": 3,
+      "phase_s": 7.838622207613449,
+      "maximum_speed_mps": 1.3477142685870964,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24229040879930666
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3477142685870964
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-09",
+      "waypoint": 1,
+      "phase_s": 3.169899132701649,
+      "maximum_speed_mps": 1.4889570847158835,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.289086557600054
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4889570847158835
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-3via-09",
+      "waypoint": 2,
+      "phase_s": 7.048615089479885,
+      "maximum_speed_mps": 1.0762667444969802,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21185343758918887
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0762667444969802
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-3via-09",
+      "waypoint": 3,
+      "phase_s": 9.271315442559526,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.25686956649358644
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-3via-10",
+      "waypoint": 1,
+      "phase_s": 2.4328194338455718,
+      "maximum_speed_mps": 1.2130338073206242,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20618247814625526
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2130338073206242
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-3via-10",
+      "waypoint": 2,
+      "phase_s": 6.525404418193133,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.26898328466113414
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-3via-10",
+      "waypoint": 3,
+      "phase_s": 8.945187328187192,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2888840377458281
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-4via-01",
+      "waypoint": 1,
+      "phase_s": 3.2945121211976023,
+      "maximum_speed_mps": 1.4099394352658914,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.25360777703270343
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4099394352658914
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-01",
+      "waypoint": 2,
+      "phase_s": 7.136324588530608,
+      "maximum_speed_mps": 1.2527474532783964,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24050678928844474
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2527474532783964
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-01",
+      "waypoint": 3,
+      "phase_s": 9.948017089164503,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2056477041653921
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5332933706969238
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.6653345369377348e-16
+    },
+    {
+      "route": "random-4via-01",
+      "waypoint": 4,
+      "phase_s": 14.17087625580764,
+      "maximum_speed_mps": 1.2976067530068394,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21686700141842433
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2976067530068394
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-4via-02",
+      "waypoint": 1,
+      "phase_s": 3.2987950601077496,
+      "maximum_speed_mps": 1.251410782502916,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.23680039205381584
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.251410782502916
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-02",
+      "waypoint": 2,
+      "phase_s": 6.556928031618799,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3770824241441483
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.0816681711721685e-17
+    },
+    {
+      "route": "random-4via-02",
+      "waypoint": 3,
+      "phase_s": 10.69635186412709,
+      "maximum_speed_mps": 1.1841016267442237,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3307745838337948
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1841016267442237
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-4via-02",
+      "waypoint": 4,
+      "phase_s": 13.182868405253236,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.4544488886769501
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.0816681711721685e-17
+    },
+    {
+      "route": "random-4via-03",
+      "waypoint": 1,
+      "phase_s": 2.346574421733801,
+      "maximum_speed_mps": 1.0502676746475506,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.19119353911166223
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0502676746475506
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-4via-03",
+      "waypoint": 2,
+      "phase_s": 4.830110189304661,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.26421624489130613
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-03",
+      "waypoint": 3,
+      "phase_s": 8.732879350703534,
+      "maximum_speed_mps": 1.0749389857075986,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.227191954132625
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0749389857075986
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-03",
+      "waypoint": 4,
+      "phase_s": 13.943527636046586,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3880354166875235
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-4via-04",
+      "waypoint": 1,
+      "phase_s": 2.4026005518155906,
+      "maximum_speed_mps": 1.4502549128933355,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.28877255775985927
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4502549128933355
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-4via-04",
+      "waypoint": 2,
+      "phase_s": 6.429345922467448,
+      "maximum_speed_mps": 1.2328232650334878,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.34340019583595016
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2328232650334878
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-4via-04",
+      "waypoint": 3,
+      "phase_s": 10.440650015707021,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2637094727973485
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-4via-04",
+      "waypoint": 4,
+      "phase_s": 14.424603644017221,
+      "maximum_speed_mps": 1.3450962100293586,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24329328905365444
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3450962100293586
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-4via-05",
+      "waypoint": 1,
+      "phase_s": 2.8819282336845955,
+      "maximum_speed_mps": 1.434336066382958,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.26139589646399025
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.434336066382958
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-4via-05",
+      "waypoint": 2,
+      "phase_s": 6.278173280113084,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.6231963813637041
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.204170427930421e-18
+    },
+    {
+      "route": "random-4via-05",
+      "waypoint": 3,
+      "phase_s": 10.324695335904698,
+      "maximum_speed_mps": 1.0944317453108041,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20278007402585718
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0944317453108041
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-05",
+      "waypoint": 4,
+      "phase_s": 12.285664326149142,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3042984096793279
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-06",
+      "waypoint": 1,
+      "phase_s": 2.6615797292000543,
+      "maximum_speed_mps": 1.3945654431976797,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24952640205977195
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3945654431976797
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-06",
+      "waypoint": 2,
+      "phase_s": 6.543398639857327,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.31032876648627306
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-4via-06",
+      "waypoint": 3,
+      "phase_s": 9.521998855192711,
+      "maximum_speed_mps": 1.2961553258841554,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3190020369518292
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2961553258841554
+          ]
+        ]
+      },
+      "maximum_projection_error": 3.469446951953614e-17
+    },
+    {
+      "route": "random-4via-06",
+      "waypoint": 4,
+      "phase_s": 11.686871878946976,
+      "maximum_speed_mps": 1.0544810434683254,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.19804848530415498
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0544810434683254
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-4via-07",
+      "waypoint": 1,
+      "phase_s": 2.2908005162696568,
+      "maximum_speed_mps": 1.3216469112158373,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.22252121097414004
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3216469112158373
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.3877787807814457e-16
+    },
+    {
+      "route": "random-4via-07",
+      "waypoint": 2,
+      "phase_s": 4.585642401918099,
+      "maximum_speed_mps": 1.381462581784811,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.4106170699666874
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.381462581784811
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.734723475976807e-17
+    },
+    {
+      "route": "random-4via-07",
+      "waypoint": 3,
+      "phase_s": 9.073672986507562,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.36735966723481916
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-07",
+      "waypoint": 4,
+      "phase_s": 13.134706499598343,
+      "maximum_speed_mps": 1.4755600149261054,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2832473902488266
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4755600149261054
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-08",
+      "waypoint": 1,
+      "phase_s": 2.7467692000682438,
+      "maximum_speed_mps": 1.224199545924484,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.22668633362327567
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.224199545924484
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-4via-08",
+      "waypoint": 2,
+      "phase_s": 5.480034415405365,
+      "maximum_speed_mps": 0.957877016761157,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20099929280952267
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            0.957877016761157
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-08",
+      "waypoint": 3,
+      "phase_s": 7.77306181458673,
+      "maximum_speed_mps": 1.00680645470293,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.15087605031107731
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.00680645470293
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-4via-08",
+      "waypoint": 4,
+      "phase_s": 10.54326160169364,
+      "maximum_speed_mps": 0.9621550225691862,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.18276339241740416
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            0.9621550225691862
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-09",
+      "waypoint": 1,
+      "phase_s": 4.746729531176215,
+      "maximum_speed_mps": 1.1507159507123177,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2600739412966821
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1507159507123177
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-09",
+      "waypoint": 2,
+      "phase_s": 7.044844551304517,
+      "maximum_speed_mps": 1.061778799039465,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3736210680903516
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.061778799039465
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-4via-09",
+      "waypoint": 3,
+      "phase_s": 9.398006440303961,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.4408848775980901
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.3877787807814457e-17
+    },
+    {
+      "route": "random-4via-09",
+      "waypoint": 4,
+      "phase_s": 14.126950737942346,
+      "maximum_speed_mps": 1.2869122949714864,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2288180848142675
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2869122949714864
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-4via-10",
+      "waypoint": 1,
+      "phase_s": 3.8636271066021517,
+      "maximum_speed_mps": 1.3086786136875899,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.26791487323904645
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3086786136875899
+          ]
+        ]
+      },
+      "maximum_projection_error": 3.469446951953614e-17
+    },
+    {
+      "route": "random-4via-10",
+      "waypoint": 2,
+      "phase_s": 6.271073018130322,
+      "maximum_speed_mps": 0.9679164828714241,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.1764888716735737
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            0.9679164828714241
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-4via-10",
+      "waypoint": 3,
+      "phase_s": 8.367147891484194,
+      "maximum_speed_mps": 1.1061173152226933,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.1578301725505832
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1061173152226933
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-4via-10",
+      "waypoint": 4,
+      "phase_s": 12.029530027542538,
+      "maximum_speed_mps": 1.2507175684099783,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.21514938229915753
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2507175684099783
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-5via-01",
+      "waypoint": 1,
+      "phase_s": 2.2321916434540645,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2819122066070468
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-01",
+      "waypoint": 2,
+      "phase_s": 6.680263664726199,
+      "maximum_speed_mps": 1.5416691900154977,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3980426840449775
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5416691900154977
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.734723475976807e-17
+    },
+    {
+      "route": "random-5via-01",
+      "waypoint": 3,
+      "phase_s": 11.007526539321894,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.7268395109756569
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.214306433183765e-17
+    },
+    {
+      "route": "random-5via-01",
+      "waypoint": 4,
+      "phase_s": 15.7728446775706,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2750255062775509
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-01",
+      "waypoint": 5,
+      "phase_s": 19.241042010030807,
+      "maximum_speed_mps": 1.385810393277091,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2396415775507397
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.385810393277091
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-02",
+      "waypoint": 1,
+      "phase_s": 2.659647571382337,
+      "maximum_speed_mps": 1.5224698298165054,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.43027174654044564
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5224698298165054
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.245004513516506e-17
+    },
+    {
+      "route": "random-5via-02",
+      "waypoint": 2,
+      "phase_s": 5.275852402089432,
+      "maximum_speed_mps": 1.3167618139174386,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.7052863943835777
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3167618139174386
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.5612511283791264e-17
+    },
+    {
+      "route": "random-5via-02",
+      "waypoint": 3,
+      "phase_s": 8.523655061341758,
+      "maximum_speed_mps": 1.422761386624082,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2467657853114923
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.422761386624082
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-5via-02",
+      "waypoint": 4,
+      "phase_s": 11.393594574082373,
+      "maximum_speed_mps": 1.2310466204047772,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.26013064345282766
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2310466204047772
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-5via-02",
+      "waypoint": 5,
+      "phase_s": 13.396151560332008,
+      "maximum_speed_mps": 1.252726555218569,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.23636566003050694
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.252726555218569
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-5via-03",
+      "waypoint": 1,
+      "phase_s": 2.4239948831670475,
+      "maximum_speed_mps": 1.1343663477288932,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.7539761974413572
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1343663477288932
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.071532165918825e-18
+    },
+    {
+      "route": "random-5via-03",
+      "waypoint": 2,
+      "phase_s": 5.234982393850077,
+      "maximum_speed_mps": 0.9545853205341176,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3158074796882404
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            0.9545853205341176
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-5via-03",
+      "waypoint": 3,
+      "phase_s": 8.49441919620301,
+      "maximum_speed_mps": 1.2181005115697514,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3769978124307668
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2181005115697514
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-5via-03",
+      "waypoint": 4,
+      "phase_s": 11.140836785218356,
+      "maximum_speed_mps": 1.1404820270557212,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.1993236419501397
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1404820270557212
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.163336342344337e-17
+    },
+    {
+      "route": "random-5via-03",
+      "waypoint": 5,
+      "phase_s": 13.981235716810653,
+      "maximum_speed_mps": 1.0263986698044232,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20921006009637863
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0263986698044232
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-5via-04",
+      "waypoint": 1,
+      "phase_s": 3.299861785612751,
+      "maximum_speed_mps": 1.486923094595178,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2643985853213763
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.486923094595178
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-04",
+      "waypoint": 2,
+      "phase_s": 8.537389814269,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.6411767112618076
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.204170427930421e-18
+    },
+    {
+      "route": "random-5via-04",
+      "waypoint": 3,
+      "phase_s": 14.688224495870582,
+      "maximum_speed_mps": 1.133151605708449,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.19964366306088172
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.133151605708449
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-5via-04",
+      "waypoint": 4,
+      "phase_s": 17.448086265962875,
+      "maximum_speed_mps": 1.130685722353694,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.16655589067761772
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.130685722353694
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.942890293094024e-16
+    },
+    {
+      "route": "random-5via-04",
+      "waypoint": 5,
+      "phase_s": 21.31431893730664,
+      "maximum_speed_mps": 1.0982605798686214,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20380219443542838
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0982605798686214
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-05",
+      "waypoint": 1,
+      "phase_s": 2.804105252517657,
+      "maximum_speed_mps": 1.4549129444690345,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2605491490522483
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4549129444690345
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-05",
+      "waypoint": 2,
+      "phase_s": 6.060306063184731,
+      "maximum_speed_mps": 1.2299410404013167,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2636977276178087
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2299410404013167
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-5via-05",
+      "waypoint": 3,
+      "phase_s": 8.379147638734123,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.3232889768384936
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-5via-05",
+      "waypoint": 4,
+      "phase_s": 11.037964962013943,
+      "maximum_speed_mps": 1.52351644811433,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2287289155592598
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.52351644811433
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-05",
+      "waypoint": 5,
+      "phase_s": 13.708529467342046,
+      "maximum_speed_mps": 1.0908620605622545,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20566762314311676
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0908620605622545
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-06",
+      "waypoint": 1,
+      "phase_s": 2.872756494745706,
+      "maximum_speed_mps": 1.49892236945743,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.29566469583204225
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.49892236945743
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-06",
+      "waypoint": 2,
+      "phase_s": 5.8521718148236825,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.48572710066539904
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.0816681711721685e-17
+    },
+    {
+      "route": "random-5via-06",
+      "waypoint": 3,
+      "phase_s": 9.50575177630835,
+      "maximum_speed_mps": 1.1988745262468543,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.27532120370576724
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1988745262468543
+          ]
+        ]
+      },
+      "maximum_projection_error": 4.85722573273506e-17
+    },
+    {
+      "route": "random-5via-06",
+      "waypoint": 4,
+      "phase_s": 11.790095608405558,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [
+          [
+            1.5235710986620692,
+            1.5235710986620692
+          ]
+        ],
+        "0.001": [
+          [
+            0.0,
+            0.8612925344836851
+          ],
+          [
+            1.422697552744741,
+            1.587252708181097
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.2768245622195593e-18
+    },
+    {
+      "route": "random-5via-06",
+      "waypoint": 5,
+      "phase_s": 16.08716201876328,
+      "maximum_speed_mps": 1.5280071210872315,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.269663639614984
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5280071210872315
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-07",
+      "waypoint": 1,
+      "phase_s": 3.425708819093079,
+      "maximum_speed_mps": 1.3547936700208865,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.258628076837831
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3547936700208865
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-07",
+      "waypoint": 2,
+      "phase_s": 7.225318181537714,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.5957597032009642
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-5via-07",
+      "waypoint": 3,
+      "phase_s": 11.571671350554837,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24470713944449118
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-07",
+      "waypoint": 4,
+      "phase_s": 13.793427466927414,
+      "maximum_speed_mps": 1.3828462616216515,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.17428926000818656
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2807539358259692
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.220446049250313e-16
+    },
+    {
+      "route": "random-5via-07",
+      "waypoint": 5,
+      "phase_s": 16.373633603988438,
+      "maximum_speed_mps": 1.0294565936091604,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.17710268123387152
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.0294565936091604
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-08",
+      "waypoint": 1,
+      "phase_s": 3.398455942686056,
+      "maximum_speed_mps": 1.1396129264950037,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.20601913039140574
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1396129264950037
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-08",
+      "waypoint": 2,
+      "phase_s": 6.30239319775161,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.23928658681188228
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-08",
+      "waypoint": 3,
+      "phase_s": 9.432021799857388,
+      "maximum_speed_mps": 1.1740012834519509,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.22954733018453496
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1740012834519509
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-08",
+      "waypoint": 4,
+      "phase_s": 12.239983168643947,
+      "maximum_speed_mps": 1.5364890948608092,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.27135906860949427
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5364890948608092
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-08",
+      "waypoint": 5,
+      "phase_s": 16.833526383870634,
+      "maximum_speed_mps": 1.5601979740269192,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24823955923236976
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5601979740269192
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-09",
+      "waypoint": 1,
+      "phase_s": 3.025295968995525,
+      "maximum_speed_mps": 1.214783575162314,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2510425723048199
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.214783575162314
+          ]
+        ]
+      },
+      "maximum_projection_error": 5.551115123125783e-17
+    },
+    {
+      "route": "random-5via-09",
+      "waypoint": 2,
+      "phase_s": 5.277330314930952,
+      "maximum_speed_mps": 1.1249844064976642,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.27793162151922385
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.1249844064976642
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.3877787807814457e-17
+    },
+    {
+      "route": "random-5via-09",
+      "waypoint": 3,
+      "phase_s": 7.586373089372607,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.24518617293996764
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.1102230246251565e-16
+    },
+    {
+      "route": "random-5via-09",
+      "waypoint": 4,
+      "phase_s": 11.265216834504256,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.7016490934677692
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.9081958235744878e-17
+    },
+    {
+      "route": "random-5via-09",
+      "waypoint": 5,
+      "phase_s": 13.983763994481594,
+      "maximum_speed_mps": 1.5494033303929295,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.27945610474329274
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5494033303929295
+          ]
+        ]
+      },
+      "maximum_projection_error": 6.938893903907228e-17
+    },
+    {
+      "route": "random-5via-10",
+      "waypoint": 1,
+      "phase_s": 2.871065366898843,
+      "maximum_speed_mps": 1.3755225661658483,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.25660861268214913
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.3755225661658483
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    },
+    {
+      "route": "random-5via-10",
+      "waypoint": 2,
+      "phase_s": 5.133936321928417,
+      "maximum_speed_mps": 1.2585246076377214,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.38354164219127657
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.2585246076377214
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.3877787807814457e-17
+    },
+    {
+      "route": "random-5via-10",
+      "waypoint": 3,
+      "phase_s": 7.672844229296356,
+      "maximum_speed_mps": 1.5338183437718922,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.5450758460991173
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.5338183437718922
+          ]
+        ]
+      },
+      "maximum_projection_error": 1.0408340855860843e-17
+    },
+    {
+      "route": "random-5via-10",
+      "waypoint": 4,
+      "phase_s": 12.150476545830026,
+      "maximum_speed_mps": 1.6,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.36209767499673773
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.6
+          ]
+        ]
+      },
+      "maximum_projection_error": 2.7755575615628914e-17
+    },
+    {
+      "route": "random-5via-10",
+      "waypoint": 5,
+      "phase_s": 16.233140834614765,
+      "maximum_speed_mps": 1.4768337943319556,
+      "intervals_mps": {
+        "0.0": [],
+        "0.001": [
+          [
+            0.0,
+            0.2778014261487664
+          ]
+        ],
+        "0.45": [
+          [
+            0.0,
+            1.4768337943319556
+          ]
+        ]
+      },
+      "maximum_projection_error": 8.326672684688674e-17
+    }
+  ],
+  "source": {
+    "path": "python\\analyze_g4_junctions.py",
+    "sha256": "fa71fabccfe9d4bd976bf74cfb47e72ca3f4518bc4e7b031ee5982e886ef074e"
+  }
+}

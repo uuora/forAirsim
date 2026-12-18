@@ -1,0 +1,121 @@
+{
+  "pilot": {
+    "stage": "pilot",
+    "requested": 8,
+    "outcomes": {
+      "passed": 8
+    },
+    "attempts": {
+      "passed": 8
+    },
+    "flights": 8,
+    "audited": 8,
+    "reexits": 0,
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\pilot\\campaign.json",
+      "sha256": "a807f39577d7568362fd225d0405779b13fd014e6598a4fef45aa5c3003d0946"
+    },
+    "design_sha256": "3cbeb7f4f7ebe5c9542a45cff5464481ff53519d7801531f63ce1499956fe7bc",
+    "verifier": {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    }
+  },
+  "development_v2": {
+    "stage": "development",
+    "requested": 72,
+    "outcomes": {
+      "passed": 71,
+      "tracking_failed": 1
+    },
+    "attempts": {
+      "runtime_failed": 1,
+      "passed": 71,
+      "tracking_failed": 1
+    },
+    "flights": 72,
+    "audited": 71,
+    "reexits": 33,
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\development_v2\\campaign.json",
+      "sha256": "d5146f68064dac4a6004d153e03d8a87abd07110f2af79f141b1546c85139cdb"
+    },
+    "design_sha256": "a39fe4f6d25c7ded88d31fecedf44eb838ae4b4017f8ad6f185bff2b2affedbf",
+    "verifier": {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    }
+  },
+  "observation_pilot": {
+    "stage": "development",
+    "requested": 8,
+    "outcomes": {
+      "passed": 7,
+      "tracking_failed": 1
+    },
+    "attempts": {
+      "passed": 7,
+      "tracking_failed": 1
+    },
+    "flights": 8,
+    "audited": 7,
+    "reexits": 0,
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\observation_pilot\\campaign.json",
+      "sha256": "1d6e9a6f3c7f22f59fc5515a689d554fe14912b8106bf84dee779ef996776484"
+    },
+    "design_sha256": "51f167cad90658015ef24d44fe1cefa4d9a02830d3d335210aa5bd8162d0221c",
+    "verifier": {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    }
+  },
+  "observation_development": {
+    "stage": "development",
+    "requested": 72,
+    "outcomes": {
+      "passed": 71,
+      "runtime_failed": 1
+    },
+    "attempts": {
+      "passed": 71,
+      "runtime_failed": 1
+    },
+    "flights": 72,
+    "audited": 71,
+    "reexits": 1,
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\observation_development\\campaign.json",
+      "sha256": "707a393fa9e108dfe7fbbd2e83ce7f5e78b647f2fb393acc0abf69c32318103c"
+    },
+    "design_sha256": "c27a9877bacda4fdc52c633116fad39dcdd2a1318fed1dc641c7b4b19ea5f3c1",
+    "verifier": {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    }
+  },
+  "observation_v3": {
+    "stage": "development",
+    "requested": 72,
+    "outcomes": {
+      "passed": 69,
+      "runtime_failed": 3
+    },
+    "attempts": {
+      "passed": 69,
+      "runtime_failed": 3
+    },
+    "flights": 72,
+    "audited": 69,
+    "reexits": 0,
+    "campaign": {
+      "path": "reports\\g4_joint_20261218\\observation_v3\\campaign.json",
+      "sha256": "5b624beaf65fa8f5aca7456ee743e7f4bb9d389269b5c214de02d38c41dac2c4"
+    },
+    "design_sha256": "346d70e939402239a6c09960d35a8d2030baeb67e5af0af52040bc4e3aa1eecb",
+    "verifier": {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    }
+  }
+}

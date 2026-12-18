@@ -1,0 +1,517 @@
+{
+  "task": "g4_joint",
+  "stage": "holdout",
+  "seed": 2026121801,
+  "catalog": {
+    "holdout-3via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          5.294,
+          2.553,
+          0.989
+        ],
+        [
+          1.91,
+          1.624,
+          0.865
+        ],
+        [
+          1.593,
+          5.193,
+          0.927
+        ],
+        [
+          5.667,
+          5.326,
+          1.798
+        ]
+      ],
+      "draws": 9
+    },
+    "holdout-3via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          1.238,
+          3.035,
+          0.892
+        ],
+        [
+          1.53,
+          6.967,
+          1.205
+        ],
+        [
+          2.896,
+          5.901,
+          1.833
+        ],
+        [
+          5.425,
+          5.089,
+          1.85
+        ]
+      ],
+      "draws": 17
+    },
+    "holdout-3via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          5.155,
+          2.218,
+          1.628
+        ],
+        [
+          6.622,
+          1.268,
+          1.683
+        ],
+        [
+          6.884,
+          3.657,
+          1.132
+        ],
+        [
+          2.962,
+          3.851,
+          1.881
+        ]
+      ],
+      "draws": 126
+    },
+    "holdout-4via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          6.259,
+          1.236,
+          0.704
+        ],
+        [
+          6.771,
+          3.681,
+          1.899
+        ],
+        [
+          3.883,
+          2.689,
+          1.159
+        ],
+        [
+          3.985,
+          6.018,
+          0.831
+        ],
+        [
+          5.419,
+          5.438,
+          1.738
+        ]
+      ],
+      "draws": 48
+    },
+    "holdout-4via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          4.913,
+          2.975,
+          1.182
+        ],
+        [
+          2.524,
+          1.019,
+          0.662
+        ],
+        [
+          1.596,
+          3.298,
+          0.777
+        ],
+        [
+          3.773,
+          4.436,
+          1.85
+        ],
+        [
+          1.728,
+          5.536,
+          1.627
+        ]
+      ],
+      "draws": 13
+    },
+    "holdout-4via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          4.752,
+          1.602,
+          0.979
+        ],
+        [
+          1.555,
+          1.637,
+          0.723
+        ],
+        [
+          2.488,
+          4.606,
+          0.657
+        ],
+        [
+          5.725,
+          6.357,
+          1.262
+        ],
+        [
+          5.833,
+          3.177,
+          1.797
+        ]
+      ],
+      "draws": 34
+    },
+    "holdout-5via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          2.346,
+          2.352,
+          1.263
+        ],
+        [
+          3.706,
+          1.89,
+          1.82
+        ],
+        [
+          4.501,
+          3.841,
+          1.339
+        ],
+        [
+          2.747,
+          5.628,
+          1.199
+        ],
+        [
+          5.302,
+          6.239,
+          1.274
+        ],
+        [
+          4.705,
+          2.283,
+          1.137
+        ]
+      ],
+      "draws": 27
+    },
+    "holdout-5via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          4.339,
+          5.834,
+          0.968
+        ],
+        [
+          1.716,
+          6.111,
+          1.832
+        ],
+        [
+          1.321,
+          4.372,
+          1.737
+        ],
+        [
+          4.441,
+          2.066,
+          1.807
+        ],
+        [
+          6.003,
+          5.064,
+          0.958
+        ],
+        [
+          6.287,
+          6.82,
+          1.497
+        ]
+      ],
+      "draws": 20
+    },
+    "holdout-5via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "waypoints": [
+        [
+          1.003,
+          1.607,
+          0.907
+        ],
+        [
+          3.207,
+          1.063,
+          1.269
+        ],
+        [
+          2.249,
+          3.587,
+          0.862
+        ],
+        [
+          2.083,
+          6.478,
+          1.521
+        ],
+        [
+          3.84,
+          6.134,
+          1.557
+        ],
+        [
+          5.2,
+          3.267,
+          1.777
+        ]
+      ],
+      "draws": 11
+    }
+  },
+  "observation": {
+    "hold_ns": 500000000,
+    "extra_ns": 3000000000
+  },
+  "quality": {
+    "absolute_p95_m": 0.2,
+    "max_p95_ratio": 1.05,
+    "max_reference_increase_s": 0.0
+  },
+  "epsilon": 0.45,
+  "arms": [
+    "g2",
+    "smooth",
+    "jerk",
+    "a",
+    "b",
+    "ab",
+    "bc",
+    "abc"
+  ],
+  "rounds": 3,
+  "routes": {},
+  "sources": [
+    {
+      "path": "python\\run_g4_c.py",
+      "sha256": "7aa855eba49b10962c9037ff8dacac50883c94b710f7cf43c9c8d2eb519585fb"
+    },
+    {
+      "path": "python\\verify_g4_c.py",
+      "sha256": "ef6be007a7c8b746169c1d36f63db9ca336e4a2c987e0cb99bb46536c52e2fc7"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\run.py",
+      "sha256": "ce3709c3e18add83a6edae89e84ee8dfc5d75039a85f794002454b6ce71fa3b4"
+    },
+    {
+      "path": "configs\\small_field.json",
+      "sha256": "438f8d520a8b95cc4dfbb51820674a7fe7d94e5740fc9d7ca202eca434c3b48d"
+    },
+    {
+      "path": "configs\\small_field_routes.json",
+      "sha256": "000b02802d76d74e5cc38008ed7677d5754e48f715c4d10f132f7520ec4177c6"
+    },
+    {
+      "path": "python\\run_g4_b.py",
+      "sha256": "4b6b48ed5e6c3d5b817bca1eeb71143ea924a16eabd8005a46ec52a40f5d0a07"
+    },
+    {
+      "path": "python\\run_g3_retiming.py",
+      "sha256": "7e0dc835d0e637a1f2aebfe9d34bde4a51be2a780f2a52dbf6b768accb163878"
+    },
+    {
+      "path": "python\\audit_small_field.py",
+      "sha256": "3d04a4011364e5ae5517fb1f961a9255f674841e2452dc4b670190cd6cff5a5a"
+    },
+    {
+      "path": "python\\trajectory_research\\closed_loop_model.py",
+      "sha256": "1280ebe625944f5d4d5488db7a2a067ca1d6e85a80014917fabe35c127ed65e9"
+    },
+    {
+      "path": "python\\trajectory_research\\model_identification.py",
+      "sha256": "0645d703d447dc4ba2360d118e07facaeafdb8de9838deb6ef06b5c51b57482e"
+    },
+    {
+      "path": "python\\trajectory_research\\settling.py",
+      "sha256": "d6a29d55be8acf25003c99262e256446d45cb086a5405ed20cea9bf5f5992db2"
+    },
+    {
+      "path": "python\\trajectory_research\\terminal_braking.py",
+      "sha256": "b67f5619d34884ce9bda72a8dbc1d989315d5bac1b76c48516634a599fafa830"
+    },
+    {
+      "path": "python\\trajectory_research\\time_sensitivity.py",
+      "sha256": "eb70c8919a31512299f72cc9fedfd3d310977dd2d87caa896501745022acd861"
+    },
+    {
+      "path": "python\\trajectory_research\\curves.py",
+      "sha256": "59b480963ff1a9e21e3569c7636acdfe5c803fd91e8a63d73ed406d006e61113"
+    },
+    {
+      "path": "python\\dual_target_control\\settling_live.py",
+      "sha256": "04fa92ec932847d45d3bf2ab132d18843d29bff3b972b69308dfa53f648b6f97"
+    },
+    {
+      "path": "python\\dual_target_control\\small_field_live.py",
+      "sha256": "159e697f44aa6df919c5b6689ecd3757697ce7c0af56242bd74792093b3f080c"
+    },
+    {
+      "path": "python\\dual_target_control\\small_field.py",
+      "sha256": "54983f5999b2ef162dcfd0bacc55f76564ba8381b1db6eedd5d734b0f8320949"
+    },
+    {
+      "path": "python\\dual_target_control\\curve_live.py",
+      "sha256": "8132a0720cd41ee2316dcc40eb21b3e070bebe73d492c2e509db111ac5cbe8df"
+    },
+    {
+      "path": "python\\dual_target_control\\geometric_control.py",
+      "sha256": "4ad8dc81573b6cc6d6d46f4c0704c47841865a0ba8d57cae66447c33a37d9bab"
+    },
+    {
+      "path": "python\\dual_target_control\\route_curve.py",
+      "sha256": "d039c0810255385b510d8bac608b2ce47db4fb5474c30645ea96fe28824b7fc2"
+    },
+    {
+      "path": "python\\run_g4_joint.py",
+      "sha256": "1f821c11803cff8e84f50e3f42f5b952d0e1a165791d90136848f3b7c70c3f24"
+    },
+    {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    },
+    {
+      "path": "python\\analyze_g4_junctions.py",
+      "sha256": "fa71fabccfe9d4bd976bf74cfb47e72ca3f4518bc4e7b031ee5982e886ef074e"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_joint.py",
+      "sha256": "ce645e3bad12915d5fa8d0a6466623db105c4c9013bef02f4c84d15325095a38"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_dynamics.py",
+      "sha256": "f49f9ce68c0714c1dcafbf3f057885935a4f76248b6c21defbcfe3e6e3c74d51"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_solver.py",
+      "sha256": "e0643dff66674513554bbbec154d276913facae1fef13fdf4d8a6027326d75fb"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_junctions.py",
+      "sha256": "5437beed2521585fad9284ced0f6e22294fcf85535e594dd32dda7f20448d166"
+    },
+    {
+      "path": "python\\trajectory_research\\toppquad.py",
+      "sha256": "79760fbdfa0246ec28a53fdcd839079b60cb12425391c154887b8fb90573e62d"
+    },
+    {
+      "path": "python\\trajectory_research\\baselines.py",
+      "sha256": "219e935b4dcb9744a7d53f531bb9a289e69db7e0edac344f14d53030c31f9148"
+    },
+    {
+      "path": "python\\trajectory_research\\spatial_ph.py",
+      "sha256": "4cb4e551857718f922511e5f184423273486d2538a36ffd202c1588a6f34fcb3"
+    },
+    {
+      "path": "python\\trajectory_research\\g3_retiming.py",
+      "sha256": "110a038ae9ea4a4be02e37912f00b9e7b29370e60cb0d7b570fb3446b1b9ef96"
+    },
+    {
+      "path": "python\\fast_panel.py",
+      "sha256": "8f223c24d298ebc94b8b51d373f8ec9ba0ccaaf300723125e0361f4fda1d1e0e"
+    },
+    {
+      "path": "python\\dual_target_control\\dynamics.py",
+      "sha256": "1ef915b566061685a3f762d952845c96c333110024d2e79c245d4195e6996a43"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "reports\\g4_b_20261217\\response.json",
+      "sha256": "2f649b29fd5f853f8a2bcb89009dd308a6f25a1bd010bd3ead7c059965486c75"
+    },
+    {
+      "path": "reports\\toppquad_reference_limits_20261214\\airsim_ph_pair.json",
+      "sha256": "4901a86a1d87b7e507012af689a9e8cf2d3832c91e9d74b817647929252557d6"
+    }
+  ],
+  "observer_sources": [
+    {
+      "path": "python\\run_g4_observation.py",
+      "sha256": "3a3aeaeb1c944843f9c4609a1193e075962a71072c727ef1436511fbbd855937"
+    },
+    {
+      "path": "python\\dual_target_control\\g4_observation.py",
+      "sha256": "ca26f3bc965feb5a342bb278825c3ed0093f00a5ae34edc15a6f8667654f7cd9"
+    }
+  ],
+  "primary_observation": "hold_command_after_accepted_frame",
+  "primary_contrasts": [
+    [
+      "jerk",
+      "a"
+    ],
+    [
+      "smooth",
+      "b"
+    ],
+    [
+      "ab",
+      "abc"
+    ],
+    [
+      "g2",
+      "abc"
+    ]
+  ]
+}

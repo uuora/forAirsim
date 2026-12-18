@@ -35,6 +35,10 @@ git -C .runtime/toppquad_upstream checkout --detach 3db181cb0c76baaa1669f859f16a
 .\.venv\python.exe -m pip install --target .runtime/toppquad_deps --no-deps casadi==3.7.2
 ```
 
+## G4 联合调速研究
+
+[2026 年 12 月 18 日实验总结、配对数据与复核方法](reports/g4_joint_20261218/结果.md)涵盖固定 PH 路径的接缝约束、弯道调速与终端制动。首轮新航线中，G4 相对 G2 的正交误差 P95 降低 12.40%，确认停稳晚 618 ms。研究入口独立于日常 Qt5 面板。
+
 ## 遥测与回放
 
 面板显示参考与实测轨迹。飞行时显示参考跟踪时刻、实测速度、加速度和三维位置误差。`states.csv` 与 `live_states.jsonl` 保留逐帧数值，`summary.json` 保存位置误差 RMSE、峰值和验收结果。参考系数、航点时刻和运行条件保存在 `live_manifest.json`。
