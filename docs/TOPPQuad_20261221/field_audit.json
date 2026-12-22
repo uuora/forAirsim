@@ -1,0 +1,82 @@
+{
+  "source_hashes": {
+    "diagnose_g4_field.py": "ae4a84f2d95d565b39f44eed38d3eb9a2131c8ffe18536bf8cceb71d160561bc",
+    "trajectory_research/g4_field_guard.py": "91f15b0145b1e2933b52a2e09e68d4d501afd615c61977a465323cef99b1c233"
+  },
+  "calibration_batch": "attitude_development_combined_v1",
+  "rule": "maximum one-sided face error over completed development runs",
+  "scope": "post_hoc_diagnostic_only",
+  "batches": {
+    "attitude_development_combined_v1": {
+      "outcomes": {
+        "completed": 265,
+        "unknown": 5
+      },
+      "screens": {
+        "forecast_flag": {
+          "flagged_records": 0,
+          "flagged_route_methods": 0,
+          "flagged_routes": 0,
+          "caught": 0,
+          "missed": 0,
+          "flagged_completed": 0,
+          "unresolved_flags": 0
+        },
+        "with_reserve_flag": {
+          "flagged_records": 0,
+          "flagged_route_methods": 0,
+          "flagged_routes": 0,
+          "caught": 0,
+          "missed": 0,
+          "flagged_completed": 0,
+          "unresolved_flags": 0
+        }
+      },
+      "design_sha256": "8aa008ca122f159a3a7bed90d8b559c8c958e267e26a11eff38228c3be538a6f",
+      "sha256": {
+        "field_forecasts.json": "82b7617ada7e2503a15c26ad5eae68cf4ec044e7c2ace77ca017767cee2484c2",
+        "field_observed.json": "ee6a0dc5d945045ae9feda76fae34b46bed3a1ff8f255a1ca3abd0dfe94a6279",
+        "field_diagnostics.csv": "713b02089e9420330c75dfa4b80186d4a8b7f5dda8db701964ba893214d926eb",
+        "sample_audit.json": "c8d8285f6331dec545f16632b02f2f77bbe1be5932ad99c6a28121e1c6838038",
+        "summary.json": "40b1cf55b13be41773be1ee4b13f4290e2910052ecf92aa27d1d9ab6cef16840"
+      }
+    },
+    "attitude_holdout_v1": {
+      "outcomes": {
+        "completed": 253,
+        "boundary": 12,
+        "unknown": 5
+      },
+      "screens": {
+        "forecast_flag": {
+          "flagged_records": 12,
+          "flagged_route_methods": 4,
+          "flagged_routes": 1,
+          "caught": 12,
+          "missed": 0,
+          "flagged_completed": 0,
+          "unresolved_flags": 0
+        },
+        "with_reserve_flag": {
+          "flagged_records": 21,
+          "flagged_route_methods": 7,
+          "flagged_routes": 1,
+          "caught": 12,
+          "missed": 0,
+          "flagged_completed": 8,
+          "unresolved_flags": 1
+        }
+      },
+      "design_sha256": "0391ef0b40c9f616b91366e44c5d6a320f659dd194572230ba1e89f9fa6279b7",
+      "sha256": {
+        "field_forecasts.json": "97afb938726ed888fb873b8f9e71c15f9eefff2ec1a60ff58e3be7ffd0c9dcfd",
+        "field_observed.json": "7637beb3fb82fa18b07bdebbb79f3155208bd326a340fe7153143775fa2260b4",
+        "field_diagnostics.csv": "0dca0fa3b3ff6e1b35e2503a42ce1b69c43a141b0bb5c74f0ab8e5108240519a",
+        "sample_audit.json": "a5574beb555ed32dde20f40cb65b99c621724bac984729ea92e73928a3b18ad2",
+        "summary.json": "fd014535f3cfc46201ebc036a8cf6031e0d3a811fc9d02f3f453ba6190b2be82"
+      }
+    }
+  },
+  "reserve_m": 0.008623532047788096,
+  "calibration_runs": 265
+}

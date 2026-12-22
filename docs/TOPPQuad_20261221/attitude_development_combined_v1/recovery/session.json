@@ -1,0 +1,9 @@
+{
+  "saved_at": "2026-12-21T15:47:33.1976808+08:00",
+  "original_campaign": "AC1EFB3F3C64561F3D4AE302BCDE57224AE7002EA9B24273D13921094815DD17",
+  "ue_pid": 8316,
+  "ue_exited": true,
+  "launcher_pid": 22212,
+  "launcher_stopped": true,
+  "reason": "Launcher exited its fly command with an exception. Idle non-daemon worker remained after the standalone UE game exited."
+}

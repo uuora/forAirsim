@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4 调速实验 · AirSim 飞行对照</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172d37;--muted:#536b75;--line:#d6e0e2;--green:#007361;--orange:#ae4717;--blue:#2356a8;margin:0;color:var(--ink);background:#f4f7f7;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1200px;margin:auto;padding:36px 28px 70px}header,.top,.controls,.legend,.tools,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,.top{justify-content:space-between}header{padding-bottom:22px;border-bottom:2px solid var(--ink)}h1{font-size:clamp(24px,4vw,34px);letter-spacing:.03em;line-height:1.3;margin:5px 0}h2{font-size:19px;margin:0}p{margin:8px 0}.eyebrow{font-size:12px;letter-spacing:.17em;color:var(--green);font-weight:700}.note,.small,label{font-size:13px;color:var(--muted)}select,button{font:inherit;color:var(--ink);padding:8px 10px;background:white;border:1px solid #b5c7cc;border-radius:6px;max-width:100%;cursor:pointer}button:hover,select:focus,button:focus{border-color:var(--green);outline:2px solid #24968533}label select{display:block;color:var(--ink);font-size:15px;margin-top:3px}#cohort{font-weight:600}.controls{align-items:flex-end;margin:22px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,section{background:#fff;border:1px solid var(--line);border-radius:9px}.metric{padding:16px 18px}.num{font-size:clamp(25px,3vw,34px);font-weight:600;margin:3px 0;line-height:1.4;white-space:nowrap}.good{color:var(--green)}.bad{color:var(--orange)}section{padding:20px 22px;margin:16px 0}a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--green)}.legend{font-size:13px}.legend span:before{display:inline-block;content:"";width:17px;height:3px;margin:0 6px 4px 0;background:currentColor}.scroll{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}th,td{padding:8px 11px;border-bottom:1px solid #e2e9eb}th{font-size:12px;color:var(--muted);background:#f5f8f8;font-weight:600}td:first-child,th:first-child{text-align:left}tbody tr.active{background:#eaf5f3}td button{padding:3px 4px;font-weight:500;border:0;color:var(--blue);background:none}.bar{min-width:155px;display:flex;align-items:center;gap:8px;justify-content:flex-end}.track{height:11px;width:84px;position:relative;background:linear-gradient(to right,#edf2f3 49%,#9aacae 49% 51%,#edf2f3 51%);border-radius:2px}.fill{position:absolute;height:100%;background:currentColor;border-radius:2px}.value{display:inline-block;min-width:67px}.chart{width:100%;margin-top:14px}.chart svg{display:block;width:100%;height:auto}.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 5px}.detail div{border-left:3px solid;padding:0 10px}.detail b{display:block}.detail p{color:var(--ink);margin:2px 0;font-size:14px}.controls>label{min-width:0}details{margin-top:14px}summary{cursor:pointer;font-weight:600}.failure{margin:4px 0;overflow-wrap:anywhere}footer{margin:15px 0;font-size:14px}.rounds{display:flex;align-items:flex-end;gap:6px}.soft{background:#f1f5f6;padding:10px 14px;border-radius:6px}.warn{font-size:13px;color:var(--orange)}@media(max-width:780px){main{padding:22px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:12px}section{padding:16px 12px}.controls{gap:9px}.num{font-size:24px}.detail{grid-template-columns:1fr}.scroll{margin-inline:-4px}.tools{gap:6px}.legend{gap:8px}}@media(max-width:420px){.metric .small{font-size:12px}.num{font-size:22px}label select{font-size:14px}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:12px 0 0}
+.facts>div{border-left:2px solid var(--line);padding-left:12px}
+.facts b{font-weight:600}.facts p{font-size:14px;margin:4px 0}
+.chart{position:relative;outline-offset:4px}.chart svg{touch-action:pan-y}
+#reading{min-height:26px;font-size:14px;line-height:1.5;margin-top:4px}
+#reading span{display:inline-block;margin-right:12px}
+.tag{display:inline-block;border:1px solid #c3dcd6;border-radius:5px;background:#f0f7f4;color:var(--green);padding:3px 8px;font-size:13px}
+#cohort,.controls select{max-width:min(100%,calc(100vw - 40px))}
+.num{font-size:clamp(22px,2.6vw,32px)}
+.primary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;margin:18px 0 0}
+.primary button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:12px 16px;border-color:var(--line)}
+.primary button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 3px 0 var(--green);background:#f8fffc}
+.primary strong{font-weight:600;font-size:16px}.primary b{float:right;font-weight:600}
+.primary span:first-child{margin-bottom:3px}.primary .small{margin-top:3px}
+#fieldSection .tools{align-items:flex-end}#fieldSection .tools label{min-width:0;max-width:100%}
+#fieldSection .tools select{max-width:min(100%,calc(100vw - 66px))}
+#fieldSection .track{width:125px}#fieldSection .value{min-width:72px}
+#fieldSection tr.flagged{background:#fff6ef}#fieldSection .mark{display:inline-block;margin-left:7px;font-size:12px}
+#fieldRows a{color:var(--orange);text-decoration-style:dotted}#fieldNote{margin:14px 0 6px}
+@media(max-width:780px){#fieldSection .track{display:none}#fieldSection .bar{min-width:0}
+#fieldSection td,#fieldSection th{padding:7px 6px}#fieldSection .value{min-width:0}#fieldSection .tools{margin-top:9px}}
+@media(max-width:720px){
+#fieldSection table,#fieldSection tbody{display:block}#fieldSection thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+#fieldRows tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:7px 2px}
+#fieldRows td{border:none;text-align:center;font-size:13px;padding:3px 0}
+#fieldRows td:first-child{grid-column:1/-1;text-align:left;font-weight:600;padding-left:6px}
+#fieldRows td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}
+#fieldSection .bar{justify-content:center}
+}
+@media(max-width:780px){.facts{grid-template-columns:1fr;gap:12px}header label,.controls label{max-width:100%}.num{font-size:clamp(18px,5.3vw,25px)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.metric{padding:9px}.legend{font-size:12px}.tools label{max-width:100%}}
+</style>
+<main>
+<header><div><div class="eyebrow">SMALLFIELD &nbsp; / &nbsp; AIRSIM &nbsp; / &nbsp; G4</div><h1>调速怎样影响跟踪和停稳</h1><div class="note">固定三维 PH 路径和几何控制器，按航线、轮次及执行条件配对。</div></div><label>实验批次<select id="cohort"></select></label></header>
+<nav class="primary" id="primary" aria-label="查看主要比较及其评价范围"></nav>
+<p class="note">点击上方比较查看配对依据。等时精度与同质量提速分别评价，使用各自的参考方案和样本范围。</p>
+<div class="controls">
+<label>对照组 → 候选组<select id="contrast"></select></label>
+<label>纳入条件<select id="subset"><option value="all">共同通过并确认停稳</option><option value="complete">全部轮次共同通过并确认</option><option value="same_quality">全部轮次满足同质量要求</option></select></label>
+</div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<p class="note" id="scope"></p>
+<section>
+<div class="top"><h2>逐航线结果</h2><div class="legend"><span class="good">误差降低或确认提前</span><span class="bad">误差增大或确认延后</span></div></div>
+<div class="scroll"><table><thead><tr><th>航线</th><th>配对数</th><th>同质量</th><th>横向误差 P95 降幅</th><th>确认提前比例</th><th>确认提前 ms</th><th>参考时长变化 s</th></tr></thead><tbody id="routeRows"></tbody></table></div>
+<p class="note">点击航线查看对应轮次。正的参考时长变化表示候选参考更长。条形长度以 0 为中心，分别按本列绝对最大值缩放。</p>
+</section>
+<section id="plotSection">
+<div class="top"><h2>实测记录</h2><div class="tools">
+<label>航线<select id="route"></select></label><label>轮次<select id="round"></select></label>
+<label>指标<select id="quantity"><option value="transverse">横向误差 · cm</option><option value="speed">实测速度 · m/s</option><option value="distance">距终点 · m</option></select></label></div></div>
+<div id="detail" class="detail"></div><div class="chart" id="plot" tabindex="0" aria-label="逐帧曲线，左右方向键查看样本"></div>
+<div id="reading"></div>
+<p class="note" id="caption">横轴为仿真跟踪时间。移动指针、轻触或用左右方向键查看两组各自最近的实测帧。竖虚线标记确认时刻，横虚线为相应终点门槛。曲线未平滑，显示值取整到毫秒、毫米或毫米每秒。横向误差只显示参考速度大于 0.20 m/s 的点。</p>
+</section>
+<section><div class="top"><h2>配对覆盖与结果稳定性</h2><span class="tag" id="purpose"></span></div>
+<div class="facts" id="diagnostics"></div></section>
+<section><h2>全部请求和失败记录</h2><div id="accounting"></div><div id="failures"></div></section>
+<section id="fieldSection" hidden>
+<div class="top"><h2>场地余量复核</h2><span class="tag">事后诊断 · 不改变飞行验收</span></div>
+<p class="note" id="fieldModel"></p>
+<div class="tools"><label>航线<select id="fieldRoute"></select></label><label>筛查规则<select id="fieldRule"></select></label></div>
+<p class="soft" id="fieldNote" aria-live="polite"></p>
+<p class="note" id="fieldScope"></p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>参考余量</th><th>预测余量</th><th>预测最近边界</th><th>第 1 轮实测</th><th>第 2 轮实测</th><th>第 3 轮实测</th></tr></thead><tbody id="fieldRows"></tbody></table></div>
+<p class="note">单位为毫米。正值表示仍在场内，负值表示越界。预测条形以零为中心。通过记录列出完整采样中的最小余量，越界记录仅列首次触发保护帧的余量，点击负值可查原始回执。未完成且未记录越界的试次记为未知。这里只检查机体参考点。</p>
+</section>
+<section><h2>如何读这份对照</h2>
+<p>每对先计算误差降幅和停稳提前量，再依次取航线内中位数、航线间中位数。两种百分比分别以对照组的横向误差 P95 和确认时间为分母。重复试飞只用于检查稳定性。</p>
+<p>停稳要求按序通过中间点，距终点不超过 0.25 m 且速度不超过 0.50 m/s，连续保持 0.50 s。保留参考结束首帧的验收，之后继续观察 3 s。两组 P95 均不超过 0.20 m、候选不超过对照的 105%、且两组确认后均未再越界，才符合本实验的同质量要求。</p>
+<p>精度组和快速组使用不同时间分配。等时精度在相同参考时长下比较，快速组与原始 G2 比较。确认时间从跟踪开始计算，离线规划和起飞准备另计。各组保留回退，不能把两组各自的最好结果合成一次飞行的收益。</p>
+<details><summary>方法与对照</summary><p>G0 使用普通 PH 参考。G2 使用原始 100 节点计时。原网格 A 使用 100 节点的接缝约束。细分计时在首末段增加时钟节点，仍用原 100 节点复核动力学。均匀拉伸、弯道调速和精度调速共享相同的细分节点和参考总时长，分别采用等比例缩放、法向加速度负荷、平移模型误差梯度。快速组在 G2 时长预算内筛选细分计时和移动制动起点的候选。</p>
+<p>姿态组使用包含偏航、姿态和电机响应的预测器，在统一时长预算下分别给出 3 次与 6 次搜索的结果。G2 等时组的参考与 G2 时长相同。质量约束组在 G2 时长内预先筛选更早停稳的候选，保留回退。所有飞行结果均以实测数据复核。</p></details>
+<footer id="files"></footer></section>
+</main>
+<script id="data" type="application/json">__FLIGHT_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const labels={g0:"G0",g2:"G2",anchor:"原网格 A",minimum:"细分计时",uniform:"均匀拉伸",curvature:"弯道调速",precision:"平移模型调速",rapid:"快速组",guarded:"质量约束组",balanced:"G2 等时组",attitude3:"姿态组 · 3 次搜索",attitude6:"姿态组 · 6 次搜索"};
+const stage={pilot:"试飞",development:"开发验证",holdout:"新航线验证"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(x,n=2)=>x==null?"—":Number(x).toFixed(n), signed=(x,n=2)=>x==null?"—":Math.abs(x)<.5*10**(-n)?fmt(0,n):(x>0?"+":"")+fmt(x,n);
+const color=x=>x==null?"":x>0?"good":x<0?"bad":"";
+const choices=(id,opts,selected)=>{$(id).replaceChildren(...opts.map(([value,text])=>new Option(text,value,false,value===selected)))};
+let batch,contrast,base,arm,stats;
+function cohort(){
+ batch=data[+$("cohort").value];
+ const key=$("contrast").value;
+ choices("contrast",Object.keys(batch.contrasts).map(k=>[k,k.split("_vs_").map(x=>labels[x]).join(" → ")]),key in batch.contrasts?key:Object.keys(batch.contrasts)[0]);
+ $("primary").replaceChildren(...batch.primary.map(k=>{
+   const timing=["g2_vs_rapid","g2_vs_guarded"].includes(k),scope=timing?"same_quality":"all";
+   const s=batch.contrasts[k][scope],m=s.medians[timing?"earlier_pct":"p95_reduction_pct"];
+   const button=document.createElement("button");
+   button.type="button"; button.dataset.key=k; button.dataset.scope=scope;
+   button.innerHTML='<span>'+k.split("_vs_").map(x=>labels[x]).join(" → ")+'</span><strong>'+(timing?"确认提前":"横向误差 P95 降幅")+'<b class="'+color(m)+'">'+(m==null?"—":signed(m)+"%")+'</b></strong><span class="small">'+(timing?"各轮同质量":"等时共同确认")+' · '+s.routes+'/'+batch.cases.length+' 条航线 · '+s.pairs+' 对</span>';
+   button.onclick=()=>{$("contrast").value=k;$("subset").value=scope;compare()};
+   return button
+ }));
+ fieldSetup();
+ compare();
+}
+function fieldSetup(){
+ const f=batch.field;
+ $("fieldSection").hidden=!f;
+ $("fieldRows").replaceChildren();
+ if(!f)return;
+ const first=f.rows.find(row=>row.outcome==="boundary")||f.rows.reduce((a,b)=>+a.forecast_m<+b.forecast_m?a:b);
+ choices("fieldRoute",batch.cases.map(name=>[name,name]),first.key.split("/")[1]);
+ choices("fieldRule",[["forecast_flag","预测越界时标记"],["with_reserve_flag","额外预留 "+fmt(f.reserve_m*1000,3)+" mm"]],"forecast_flag");
+ $("fieldModel").textContent="用冻结姿态模型检查六个场地面。额外余量取开发组 "+f.calibration_runs+" 条完整记录中最大的单侧预测高估值。此处独立查看全批次，不受上方配对筛选影响。";
+ $("fieldRule").onchange=$("fieldRoute").onchange=fieldView;
+ fieldView();
+}
+function fieldView(){
+ const rows=batch.field.rows,rule=$("fieldRule").value,name=$("fieldRoute").value;
+ const flags=rows.filter(row=>row[rule]==="True");
+ const count=(list,value)=>list.filter(r=>r.outcome===value).length;
+ const selected=rows.filter(r=>r.key.split("/")[1]===name);
+ const plans=new Set(flags.map(r=>r.key.split("/").slice(1).join("/")));
+ const boundary=count(rows,"boundary");
+ const exposure=boundary?"覆盖 "+count(flags,"boundary")+"/"+boundary+" 次场地越界":"全批未记录场地越界";
+ $("fieldNote").textContent="全批 "+rows.length+" 项中，标记 "+plans.size+" 个航线与方法组合，共 "+flags.length+" 项。"+exposure+"。被标记的记录中，"+count(flags,"completed")+" 次实际通过，"+count(flags,"unknown")+" 次结果未知。";
+ $("fieldScope").textContent="本航线共 "+selected.length+" 项，标记 "+selected.filter(r=>r[rule]==="True").length+" 项。实测列按轮次排列。";
+ const scale=Math.max(.001,...selected.map(r=>Math.abs(+r.forecast_m)));
+ const headers=["第 1 轮实测","第 2 轮实测","第 3 轮实测"];
+ const face={x_min:"X 下界",y_min:"Y 下界",z_min:"Z 下界",x_max:"X 上界",y_max:"Y 上界",z_max:"Z 上界"};
+ const measured=r=>{
+   if(r.outcome==="boundary"){
+     const file=encodeURIComponent(batch.id)+"/boundary/"+encodeURIComponent(r.key.replaceAll("/","_"))+".json";
+     return '<a href="'+file+'" title="首次触发场地保护的实测帧">'+signed(1000*r.tripped_frame_m,3)+'</a>';
+   }
+   return r.outcome==="completed"?signed(1000*r.measured_m,3):'<span class="small">未知</span>';
+ };
+ $("fieldRows").innerHTML=Object.keys(batch.arms).map(arm=>{
+   const trials=selected.filter(r=>r.key.split("/")[2]===arm).sort((a,b)=>parseInt(a.key)-parseInt(b.key));
+   const v=trials[0],flag=v[rule]==="True",x=Number(v.forecast_m),w=50*Math.abs(x)/scale;
+   const bar='<div class="bar '+color(x)+'"><span class="track"><span class="fill" style="left:'+(x>0?50:50-w)+'%;width:'+w+'%"></span></span><span class="value">'+signed(x*1000,2)+'</span></div>';
+   return '<tr class="'+(flag?'flagged':'')+'"><td>'+labels[arm]+(flag?'<span class="mark bad">复核</span>':'')+'</td><td data-label="参考余量">'+signed(1000*v.reference_m,2)+'</td><td data-label="预测余量">'+bar+'</td><td data-label="最近边界">'+face[v.nearest_forecast_face]+'</td>'+trials.map((r,i)=>'<td data-label="'+headers[i]+'">'+measured(r)+'</td>').join("")+'</tr>';
+ }).join("");
+}
+function card(title,text,secondary,style=""){return '<div class="metric"><div class="small">'+title+'</div><div class="num '+style+'">'+text+'</div><div class="small">'+secondary+'</div></div>'}
+function diagnostics(){
+ const info=batch.diagnostics[contrast],d=info.accounting,s=info[$("subset").value];
+ $("purpose").textContent=batch.primary.includes(contrast)?"主要比较":"补充比较";
+ const paragraph=(title,content)=>'<div><b>'+title+'</b><p>'+content+'</p></div>';
+ const counts='计划 '+d.planned_pairs+' 对，预检拒绝 '+d.rejected_pairs+' 对，其余缺少共同确认 '+d.unmatched_pairs+' 对。共同确认的 '+d.pairs+' 对中有 '+d.same_quality_pairs+' 对符合质量要求。';
+ const causes='对照超 20 cm 有 '+d.base_over_20cm+' 对，候选超限 '+d.candidate_over_20cm+' 对，候选超过对照的 105% 有 '+d.ratio_over_105pct+' 对。确认后再越界分别为 '+d.base_reexit+' 和 '+d.candidate_reexit+' 对。原因可重叠。';
+ const range=k=>signed(s[k].omit_one_min)+'% 至 '+signed(s[k].omit_one_max)+'%';
+ const variation=s.routes>1?'依次去掉一条航线后，P95 降幅中位数为 '+range('p95_reduction_pct')+'，确认提前比例为 '+range('earlier_pct')+'。这是敏感性检查。':'当前筛选不足两条航线，无法检查单条航线对结果的影响。';
+ $("diagnostics").innerHTML=paragraph("全部请求",counts)+paragraph("共同确认后的质量核对",causes)+paragraph("当前筛选",variation)+
+ (s.pairs?paragraph("采样对结果的影响",'按时间加权，横向误差 P95 降幅为 '+signed(s.time_p95_reduction_pct.median)+'%，按参考弧长加权为 '+signed(s.arc_p95_reduction_pct.median)+'%。')+
+ paragraph("相同参考重复执行",'当前有 '+s.same_reference_pairs+' 对执行了完全相同的参考，其中的差异也包含运行波动。')+
+ paragraph("主机耗时变化",'启动指令到确认 '+signed(stats.medians.command_delta_s,3)+' s，离线规划的分阶段增量差 '+signed(stats.medians.extra_planning_budget_s,2)+' s。正值表示候选更慢，两项单独计量。'):"");
+}
+function bar(x,limit){
+ const w=50*Math.abs(x)/limit;
+ return '<div class="bar '+color(x)+'"><span class="track"><span class="fill" style="left:'+(x>0?50:50-w)+'%;width:'+w+'%"></span></span><span class="value">'+signed(x)+'%</span></div>'
+}
+function compare(){
+ contrast=$("contrast").value;[base,arm]=contrast.split("_vs_");
+ for(const link of $("primary").children)link.setAttribute("aria-pressed",String(link.dataset.key===contrast&&link.dataset.scope===$("subset").value));
+ stats=batch.contrasts[contrast][$("subset").value];const m=stats.medians,yes=stats.pairs>0;
+ const per=stats.per_route,names=batch.cases.filter(r=>per[r]),pairs=batch.pairs.filter(p=>p.arm===arm&&p.base===base);
+ const val=(k,unit,dec=2)=>yes?signed(m[k],dec)+unit:"—";
+ $("metrics").innerHTML=card("共同确认停稳",stats.pairs+" 对",stats.routes+" 条航线 · "+stats.fallbacks+" 对含候选回退")+
+ card("横向误差 P95 降幅",val("p95_reduction_pct","%"),stats.p95_wins+" 对误差降低",color(m.p95_reduction_pct))+
+ card("停稳确认提前比例",val("earlier_pct","%"),yes?val("earlier_ms"," ms",1):"没有合格配对",color(m.earlier_pct))+
+ card("参考时长变化",val("duration_delta_s"," s",3),yes&&pairs.filter(x=>names.includes(x.route)).every(x=>Math.abs(+x.duration_delta_s)<1e-7)?"参考时长匹配":"候选时长减对照时长");
+ $("scope").textContent="全批 "+batch.requested+" 项请求，生成 "+batch.flights+" 条执行记录，"+batch.reference_started+" 项进入跟踪，"+(batch.outcomes.passed||0)+" 项通过并确认。当前纳入 "+stats.pairs+" 对，其中 "+stats.same_quality_pairs+" 对同质量。";
+ const max=k=>Math.max(.001,...Object.values(per).map(v=>Math.abs(v[k])));
+ const pmax=max("p95_reduction_pct"),tmax=max("earlier_pct");
+ $("routeRows").innerHTML=batch.cases.map(r=>{
+   const z=per[r],list=pairs.filter(x=>x.route===r),n=list.filter(x=>x.same_quality==="True").length;
+   if(!z)return '<tr><td>'+esc(r)+'</td><td>'+list.length+'</td><td>'+n+'</td><td colspan="4">'+(batch.rejected[r]?"预检拒绝":list.length?"未满足当前筛选条件":"没有共同通过的配对")+'</td></tr>';
+   return '<tr data-route="'+esc(r)+'"><td><button type="button">'+esc(r)+'</button></td><td>'+list.length+'</td><td>'+n+'</td><td>'+bar(z.p95_reduction_pct,pmax)+'</td><td>'+bar(z.earlier_pct,tmax)+'</td><td>'+signed(z.earlier_ms,1)+'</td><td>'+signed(z.duration_delta_s,3)+'</td></tr>'
+ }).join("");
+ choices("route",names.map(x=>[x,x]),$("route").value);
+ document.querySelectorAll("tr[data-route]").forEach(tr=>tr.querySelector("button").onclick=()=>{$("route").value=tr.dataset.route;route()});
+ $("plotSection").hidden=!yes;
+ diagnostics();
+ $("accounting").innerHTML='<p>共 '+batch.cases.length+' 条航线，每条 '+batch.rounds+' 轮。预检拒绝 '+(batch.outcomes.planning_rejected||0)+' 项，起飞前额外启动 '+batch.retries+' 次，确认后再次越界 '+batch.reexits+' 次。</p><div class="scroll"><table><thead><tr><th>方法</th><th>请求</th><th>预检拒绝</th><th>通过并确认</th><th>失败或未确认</th></tr></thead><tbody>'+Object.entries(batch.arms).map(([arm,s])=>{const total=Object.values(s).reduce((x,y)=>x+y,0),passed=s.passed||0,rej=s.planning_rejected||0;return '<tr><td>'+labels[arm]+'</td><td>'+total+'</td><td>'+rej+'</td><td>'+passed+'</td><td>'+ (total-passed-rej)+'</td></tr>'}).join("")+'</tbody></table></div>';
+ if(batch.timing){
+   const stages=batch.timing.by_stage,gaps=batch.timing.gap_ms;
+   const timingText=document.createElement("p");
+   timingText.className="note";
+   timingText.textContent=batch.reference_started+" 项跟踪记录的首帧间隔中位数 "+fmt(gaps.median,1)+" ms，最大 "+fmt(gaps.maximum,1)+" ms。采样超限发生在启动切换 "+(stages.handoff||0)+" 次、跟踪 "+(stages.tracking||0)+" 次、终点观察 "+(stages.observation||0)+" 次。";
+   $("accounting").append(timingText);
+   if(stages.boundary){
+     const note=document.createElement("p");
+     note.className="warn";
+     note.textContent="另有 "+stages.boundary+" 次跟踪中超出实验区，触发保护并计为失败。场地越界与确认后离开终点容差区分别统计。";
+     $("accounting").append(note);
+   }
+ }
+ if(batch.recovery){
+   const proof=batch.recovery.stop,note=document.createElement("p");
+   note.className="warn";
+   note.textContent=proof.key+" 起飞超时，未进入跟踪。原始记录缺少正常落地和释放回执，解除解锁未获确认。另行读取的 "+proof.ground_samples+" 次状态均在地面，旋翼静止，控制权已释放。保留该次失败，只续跑未执行的 "+proof.records_after+" 项。";
+   $("accounting").append(note);
+ }
+ if(batch.dispatch){
+   const d=batch.dispatch,note=document.createElement("p");
+   note.className="note";
+   note.textContent=d.key+" 首次调度中断，仅保存启动标记，起飞和落地均无法核实。保留已完成的 "+d.preserved+" 项，从此处完成余下 "+d.rest+" 项。含中断共调度 "+d.dispatches_including_interruption+" 次。";
+   $("accounting").append(note);
+ }
+ const failures=[...Object.entries(batch.rejected).map(([r,e])=>r+" · "+e),...batch.failures.map(f=>f.route+" · 第 "+f.round+" 轮 · "+labels[f.arm]+" · "+(f.error||f.status))];
+ if(batch.interruption){
+   const event=batch.interruption, key=event.event.key;
+   const index=batch.failures.findIndex(r=>[r.round,r.route,r.arm].join("/")===key);
+   if(index>=0)failures[Object.keys(batch.rejected).length+index]=key+" · 主机空闲睡眠，终点观察仅完成 "+fmt(event.observed_s,3)+" s，按失败保留。批次总耗时含睡眠。";
+ }
+ $("failures").innerHTML=failures.length?'<details><summary>查看未通过的航线与试次</summary>'+failures.map(x=>'<p class="failure">'+esc(x)+'</p>').join("")+'</details>':"";
+ if(batch.timeouts.length){
+   const rows=batch.timeouts.map(t=>{
+     const path=encodeURIComponent(batch.id)+"/timeouts/"+encodeURIComponent(t.key.replaceAll("/","_"));
+     return '<tr><td><a href="'+path+'.json">'+esc(t.key)+'</a></td><td>'+(t.stage==="tracking"?"跟踪":"终点观察")+'</td><td>'+fmt(t.fault_time_s,3)+'</td><td>'+fmt(t.last_accepted_gap_ms,3)+'</td><td><a href="'+path+'_timestamps.json">'+fmt(t.max_accepted_gap_ms,3)+'</a></td><td class="bad">'+fmt(t.fault_gap_ms,3)+'</td></tr>';
+   }).join("");
+   $("failures").insertAdjacentHTML("beforeend",'<details id="timeoutProof"><summary>核对 '+batch.timeouts.length+' 次采样超时</summary><p class="note">触发保护的状态单独保存。点击试次查看该帧，点击此前最大间隔查看原始仿真时间戳。间隔单位为毫秒。</p><div class="scroll"><table><thead><tr><th>试次</th><th>阶段</th><th>时刻 s</th><th>上次间隔</th><th>此前最大间隔</th><th>触发间隔</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>');
+ }
+ $("files").innerHTML=[["summary.json","计划与统计"],["runs.csv","逐次结果"],["pairs.csv","配对明细"],["attempts.csv","启动与落地记录"],["timing.csv","采样间隔"],["route_effects.csv","逐航线统计"],["sensitivity.json","稳定性检查"],["phase_times.csv","分段时间"],["prediction_errors.csv","模型误差"]].map(([path,name])=>'<a href="'+encodeURIComponent(batch.id)+'/'+path+'">'+name+'</a>').join("");
+ if(batch.recovery)$("files").insertAdjacentHTML("beforeend",'<a href="'+encodeURIComponent(batch.id)+'/recovery/continuation.json">中断与续跑依据</a>');
+ if(batch.dispatch)$("files").insertAdjacentHTML("beforeend",'<a href="'+encodeURIComponent(batch.id)+'/interruption.json">中断与续跑依据</a>');
+ if(batch.field)$("files").insertAdjacentHTML("beforeend",'<a href="'+encodeURIComponent(batch.id)+'/field_diagnostics.csv">场地诊断表</a><a href="field_audit.json">余量规则复核</a>');
+ if(yes)route();
+}
+function route(){
+ const list=batch.pairs.filter(x=>x.base===base&&x.arm===arm&&x.route===$("route").value);
+ choices("round",list.map(x=>[x.round,"第 "+x.round+" 轮"]),$("round").value);plot()
+}
+function nearest(times,at){
+ let i=0,j=times.length-1;
+ while(i<j){const m=(i+j)>>1;if(times[m]<at)i=m+1;else j=m}
+ return i&&Math.abs(times[i-1]-at)<Math.abs(times[i]-at)?i-1:i;
+}
+function plot(){
+ if(!batch||!stats.pairs)return;
+ document.querySelectorAll("tr[data-route]").forEach(tr=>tr.classList.toggle("active",tr.dataset.route===$("route").value));
+ const a=[base,arm],runs=a.map(k=>batch.runs[[$("round").value,$("route").value,k].join("/")]),colors=["#2356a8","#ac4a10"];
+ $("detail").innerHTML=runs.map((v,i)=>'<div style="color:'+colors[i]+'"><b>'+labels[a[i]]+(v.fallback?"（回退到"+labels[v.fallback]+"）":"")+'</b><p>P95 '+fmt(v.p95_m*100)+' cm · 确认 '+fmt(v.confirm_s,3)+' s · 参考 '+fmt(v.duration_s,3)+' s'+(v.reexit?' · 确认后再越界':'')+'</p></div>').join("");
+ const key=$("quantity").value,unit=key==="speed"?"m/s":key==="distance"?"m":"cm",fac=key==="transverse"?.1:.001;
+ $("reading").replaceChildren();
+ $("plot").onpointermove=$("plot").onpointerdown=$("plot").onkeydown=null;
+ $("caption").hidden=!runs[0].ms;
+ if(!runs[0].ms){$("plot").innerHTML='<p class="small">简表版只包含实测汇总。</p>';return}
+ const w=Math.max(320,$("plot").clientWidth),h=w<550?235:270,l=44,r=w-14,b=h-32,t=22;
+ const end=Math.ceil(Math.max(...runs.map(v=>v.ms[v.ms.length-1]))/1000),ymax=Math.max(.01,...runs.map(v=>Math.max(...v[key])*fac));
+ const factor=10**Math.floor(Math.log10(ymax)),top=Math.ceil(ymax/factor*2)/2*factor;
+ const X=x=>l+(r-l)*x/end,Y=y=>b-(b-t)*y/top,xy=(x,y)=>fmt(X(x),2)+","+fmt(Y(y),2);
+ let html='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两次飞行的逐帧记录" viewBox="0 0 '+w+' '+h+'" font-family="Segoe UI,Microsoft YaHei" font-size="12" fill="#526973"><text x="2" y="12">'+unit+'</text>';
+ for(let i=0;i<=4;i++){const y=Y(i*top/4);html+='<path stroke="#d8e2e4" d="M'+l+','+y+'H'+r+'"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+Number((i*top/4).toFixed(2))+'</text>'}
+ const stride=Math.max(1,Math.ceil(end*55/(r-l)));for(let i=0;i<=end;i+=stride)html+='<text x="'+X(i)+'" y="'+(h-11)+'" text-anchor="middle">'+i+' s</text>';
+ if(key==="speed"||key==="distance"){const limit=key==="speed"?.5:.25;html+='<path d="M'+l+','+Y(limit)+'H'+r+'" stroke="#6c7d84" stroke-dasharray="3 4"/>'}
+ runs.forEach((v,i)=>{
+   let move=true,path="";
+   v[key].forEach((p,j)=>{if(p==null){move=true;return}path+=(move?"M":"L")+xy(v.ms[j]/1000,p*fac);move=false});
+   html+='<path d="M'+X(v.confirm_s)+','+t+'V'+b+'" stroke="'+colors[i]+'" stroke-dasharray="4 3" opacity=".75"/><path d="'+path+'" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke="'+colors[i]+'"/>';
+ });
+ $("plot").innerHTML=html+'<path id="cursor" stroke="#526973" stroke-width="1.1" opacity=".65"/></svg>';
+ const svg=$("plot").querySelector("svg");
+ let at=Math.round((key==="transverse"?end*.35:Math.min(...runs.map(v=>v.confirm_s)))*1000);
+ function readAt(time){
+   at=Math.min(end*1000,Math.max(0,time));
+   $("cursor").setAttribute("d","M"+X(at/1000)+","+t+"V"+b);
+   $("reading").innerHTML=runs.map((v,i)=>{
+     const j=nearest(v.ms,at),value=v[key][j],sample=v.ms[j];
+     const result=at>v.ms[v.ms.length-1]?"已结束":value==null?"低速或观察段":fmt(value*fac,key==="transverse"?1:3)+" "+unit;
+     return '<span style="color:'+colors[i]+'">'+labels[a[i]]+" · "+fmt(sample/1000,3)+" s · "+result+"</span>"
+   }).join("");
+ }
+ $("plot").onpointermove=$("plot").onpointerdown=e=>{
+   const box=svg.getBoundingClientRect();
+   readAt(((e.clientX-box.left)*w/box.width-l)/(r-l)*end*1000);
+ };
+ $("plot").onkeydown=e=>{
+   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+   e.preventDefault();
+   const times=runs[0].ms,i=nearest(times,at);
+   const j=e.key==="Home"?0:e.key==="End"?times.length-1:i+(e.key==="ArrowLeft"?-1:1);
+   readAt(times[Math.min(times.length-1,Math.max(0,j))])
+ };
+ readAt(at)
+}
+choices("cohort",data.map((v,i)=>[String(i),stage[v.stage]+(v.arms.g0?" · 姿态模型十组":" · 平移模型七组")]),"0");
+$("cohort").onchange=cohort;$("contrast").onchange=$("subset").onchange=compare;
+$("route").onchange=route;$("round").onchange=$("quantity").onchange=plot;
+window.addEventListener("resize",plot);cohort();
+</script>
+</html>

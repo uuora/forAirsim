@@ -1,0 +1,1378 @@
+{
+  "stage": "holdout",
+  "requested": 216,
+  "outcomes": {
+    "planning_rejected": 24,
+    "passed": 182,
+    "tracking_failed": 10
+  },
+  "attempts": {
+    "passed": 182,
+    "tracking_failed": 10,
+    "runtime_failed": 2
+  },
+  "flights": 192,
+  "audited": 182,
+  "reexits": 4,
+  "contrasts": {
+    "smooth_vs_a": {
+      "all": {
+        "pairs": 21,
+        "routes": 8,
+        "p95_wins": 0,
+        "earlier": 20,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": 45.75097599999944,
+          "earlier_pct": 0.3305481377371744,
+          "p95_reduction_pct": -2.3109705145550996,
+          "duration_delta_s": -3.552713678800501e-15,
+          "command_delta_s": -0.022716600011335686
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 36.000767999999184,
+            "earlier_pct": 0.28109627547434624,
+            "p95_reduction_pct": -1.719484288577089,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.16925900004571304
+          },
+          "holdout-3via-03": {
+            "earlier_ms": 46.500991999999464,
+            "earlier_pct": 0.44681917411372174,
+            "p95_reduction_pct": -2.5965418302999033,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": -0.1439061000055517
+          },
+          "holdout-4via-01": {
+            "earlier_ms": 90.00192000000062,
+            "earlier_pct": 0.5952420554312388,
+            "p95_reduction_pct": -2.814737915974308,
+            "duration_delta_s": -8.881784197001252e-15,
+            "command_delta_s": -0.031661599983635824
+          },
+          "holdout-4via-02": {
+            "earlier_ms": 33.00070400000088,
+            "earlier_pct": 0.2471354751741095,
+            "p95_reduction_pct": -2.27987795341158,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": -0.028620900004170835
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 57.001215999999744,
+            "earlier_pct": 0.38000000000000256,
+            "p95_reduction_pct": -2.2904766254778774,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.04937999998219311
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 9.000192000001128,
+            "earlier_pct": 0.05637504495694112,
+            "p95_reduction_pct": -1.8957205622387008,
+            "duration_delta_s": -7.105427357601002e-15,
+            "command_delta_s": 0.10024284997052746
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 87.00185600000054,
+            "earlier_pct": 0.6077116512992475,
+            "p95_reduction_pct": -2.4540143977453965,
+            "duration_delta_s": -8.881784197001252e-15,
+            "command_delta_s": -0.3143370000179857
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 45.000959999999424,
+            "earlier_pct": 0.2800597460791643,
+            "p95_reduction_pct": -2.3314644036323218,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.016812300018500537
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 12,
+        "routes": 4,
+        "p95_wins": 0,
+        "earlier": 12,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": 40.500863999999304,
+          "earlier_pct": 0.28057801077675526,
+          "p95_reduction_pct": -2.2851772894447286,
+          "duration_delta_s": 1.7763568394002505e-15,
+          "command_delta_s": 0.016283849981846288
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 36.000767999999184,
+            "earlier_pct": 0.28109627547434624,
+            "p95_reduction_pct": -1.719484288577089,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.16925900004571304
+          },
+          "holdout-4via-02": {
+            "earlier_ms": 33.00070400000088,
+            "earlier_pct": 0.2471354751741095,
+            "p95_reduction_pct": -2.27987795341158,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": -0.028620900004170835
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 57.001215999999744,
+            "earlier_pct": 0.38000000000000256,
+            "p95_reduction_pct": -2.2904766254778774,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.04937999998219311
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 45.000959999999424,
+            "earlier_pct": 0.2800597460791643,
+            "p95_reduction_pct": -2.3314644036323218,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.016812300018500537
+          }
+        }
+      }
+    },
+    "jerk_vs_a": {
+      "all": {
+        "pairs": 22,
+        "routes": 8,
+        "p95_wins": 17,
+        "earlier": 11,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -1.5000320000009282,
+          "earlier_pct": -0.019650943630877826,
+          "p95_reduction_pct": 0.09317328711834216,
+          "duration_delta_s": -1.7763568394002505e-15,
+          "command_delta_s": 0.019383624981855974
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 3.00006400000008,
+            "earlier_pct": 0.023485204321282982,
+            "p95_reduction_pct": 0.3335490954734399,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.052714700053911656
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -6.00012800000016,
+            "earlier_pct": -0.058021467943136784,
+            "p95_reduction_pct": 0.4505144765363456,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": -0.3044460999954026
+          },
+          "holdout-4via-01": {
+            "earlier_ms": 12.00025600000032,
+            "earlier_pct": 0.07978060631590456,
+            "p95_reduction_pct": -0.1322655449371435,
+            "duration_delta_s": -7.105427357601002e-15,
+            "command_delta_s": 0.00924734998261556
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.09023234829685922,
+            "p95_reduction_pct": -0.023298533989124515,
+            "duration_delta_s": 5.329070518200751e-15,
+            "command_delta_s": 0.008570100006181747
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.08036970062286208,
+            "p95_reduction_pct": 0.09291802062763033,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.10964059999969322
+          },
+          "holdout-5via-01": {
+            "earlier_ms": -25.500543999999792,
+            "earlier_pct": -0.15999910227613157,
+            "p95_reduction_pct": 0.093428553609054,
+            "duration_delta_s": -1.0658141036401503e-14,
+            "command_delta_s": 0.11656319999019615
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 3.00006400000008,
+            "earlier_pct": 0.0210792580101149,
+            "p95_reduction_pct": 0.09545228662687366,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": -0.17184070002986118
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 3.0000639999983036,
+            "earlier_pct": 0.01871958068138113,
+            "p95_reduction_pct": 0.08937401607664874,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": 0.029519899981096387
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 12,
+        "routes": 4,
+        "p95_wins": 9,
+        "earlier": 5,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -4.500096000001008,
+          "earlier_pct": -0.030825059970740476,
+          "p95_reduction_pct": 0.09114601835213954,
+          "duration_delta_s": 1.7763568394002505e-15,
+          "command_delta_s": 0.04111730001750402
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 3.00006400000008,
+            "earlier_pct": 0.023485204321282982,
+            "p95_reduction_pct": 0.3335490954734399,
+            "duration_delta_s": 3.552713678800501e-15,
+            "command_delta_s": 0.052714700053911656
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.09023234829685922,
+            "p95_reduction_pct": -0.023298533989124515,
+            "duration_delta_s": 5.329070518200751e-15,
+            "command_delta_s": 0.008570100006181747
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.08036970062286208,
+            "p95_reduction_pct": 0.09291802062763033,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.10964059999969322
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 3.0000639999983036,
+            "earlier_pct": 0.01871958068138113,
+            "p95_reduction_pct": 0.08937401607664874,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": 0.029519899981096387
+          }
+        }
+      }
+    },
+    "smooth_vs_b": {
+      "all": {
+        "pairs": 23,
+        "routes": 8,
+        "p95_wins": 13,
+        "earlier": 9,
+        "fallbacks": 18,
+        "medians": {
+          "earlier_ms": -6.00012800000016,
+          "earlier_pct": -0.041382335234829704,
+          "p95_reduction_pct": 0.05550938859706922,
+          "duration_delta_s": 0.0,
+          "command_delta_s": 0.05951925000408664
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -9.00019200000024,
+            "earlier_pct": -0.07027406886859211,
+            "p95_reduction_pct": -0.15996563462512547,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.23878400000103284
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -13.50028800000036,
+            "earlier_pct": -0.12993673080083923,
+            "p95_reduction_pct": 14.108645389684316,
+            "duration_delta_s": 1.7763568394002505e-15,
+            "command_delta_s": 0.007377349989837967
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -3.00006400000008,
+            "earlier_pct": -0.01984520738240736,
+            "p95_reduction_pct": 0.05829282387717072,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.07654430001275614
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -81.00172800000038,
+            "earlier_pct": -0.606332809342014,
+            "p95_reduction_pct": 15.288495524161982,
+            "duration_delta_s": 5.329070518200751e-15,
+            "command_delta_s": 0.4898481000564061
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 9.00019200000024,
+            "earlier_pct": 0.0599640215870445,
+            "p95_reduction_pct": -0.00884085614933916,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.04249419999541715
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 15.0003200000004,
+            "earlier_pct": 0.09391435011270044,
+            "p95_reduction_pct": -0.14391701026728043,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.031483399972785264
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -9.00019200000024,
+            "earlier_pct": -0.06291946308725205,
+            "p95_reduction_pct": 0.11725500534921496,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.18684729997767136
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 0.05272595331696772,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.1639362999703735
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 18,
+        "routes": 6,
+        "p95_wins": 11,
+        "earlier": 6,
+        "fallbacks": 15,
+        "medians": {
+          "earlier_ms": -6.00012800000016,
+          "earlier_pct": -0.041382335234829704,
+          "p95_reduction_pct": 0.05550938859706922,
+          "duration_delta_s": 0.0,
+          "command_delta_s": 0.12024029999156483
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -9.00019200000024,
+            "earlier_pct": -0.07027406886859211,
+            "p95_reduction_pct": -0.15996563462512547,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.23878400000103284
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -3.00006400000008,
+            "earlier_pct": -0.01984520738240736,
+            "p95_reduction_pct": 0.05829282387717072,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.07654430001275614
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -81.00172800000038,
+            "earlier_pct": -0.606332809342014,
+            "p95_reduction_pct": 15.288495524161982,
+            "duration_delta_s": 5.329070518200751e-15,
+            "command_delta_s": 0.4898481000564061
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 9.00019200000024,
+            "earlier_pct": 0.0599640215870445,
+            "p95_reduction_pct": -0.00884085614933916,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.04249419999541715
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -9.00019200000024,
+            "earlier_pct": -0.06291946308725205,
+            "p95_reduction_pct": 0.11725500534921496,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.18684729997767136
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 0.05272595331696772,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.1639362999703735
+          }
+        }
+      }
+    },
+    "a_vs_ab": {
+      "all": {
+        "pairs": 21,
+        "routes": 8,
+        "p95_wins": 20,
+        "earlier": 3,
+        "fallbacks": 2,
+        "medians": {
+          "earlier_ms": -27.75059200000074,
+          "earlier_pct": -0.21015158833282976,
+          "p95_reduction_pct": 5.947538857428558,
+          "duration_delta_s": -8.881784197001252e-16,
+          "command_delta_s": 0.0352804250032932
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 3.5742024097113023,
+            "duration_delta_s": 7.105427357601002e-15,
+            "command_delta_s": 0.20972009998513386
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -16.50035200000044,
+            "earlier_pct": -0.1594161608117428,
+            "p95_reduction_pct": 8.142719878266014,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.3650070000003325
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -100.50214399999913,
+            "earlier_pct": -0.6686667652585743,
+            "p95_reduction_pct": 14.423148882215852,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": 0.014929550008673687
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -87.00185599999877,
+            "earlier_pct": -0.6535947712418277,
+            "p95_reduction_pct": 3.2822186751933713,
+            "duration_delta_s": -3.552713678800501e-15,
+            "command_delta_s": 0.1960634000133723
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -39.00083200000104,
+            "earlier_pct": -0.2608870158539167,
+            "p95_reduction_pct": 12.910812598158072,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": -0.1566601000376977
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 24.000511999999752,
+            "earlier_pct": 0.1501274895393645,
+            "p95_reduction_pct": 0.02426712254109953,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.2091692999820225
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -6.00012800000016,
+            "earlier_pct": -0.042167404596238356,
+            "p95_reduction_pct": 3.7523578365911026,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": 0.12389139994047582
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -54.00115199999789,
+            "earlier_pct": -0.3372681281618828,
+            "p95_reduction_pct": 21.486994637942335,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.05563129999791272
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 9,
+        "routes": 3,
+        "p95_wins": 9,
+        "earlier": 1,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -39.00083200000104,
+          "earlier_pct": -0.2608870158539167,
+          "p95_reduction_pct": 12.910812598158072,
+          "duration_delta_s": 0.0,
+          "command_delta_s": 0.05563129999791272
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 3.5742024097113023,
+            "duration_delta_s": 7.105427357601002e-15,
+            "command_delta_s": 0.20972009998513386
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -39.00083200000104,
+            "earlier_pct": -0.2608870158539167,
+            "p95_reduction_pct": 12.910812598158072,
+            "duration_delta_s": -1.7763568394002505e-15,
+            "command_delta_s": -0.1566601000376977
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -54.00115199999789,
+            "earlier_pct": -0.3372681281618828,
+            "p95_reduction_pct": 21.486994637942335,
+            "duration_delta_s": 0.0,
+            "command_delta_s": 0.05563129999791272
+          }
+        }
+      }
+    },
+    "b_vs_ab": {
+      "all": {
+        "pairs": 23,
+        "routes": 8,
+        "p95_wins": 15,
+        "earlier": 17,
+        "fallbacks": 3,
+        "medians": {
+          "earlier_ms": 25.500543999999792,
+          "earlier_pct": 0.18284304095346204,
+          "p95_reduction_pct": 1.6364897579876359,
+          "duration_delta_s": -6.217248937900877e-15,
+          "command_delta_s": -0.08382509998045862
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 30.000639999999024,
+            "earlier_pct": 0.23408239700374311,
+            "p95_reduction_pct": 2.1375582616961597,
+            "duration_delta_s": 1.0658141036401503e-14,
+            "command_delta_s": -0.20378929993603379
+          },
+          "holdout-3via-03": {
+            "earlier_ms": 57.001215999999744,
+            "earlier_pct": 0.5464855917311606,
+            "p95_reduction_pct": -9.389764042276305,
+            "duration_delta_s": -5.329070518200751e-15,
+            "command_delta_s": -0.3187760499640717
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -6.000127999998384,
+            "earlier_pct": -0.03968253968253954,
+            "p95_reduction_pct": 12.031378721940278,
+            "duration_delta_s": -1.0658141036401503e-14,
+            "command_delta_s": -0.0568092999747023
+          },
+          "holdout-4via-02": {
+            "earlier_ms": 42.00089600000112,
+            "earlier_pct": 0.31250000000000444,
+            "p95_reduction_pct": -15.865071484902682,
+            "duration_delta_s": -1.2434497875801753e-14,
+            "command_delta_s": -0.031991700001526624
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 11.069124463287206,
+            "duration_delta_s": 1.7763568394002505e-15,
+            "command_delta_s": -0.023954200034495443
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 21.00044800000056,
+            "earlier_pct": 0.13160368490318097,
+            "p95_reduction_pct": -1.7367624482989452,
+            "duration_delta_s": -7.105427357601002e-15,
+            "command_delta_s": -0.19857279999996535
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 72.00153600000014,
+            "earlier_pct": 0.5030391951372892,
+            "p95_reduction_pct": 1.135421254279112,
+            "duration_delta_s": -1.0658141036401503e-14,
+            "command_delta_s": -0.11084089998621494
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.07468259895444529,
+            "p95_reduction_pct": 19.720442552252948,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.016182399995159358
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 12,
+        "routes": 4,
+        "p95_wins": 12,
+        "earlier": 8,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": 15.000319999999512,
+          "earlier_pct": 0.11704119850187156,
+          "p95_reduction_pct": 6.603341362491683,
+          "duration_delta_s": 8.881784197001252e-16,
+          "command_delta_s": -0.06739755001035519
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 30.000639999999024,
+            "earlier_pct": 0.23408239700374311,
+            "p95_reduction_pct": 2.1375582616961597,
+            "duration_delta_s": 1.0658141036401503e-14,
+            "command_delta_s": -0.20378929993603379
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 0.0,
+            "earlier_pct": 0.0,
+            "p95_reduction_pct": 11.069124463287206,
+            "duration_delta_s": 1.7763568394002505e-15,
+            "command_delta_s": -0.023954200034495443
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 72.00153600000014,
+            "earlier_pct": 0.5030391951372892,
+            "p95_reduction_pct": 1.135421254279112,
+            "duration_delta_s": -1.0658141036401503e-14,
+            "command_delta_s": -0.11084089998621494
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.07468259895444529,
+            "p95_reduction_pct": 19.720442552252948,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.016182399995159358
+          }
+        }
+      }
+    },
+    "b_vs_bc": {
+      "all": {
+        "pairs": 23,
+        "routes": 8,
+        "p95_wins": 7,
+        "earlier": 21,
+        "fallbacks": 3,
+        "medians": {
+          "earlier_ms": 159.0033919999998,
+          "earlier_pct": 1.2307402941984957,
+          "p95_reduction_pct": -1.8013341354444101,
+          "duration_delta_s": -0.1711306102288086,
+          "command_delta_s": -0.23624549999658484
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 64.50137599999994,
+            "earlier_pct": 0.5030498862023614,
+            "p95_reduction_pct": 3.8623616459399326,
+            "duration_delta_s": -0.018718715369379524,
+            "command_delta_s": -0.1503348500118591
+          },
+          "holdout-3via-03": {
+            "earlier_ms": 75.00160000000022,
+            "earlier_pct": 0.7196315486470928,
+            "p95_reduction_pct": -6.250039979005528,
+            "duration_delta_s": -1.7747048275396082e-10,
+            "command_delta_s": -0.0862788999802433
+          },
+          "holdout-4via-01": {
+            "earlier_ms": 312.00665599999945,
+            "earlier_pct": 2.0614469772051502,
+            "p95_reduction_pct": -2.1105161502722236,
+            "duration_delta_s": -0.3259639631176512,
+            "command_delta_s": -0.406532299995888
+          },
+          "holdout-4via-02": {
+            "earlier_ms": 234.00499200000093,
+            "earlier_pct": 1.7418490397498987,
+            "p95_reduction_pct": -6.449981580407349,
+            "duration_delta_s": -0.22634069208680963,
+            "command_delta_s": -0.7122163000167347
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 330.00704000000167,
+            "earlier_pct": 2.201761409127312,
+            "p95_reduction_pct": 0.8626384314520341,
+            "duration_delta_s": -0.3243560411375963,
+            "command_delta_s": -0.3076483999902848
+          },
+          "holdout-5via-01": {
+            "earlier_ms": -12.00025600000032,
+            "earlier_pct": -0.07518796992480592,
+            "p95_reduction_pct": 0.0708717291698635,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.16484260000288486
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 84.00179199999869,
+            "earlier_pct": 0.5861419300816295,
+            "p95_reduction_pct": -2.6184067365962127,
+            "duration_delta_s": -0.11592052837080757,
+            "command_delta_s": -0.15326740000455175
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 420.00896000000057,
+            "earlier_pct": 2.6138909634055296,
+            "p95_reduction_pct": -1.4921521206165966,
+            "duration_delta_s": -0.4693429995893901,
+            "command_delta_s": -0.47270689997822046
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 9,
+        "routes": 3,
+        "p95_wins": 3,
+        "earlier": 9,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": 330.00704000000167,
+          "earlier_pct": 2.201761409127312,
+          "p95_reduction_pct": -1.4921521206165966,
+          "duration_delta_s": -0.3259639631176512,
+          "command_delta_s": -0.406532299995888
+        },
+        "per_route": {
+          "holdout-4via-01": {
+            "earlier_ms": 312.00665599999945,
+            "earlier_pct": 2.0614469772051502,
+            "p95_reduction_pct": -2.1105161502722236,
+            "duration_delta_s": -0.3259639631176512,
+            "command_delta_s": -0.406532299995888
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 330.00704000000167,
+            "earlier_pct": 2.201761409127312,
+            "p95_reduction_pct": 0.8626384314520341,
+            "duration_delta_s": -0.3243560411375963,
+            "command_delta_s": -0.3076483999902848
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 420.00896000000057,
+            "earlier_pct": 2.6138909634055296,
+            "p95_reduction_pct": -1.4921521206165966,
+            "duration_delta_s": -0.4693429995893901,
+            "command_delta_s": -0.47270689997822046
+          }
+        }
+      }
+    },
+    "ab_vs_abc": {
+      "all": {
+        "pairs": 20,
+        "routes": 8,
+        "p95_wins": 7,
+        "earlier": 17,
+        "fallbacks": 8,
+        "medians": {
+          "earlier_ms": 97.50208000000083,
+          "earlier_pct": 0.7618531632595515,
+          "p95_reduction_pct": -2.234661074663974,
+          "duration_delta_s": -1.3059775483270641e-11,
+          "command_delta_s": -0.05955145000916673
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": 4.500095999999232,
+            "earlier_pct": 0.0350241809124463,
+            "p95_reduction_pct": -0.1039742420028078,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.14167604999965988
+          },
+          "holdout-3via-03": {
+            "earlier_ms": 75.00160000000022,
+            "earlier_pct": 0.7230658141091639,
+            "p95_reduction_pct": -4.815937057700459,
+            "duration_delta_s": -1.0658141036401503e-12,
+            "command_delta_s": 0.18544879998080432
+          },
+          "holdout-4via-01": {
+            "earlier_ms": 222.00473599999881,
+            "earlier_pct": 1.4675240767558384,
+            "p95_reduction_pct": -9.681715652009848,
+            "duration_delta_s": -0.17298026880889417,
+            "command_delta_s": -0.25651619998097885
+          },
+          "holdout-4via-02": {
+            "earlier_ms": 186.00396799999965,
+            "earlier_pct": 1.3870246085011195,
+            "p95_reduction_pct": 0.8864281333731405,
+            "duration_delta_s": -0.061432131835580606,
+            "command_delta_s": -0.41194940003333613
+          },
+          "holdout-4via-03": {
+            "earlier_ms": 120.00256000000142,
+            "earlier_pct": 0.8006405124099392,
+            "p95_reduction_pct": -4.272432654274494,
+            "duration_delta_s": -5.981153350376189e-10,
+            "command_delta_s": 0.05686595000588568
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 15.0003200000004,
+            "earlier_pct": 0.09400263207369752,
+            "p95_reduction_pct": 0.10670561149224156,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.03325300000142306
+          },
+          "holdout-5via-02": {
+            "earlier_ms": 3.00006400000008,
+            "earlier_pct": 0.02106593638087073,
+            "p95_reduction_pct": -0.19688949505345388,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.052901500021107495
+          },
+          "holdout-5via-03": {
+            "earlier_ms": 135.00288000000182,
+            "earlier_pct": 0.8395522388059851,
+            "p95_reduction_pct": -11.40114546269082,
+            "duration_delta_s": -2.5053736862901133e-11,
+            "command_delta_s": -0.06620139999722596
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 3,
+        "routes": 1,
+        "p95_wins": 1,
+        "earlier": 2,
+        "fallbacks": 3,
+        "medians": {
+          "earlier_ms": 3.00006400000008,
+          "earlier_pct": 0.02106593638087073,
+          "p95_reduction_pct": -0.19688949505345388,
+          "duration_delta_s": 0.0,
+          "command_delta_s": -0.052901500021107495
+        },
+        "per_route": {
+          "holdout-5via-02": {
+            "earlier_ms": 3.00006400000008,
+            "earlier_pct": 0.02106593638087073,
+            "p95_reduction_pct": -0.19688949505345388,
+            "duration_delta_s": 0.0,
+            "command_delta_s": -0.052901500021107495
+          }
+        }
+      }
+    },
+    "bc_vs_abc": {
+      "all": {
+        "pairs": 20,
+        "routes": 8,
+        "p95_wins": 10,
+        "earlier": 7,
+        "fallbacks": 8,
+        "medians": {
+          "earlier_ms": -30.75065600000082,
+          "earlier_pct": -0.2265942375718255,
+          "p95_reduction_pct": 0.8870226760089639,
+          "duration_delta_s": 0.13445211133977164,
+          "command_delta_s": 0.1388678499897651
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -25.50054400000068,
+            "earlier_pct": -0.19991705260248294,
+            "p95_reduction_pct": -1.879290293841318,
+            "duration_delta_s": 0.018718715369390182,
+            "command_delta_s": -0.07292669999151258
+          },
+          "holdout-3via-03": {
+            "earlier_ms": 55.501183999999704,
+            "earlier_pct": 0.5360514894246882,
+            "p95_reduction_pct": -8.021721826155904,
+            "duration_delta_s": 1.7639933957980247e-10,
+            "command_delta_s": 0.12407689997780835
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -96.00204800000078,
+            "earlier_pct": -0.6483254224668666,
+            "p95_reduction_pct": 5.663788327409081,
+            "duration_delta_s": 0.15298369430874637,
+            "command_delta_s": 0.08433675002015661
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -6.00012800000016,
+            "earlier_pct": -0.0453926463912957,
+            "p95_reduction_pct": -8.572502234077618,
+            "duration_delta_s": 0.16490856025121658,
+            "command_delta_s": 0.17865490005351603
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -216.00460799999954,
+            "earlier_pct": -1.474235259533918,
+            "p95_reduction_pct": 6.383600682782914,
+            "duration_delta_s": 0.32435604053948275,
+            "command_delta_s": 0.30506829998921603
+          },
+          "holdout-5via-01": {
+            "earlier_ms": 42.00089600000112,
+            "earlier_pct": 0.26276276276276933,
+            "p95_reduction_pct": -1.9352171078511615,
+            "duration_delta_s": -7.105427357601002e-15,
+            "command_delta_s": -0.06698319999850355
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -36.00076800000096,
+            "earlier_pct": -0.2532714225411681,
+            "p95_reduction_pct": 3.653335645859246,
+            "duration_delta_s": 0.11592052837079692,
+            "command_delta_s": 0.15365880000172183
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -297.006335999999,
+            "earlier_pct": -1.89800613496931,
+            "p95_reduction_pct": 11.81549661283392,
+            "duration_delta_s": 0.46934299956433634,
+            "command_delta_s": 0.3137142999912612
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 3,
+        "routes": 1,
+        "p95_wins": 3,
+        "earlier": 0,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -297.006335999999,
+          "earlier_pct": -1.89800613496931,
+          "p95_reduction_pct": 11.81549661283392,
+          "duration_delta_s": 0.46934299956433634,
+          "command_delta_s": 0.3137142999912612
+        },
+        "per_route": {
+          "holdout-5via-03": {
+            "earlier_ms": -297.006335999999,
+            "earlier_pct": -1.89800613496931,
+            "p95_reduction_pct": 11.81549661283392,
+            "duration_delta_s": 0.46934299956433634,
+            "command_delta_s": 0.3137142999912612
+          }
+        }
+      }
+    },
+    "g2_vs_abc": {
+      "all": {
+        "pairs": 20,
+        "routes": 8,
+        "p95_wins": 20,
+        "earlier": 0,
+        "fallbacks": 8,
+        "medians": {
+          "earlier_ms": -609.0129919999994,
+          "earlier_pct": -4.245873456770016,
+          "p95_reduction_pct": 12.20951409936848,
+          "duration_delta_s": 1.2769658970512534,
+          "command_delta_s": 0.6525091500006965
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -348.0074240000004,
+            "earlier_pct": -2.7986063222337987,
+            "p95_reduction_pct": 3.11931333399037,
+            "duration_delta_s": 0.7817408268769288,
+            "command_delta_s": 0.2040660999919055
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -264.00563199999993,
+            "earlier_pct": -2.631212877753142,
+            "p95_reduction_pct": 7.702540509366279,
+            "duration_delta_s": 0.6583950323201773,
+            "command_delta_s": 0.30365044998325175
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -801.0170880000001,
+            "earlier_pct": -5.679040930954804,
+            "p95_reduction_pct": 17.563212727205883,
+            "duration_delta_s": 1.5290647432985907,
+            "command_delta_s": 0.6757086000143318
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -636.0135679999992,
+            "earlier_pct": -5.05604579060337,
+            "p95_reduction_pct": 12.851029146819448,
+            "duration_delta_s": 1.284240636933946,
+            "command_delta_s": 0.6293096999870613
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -582.0124159999996,
+            "earlier_pct": -4.07391852162956,
+            "p95_reduction_pct": 16.853026544707724,
+            "duration_delta_s": 1.2696911571685607,
+            "command_delta_s": 0.7449313499673735
+          },
+          "holdout-5via-01": {
+            "earlier_ms": -1044.0222719999995,
+            "earlier_pct": -7.007652033830047,
+            "p95_reduction_pct": 11.56799905191751,
+            "duration_delta_s": 1.603656811721164,
+            "command_delta_s": 1.1593792999628931
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -234.00499200000093,
+            "earlier_pct": -1.6695205479452024,
+            "p95_reduction_pct": 2.898845063096178,
+            "duration_delta_s": 0.9274515884536534,
+            "command_delta_s": 0.2915775000146823
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -675.0144000000003,
+            "earlier_pct": -4.417828391910472,
+            "p95_reduction_pct": 18.65098678663952,
+            "duration_delta_s": 1.3579049553466973,
+            "command_delta_s": 0.7370652999961749
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 0,
+        "routes": 0,
+        "p95_wins": 0,
+        "earlier": 0,
+        "fallbacks": 0,
+        "medians": {},
+        "per_route": {}
+      }
+    },
+    "g2_vs_a": {
+      "all": {
+        "pairs": 22,
+        "routes": 8,
+        "p95_wins": 17,
+        "earlier": 0,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -700.514944,
+          "earlier_pct": -4.786072451438994,
+          "p95_reduction_pct": 7.705603959513535,
+          "duration_delta_s": 1.307681963268104,
+          "command_delta_s": 0.7765409999992698
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -330.0070399999999,
+            "earlier_pct": -2.652519893899208,
+            "p95_reduction_pct": -1.338567868096141,
+            "duration_delta_s": 0.7817408268769217,
+            "command_delta_s": 0.4419305000046734
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -318.0067839999996,
+            "earlier_pct": -3.170804666467242,
+            "p95_reduction_pct": 4.267694964704494,
+            "duration_delta_s": 0.6583950323212431,
+            "command_delta_s": 0.424589800008107
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -940.5200640000003,
+            "earlier_pct": -6.67532238610602,
+            "p95_reduction_pct": 12.16895307789354,
+            "duration_delta_s": 1.7020450121074866,
+            "command_delta_s": 1.0241494000292732
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -738.0157440000002,
+            "earlier_pct": -5.865522174535043,
+            "p95_reduction_pct": 9.087665514713027,
+            "duration_delta_s": 1.3456727687695302,
+            "command_delta_s": 0.8451957000070252
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -663.0141439999999,
+            "earlier_pct": -4.6409071818563685,
+            "p95_reduction_pct": 8.333737210461567,
+            "duration_delta_s": 1.2696911577666778,
+            "command_delta_s": 0.7531801000004634
+          },
+          "holdout-5via-01": {
+            "earlier_ms": -1074.0229119999995,
+            "earlier_pct": -7.209731106063022,
+            "p95_reduction_pct": 11.600452030785508,
+            "duration_delta_s": 1.603656811721164,
+            "command_delta_s": 1.3978010999780963
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -216.00460800000042,
+            "earlier_pct": -1.5420860998072383,
+            "p95_reduction_pct": -0.8498569599875827,
+            "duration_delta_s": 0.9274515884536552,
+            "command_delta_s": 0.15710710000712425
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -753.0160640000023,
+            "earlier_pct": -4.93123772102162,
+            "p95_reduction_pct": 7.077470708565503,
+            "duration_delta_s": 1.357904955371751,
+            "command_delta_s": 0.7999018999980763
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 6,
+        "routes": 2,
+        "p95_wins": 4,
+        "earlier": 0,
+        "fallbacks": 0,
+        "medians": {
+          "earlier_ms": -496.51059199999986,
+          "earlier_pct": -3.646713537877788,
+          "p95_reduction_pct": 3.497584671182713,
+          "duration_delta_s": 1.0257159923217998,
+          "command_delta_s": 0.5975553000025684
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -330.0070399999999,
+            "earlier_pct": -2.652519893899208,
+            "p95_reduction_pct": -1.338567868096141,
+            "duration_delta_s": 0.7817408268769217,
+            "command_delta_s": 0.4419305000046734
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -663.0141439999999,
+            "earlier_pct": -4.6409071818563685,
+            "p95_reduction_pct": 8.333737210461567,
+            "duration_delta_s": 1.2696911577666778,
+            "command_delta_s": 0.7531801000004634
+          }
+        }
+      }
+    },
+    "g2_vs_b": {
+      "all": {
+        "pairs": 24,
+        "routes": 8,
+        "p95_wins": 23,
+        "earlier": 0,
+        "fallbacks": 18,
+        "medians": {
+          "earlier_ms": -753.0160640000014,
+          "earlier_pct": -5.094564918739253,
+          "p95_reduction_pct": 11.772607161253124,
+          "duration_delta_s": 1.3076819632681067,
+          "command_delta_s": 0.8424428499856731
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -375.00799999999936,
+            "earlier_pct": -3.0142271521581776,
+            "p95_reduction_pct": 0.10745462691129637,
+            "duration_delta_s": 0.7817408268769181,
+            "command_delta_s": 0.6057988999964437
+          },
+          "holdout-3via-03": {
+            "earlier_ms": -384.00819199999955,
+            "earlier_pct": -3.8254632396891752,
+            "p95_reduction_pct": 19.65522912226918,
+            "duration_delta_s": 0.6583950323212484,
+            "command_delta_s": 0.5302321999333799
+          },
+          "holdout-4via-01": {
+            "earlier_ms": -1029.021951999999,
+            "earlier_pct": -7.294768183751588,
+            "p95_reduction_pct": 14.509304602382468,
+            "duration_delta_s": 1.7020450121074955,
+            "command_delta_s": 1.206251300056465
+          },
+          "holdout-4via-02": {
+            "earlier_ms": -858.0183039999998,
+            "earlier_pct": -6.819265617548886,
+            "p95_reduction_pct": 24.56473734702358,
+            "duration_delta_s": 1.3456727687695391,
+            "command_delta_s": 1.2005261999438517
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -708.0151040000011,
+            "earlier_pct": -4.963196635120926,
+            "p95_reduction_pct": 10.277603904127442,
+            "duration_delta_s": 1.2696911577666743,
+            "command_delta_s": 0.69296879999456
+          },
+          "holdout-5via-01": {
+            "earlier_ms": -1062.0226559999999,
+            "earlier_pct": -7.129909365558906,
+            "p95_reduction_pct": 13.267610418378805,
+            "duration_delta_s": 1.6036568117211711,
+            "command_delta_s": 1.4061038000072585
+          },
+          "holdout-5via-02": {
+            "earlier_ms": -321.00684800000147,
+            "earlier_pct": -2.294168096054894,
+            "p95_reduction_pct": 1.9476668203399883,
+            "duration_delta_s": 0.927451588453664,
+            "command_delta_s": 0.2911861000175122
+          },
+          "holdout-5via-03": {
+            "earlier_ms": -798.0170240000017,
+            "earlier_pct": -5.22593320235758,
+            "p95_reduction_pct": 9.089601808791127,
+            "duration_delta_s": 1.357904955371751,
+            "command_delta_s": 0.9919168999767862
+          }
+        }
+      },
+      "same_quality": {
+        "pairs": 6,
+        "routes": 2,
+        "p95_wins": 5,
+        "earlier": 0,
+        "fallbacks": 6,
+        "medians": {
+          "earlier_ms": -541.5115520000002,
+          "earlier_pct": -3.9887118936395516,
+          "p95_reduction_pct": 5.1925292655193696,
+          "duration_delta_s": 1.0257159923217962,
+          "command_delta_s": 0.6493838499955018
+        },
+        "per_route": {
+          "holdout-3via-01": {
+            "earlier_ms": -375.00799999999936,
+            "earlier_pct": -3.0142271521581776,
+            "p95_reduction_pct": 0.10745462691129637,
+            "duration_delta_s": 0.7817408268769181,
+            "command_delta_s": 0.6057988999964437
+          },
+          "holdout-4via-03": {
+            "earlier_ms": -708.0151040000011,
+            "earlier_pct": -4.963196635120926,
+            "p95_reduction_pct": 10.277603904127442,
+            "duration_delta_s": 1.2696911577666743,
+            "command_delta_s": 0.69296879999456
+          }
+        }
+      }
+    }
+  },
+  "campaign": {
+    "path": "reports\\g4_joint_20261218\\repeat_20261221\\campaign.json",
+    "sha256": "7de0bce70dbeac5fc4106e2970db98060ddb1e9c6dbe752e4c7c3345e1c3da64"
+  },
+  "design_sha256": "d13ea0ccba67c35794e200c96bd994d51c865cafc379116f0f5436244fa6565c",
+  "verifier": {
+    "path": "python\\verify_g4_joint.py",
+    "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+  },
+  "recovery_audit": {
+    "cohorts": {
+      "holdout_final": {
+        "executed": 192,
+        "preflight_retries": [
+          {
+            "key": "1/holdout-3via-01/abc",
+            "error": "正在启动后台 AirSim；连接后可点击“查看 UE4 场景”。",
+            "status": "runtime_failed"
+          },
+          {
+            "key": "1/holdout-3via-01/abc",
+            "error": "当前 AirSim 插件未提供动力回执，请先编译新的动力配置模块。",
+            "status": "runtime_failed"
+          }
+        ],
+        "outcomes": {
+          "passed": 169,
+          "tracking_failed": 4,
+          "runtime_failed": 19
+        },
+        "by_stage": {
+          "passed": 169,
+          "observation": 1,
+          "handoff": 19,
+          "tracking": 3
+        },
+        "gap_ms": {
+          "median": 63.001343999999996,
+          "p95": 108.002304,
+          "maximum": 147.00313599999998,
+          "above_100": 19
+        },
+        "reexits": 3,
+        "requested": 216,
+        "verified": {
+          "path": "reports\\g4_joint_20261218\\holdout_final\\verified.json",
+          "sha256": "292b5d9e1a77fee359543422bf7974f2512fa425cf01af7f70b0af364a42cbf5"
+        }
+      },
+      "repeat_20261221": {
+        "executed": 192,
+        "preflight_retries": [
+          {
+            "key": "2/holdout-3via-03/abc",
+            "error": "当前 AirSim 插件未提供动力回执，请先编译新的动力配置模块。",
+            "status": "runtime_failed"
+          },
+          {
+            "key": "2/holdout-4via-01/a",
+            "error": "当前 AirSim 插件未提供动力回执，请先编译新的动力配置模块。",
+            "status": "runtime_failed"
+          }
+        ],
+        "outcomes": {
+          "passed": 182,
+          "tracking_failed": 10
+        },
+        "by_stage": {
+          "passed": 182,
+          "observation": 2,
+          "tracking": 8
+        },
+        "gap_ms": {
+          "median": 24.000512,
+          "p95": 30.000639999999997,
+          "maximum": 63.001343999999996,
+          "above_100": 0
+        },
+        "reexits": 4,
+        "requested": 216,
+        "verified": {
+          "path": "reports\\g4_joint_20261218\\repeat_20261221\\verified.json",
+          "sha256": "6caf1827612803b3140795f64329c63e976870f57042c0d354d432a3152afcc1"
+        }
+      }
+    },
+    "interrupted": [
+      {
+        "key": "1/holdout-5via-01/abc",
+        "interrupted_log": "logs/dual_target_airsim_20261218_170501_718521",
+        "carried": 41,
+        "unverified": [
+          "landing",
+          "disarmed",
+          "api_control_released",
+          "runtime_closed"
+        ],
+        "receipt": {
+          "path": "reports\\g4_joint_20261218\\repeat_resumed\\recovery.json",
+          "sha256": "67233a74c8d84a45cc72358d959347b8c7810a86f7ac548536ce2227f64f7f33"
+        },
+        "replacement": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261218_171027_168976"
+      },
+      {
+        "key": "2/holdout-3via-01/jerk",
+        "interrupted_log": "logs/dual_target_airsim_20261218_172435_504858",
+        "carried": 69,
+        "unverified": [
+          "landing",
+          "disarmed",
+          "api_control_released",
+          "runtime_closed"
+        ],
+        "receipt": {
+          "path": "reports\\g4_joint_20261218\\repeat_20261221\\recovery.json",
+          "sha256": "4f95e60a20f556fdca39c5d8d18e9513e065f957389b6e84385010688f958ec6"
+        },
+        "replacement": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261221_084140_490823"
+      }
+    ],
+    "previous_ledgers": [
+      {
+        "path": "reports/g4_joint_20261218/repeat/campaign.json",
+        "sha256": "916c65362e5b707be96883ea6db54d6b7a5b04a81cb2665459fbff45a58e70ce"
+      },
+      {
+        "path": "reports/g4_joint_20261218/repeat_resumed/campaign.json",
+        "sha256": "b4b3e04b3a99d46ac83967b2b60eb5720c083fa030c2e4c6c7ba24fb8c5fbdcb"
+      }
+    ],
+    "replay_attempts_including_interruptions": 196,
+    "verifier": {
+      "path": "python\\audit_g4_recovery.py",
+      "sha256": "1344a0f8c5300c8f1b1c440407450c053d40458abd49787957b182ca6e963840"
+    }
+  },
+  "receipt_hashes": [
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\startup_check.json",
+      "sha256": "dfc69ca65328a83dab1a3c50e968f52137a1324aebca6530b2389d1134f92416"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\heading_check.json",
+      "sha256": "bb40ea093d1ea3ec5e26a87653e981825f8d4acd5a8edd0ed7e6b983d35f3fee"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\recovery_audit.json",
+      "sha256": "f8d88518099ac85cd0b1566af7f5cd01a7af62e13576caf1c995232f4eb23127"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\verified.json",
+      "sha256": "6caf1827612803b3140795f64329c63e976870f57042c0d354d432a3152afcc1"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\pairs.csv",
+      "sha256": "72aa12b7018eaa4d5745db4683fa6662cc967104188fc34384961741ac023223"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\runs.csv",
+      "sha256": "74e46b3f4d09a13a4ae2f7141a6ce6024478f3e026b1bee26252b860c775d96e"
+    },
+    {
+      "path": "reports\\g4_joint_20261218\\repeat_20261221\\timing.csv",
+      "sha256": "ba16410bf4f527871a3fff69698d80becd8f55fbc9c160188f9dfc2254dd15be"
+    }
+  ]
+}

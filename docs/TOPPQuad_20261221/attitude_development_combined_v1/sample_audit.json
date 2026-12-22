@@ -1,0 +1,14 @@
+{
+  "batch": "attitude_development_combined_v1",
+  "runs": 270,
+  "pairs": 417,
+  "requested": 270,
+  "passed": 265,
+  "sha256": "40b1cf55b13be41773be1ee4b13f4290e2910052ecf92aa27d1d9ab6cef16840",
+  "references": 90,
+  "confirmed_samples": 190938,
+  "max_p95_difference_m": 1.1102230246251565e-16,
+  "archive_sha256": "1d798c72516c1ab209f158685783867f0e5f5604d46332148ae6d15796fd8b11",
+  "diagnostics_sha256": "e458e75b7453967c32bee1206f4bc5f35f2a647cda0eee5ffb7bbf307ab2c06a",
+  "checker_sha256": "fd3a4c9112ae1e09dacb9ff3fcb632c4da79f8dc112a226889bdb0fea6d3cb0e"
+}

@@ -1,0 +1,63 @@
+{
+  "replay": {
+    "batch": "replay",
+    "runs": 192,
+    "pairs": 239,
+    "requested": 216,
+    "passed": 182,
+    "sha256": "21d4a10c84372d1c5292e1a1571a03323fb28374fbff79a6059952f2d7e0a755"
+  },
+  "forecasts": {
+    "confirmed": 185,
+    "excluded_pilot": 60,
+    "other": 125
+  },
+  "campaigns": [
+    {
+      "batch": "attitude_holdout_v1",
+      "requests": 270,
+      "records": 270,
+      "tracked": 270,
+      "checked_timeouts": 5,
+      "confirmed": 253,
+      "paired_rows": 397,
+      "plotted_samples": 204983
+    },
+    {
+      "batch": "attitude_development_combined_v1",
+      "requests": 270,
+      "records": 270,
+      "tracked": 269,
+      "checked_timeouts": 3,
+      "confirmed": 265,
+      "paired_rows": 417,
+      "plotted_samples": 190938
+    },
+    {
+      "batch": "development_v1",
+      "requests": 189,
+      "records": 189,
+      "tracked": 189,
+      "checked_timeouts": 4,
+      "confirmed": 185,
+      "paired_rows": 234,
+      "plotted_samples": 129849
+    },
+    {
+      "batch": "pilot_v1",
+      "requests": 21,
+      "records": 21,
+      "tracked": 21,
+      "checked_timeouts": 0,
+      "confirmed": 21,
+      "paired_rows": 27,
+      "plotted_samples": 14783
+    }
+  ],
+  "distinct_records": 942,
+  "field_calibration_runs": 265,
+  "field_audit_sha256": "0a4c246b286f87559f7e63d6f322f7d73c327b817b9c1fa0d08de8695b2447fa",
+  "checked_archives": true,
+  "page_sha256": "9cb07d9de4fa0e6d01ad3473875491dca89bf13f67e546c5a11af1c510ad454d",
+  "report_sha256": "89f8157bf76eebee2788a72a8ec352916de43964f12be73ab9070d02de8086d2"
+}

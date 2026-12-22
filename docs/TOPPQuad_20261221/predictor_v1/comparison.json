@@ -1,0 +1,94 @@
+{
+  "all": {
+    "runs": 185,
+    "routes": 9,
+    "translation": {
+      "p95_abs_error_mm": 31.48731852408079,
+      "p95_error_mm": -29.870766985556713,
+      "confirm_abs_error_ms": 6.744575999999114,
+      "confirm_error_ms": 6.708735999998439,
+      "threshold_counts": {
+        "correct_pass": 142,
+        "false_pass": 43
+      },
+      "unconfirmed": 0
+    },
+    "attitude": {
+      "p95_abs_error_mm": 2.6650883585376817,
+      "p95_error_mm": -2.6650883585376817,
+      "confirm_abs_error_ms": 9.002880000000602,
+      "confirm_error_ms": -6.278783999999149,
+      "threshold_counts": {
+        "correct_pass": 142,
+        "correct_rejection": 43
+      },
+      "unconfirmed": 0
+    }
+  },
+  "pilot": {
+    "runs": 60,
+    "routes": 3,
+    "translation": {
+      "p95_abs_error_mm": 49.84507397347281,
+      "p95_error_mm": -49.84507397347281,
+      "confirm_abs_error_ms": 9.689599999999743,
+      "confirm_error_ms": 7.7245439999984455,
+      "threshold_counts": {
+        "false_pass": 28,
+        "correct_pass": 32
+      },
+      "unconfirmed": 0
+    },
+    "attitude": {
+      "p95_abs_error_mm": 2.8027790951648535,
+      "p95_error_mm": -2.8027790951648535,
+      "confirm_abs_error_ms": 9.174464000000881,
+      "confirm_error_ms": -9.174464000000881,
+      "threshold_counts": {
+        "correct_rejection": 28,
+        "correct_pass": 32
+      },
+      "unconfirmed": 0
+    }
+  },
+  "other": {
+    "runs": 125,
+    "routes": 6,
+    "translation": {
+      "p95_abs_error_mm": 27.436833752190445,
+      "p95_error_mm": -26.070105191407595,
+      "confirm_abs_error_ms": 6.714495999999848,
+      "confirm_error_ms": 2.7197439999993023,
+      "threshold_counts": {
+        "correct_pass": 110,
+        "false_pass": 15
+      },
+      "unconfirmed": 0
+    },
+    "attitude": {
+      "p95_abs_error_mm": 2.526821073314589,
+      "p95_error_mm": -2.526821073314589,
+      "confirm_abs_error_ms": 7.646431999999592,
+      "confirm_error_ms": -6.273407999999314,
+      "threshold_counts": {
+        "correct_pass": 110,
+        "correct_rejection": 15
+      },
+      "unconfirmed": 0
+    }
+  },
+  "report": {
+    "path": "reports\\g4_retiming_20261221\\development_v1\\verified.json",
+    "sha256": "c9228c2454c57ab9722befc6d8534047a25e1d22b7f7e29e9aa039fb542ad425"
+  },
+  "forecast": {
+    "path": "reports\\g4_retiming_20261221\\predictor_v1\\forecasts.json",
+    "sha256": "502a62d450ca14e758a2d56a75364dc9757b04baee03abd8066c1f621c61ebc7"
+  },
+  "registered_properties": "both time and P95, medians within route then across routes",
+  "note": "The cutoff here applies only to the individual absolute P95, not paired quality.",
+  "verifier": {
+    "path": "python\\validate_g4_attitude.py",
+    "sha256": "f9ff80ebb1ef7511f1154add96d11322d04632f698f0a6234b5fa703f67255c9"
+  }
+}

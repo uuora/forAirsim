@@ -1,0 +1,47 @@
+{
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "batches": 4,
+      "links": 42,
+      "clicked": 10,
+      "filters": 150,
+      "curves": 1075,
+      "fieldViews": 36,
+      "boundaryLinks": 12,
+      "timeoutLinks": 24
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "batches": 4,
+      "links": 42,
+      "clicked": 10,
+      "filters": 150,
+      "curves": 0,
+      "fieldViews": 36,
+      "boundaryLinks": 12,
+      "timeoutLinks": 24
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "batches": 4,
+      "links": 42,
+      "clicked": 10,
+      "filters": 150,
+      "curves": 0,
+      "fieldViews": 36,
+      "boundaryLinks": 12,
+      "timeoutLinks": 24
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "broken": [],
+  "browser": "159.0.4402.72",
+  "page": "index.html",
+  "page_sha256": "9cb07d9de4fa0e6d01ad3473875491dca89bf13f67e546c5a11af1c510ad454d",
+  "browser_name": "Microsoft Edge"
+}

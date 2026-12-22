@@ -1,0 +1,33 @@
+{
+  "ground": {
+    "utc": "2026-12-21T07:46:58.099689+00:00",
+    "stamp": 1797839217066057728,
+    "landed": true,
+    "api": false,
+    "pos": [
+      0.0,
+      0.0,
+      0.7674413323402405
+    ],
+    "vel": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "angular_speed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thrust": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "paused": false
+  },
+  "command": "quit",
+  "scope": "single local SmallField instance started by the failed request"
+}

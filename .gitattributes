@@ -13,4 +13,5 @@ reports/small_field_g3_terminal_refined_20261216/validation.json -text whitespac
 reports/g4_b_20261217/** -text whitespace=cr-at-eol
 reports/g4_c_20261217/** -text whitespace=cr-at-eol
 reports/g4_joint_20261218/** -text whitespace=cr-at-eol
+docs/TOPPQuad_20261221/** -text whitespace=cr-at-eol
 打开几何控制实验.cmd -text whitespace=cr-at-eol

@@ -1,0 +1,14 @@
+{
+  "batch": "attitude_holdout_v1",
+  "runs": 270,
+  "pairs": 397,
+  "requested": 270,
+  "passed": 253,
+  "sha256": "fd014535f3cfc46201ebc036a8cf6031e0d3a811fc9d02f3f453ba6190b2be82",
+  "references": 86,
+  "confirmed_samples": 204983,
+  "max_p95_difference_m": 1.1102230246251565e-16,
+  "archive_sha256": "adcb0e7c2616d317d678b16105072c7650b602b7dbebef8b5781da9dabf11a76",
+  "diagnostics_sha256": "9bb0d9e4ea32ce865ca3863f1b27085950cea3ddd3180d0938e45179d9df535a",
+  "checker_sha256": "fd3a4c9112ae1e09dacb9ff3fcb632c4da79f8dc112a226889bdb0fea6d3cb0e"
+}

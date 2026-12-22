@@ -1,0 +1,14 @@
+{
+  "batch": "development_v1",
+  "runs": 189,
+  "pairs": 234,
+  "requested": 189,
+  "passed": 185,
+  "sha256": "01b4dead61ffb095c9c807e721500c452646fc0f85a5cec068016b83bd544829",
+  "references": 63,
+  "confirmed_samples": 129849,
+  "max_p95_difference_m": 8.326672684688674e-17,
+  "archive_sha256": "5acdfa576c2627dba7c821bd1a7d352e3a985e2f5592e59d641efcbe6eae6e9c",
+  "diagnostics_sha256": "8fbfefc8e39edcc52de1aae6ccc9f097a5ba1870255bf7410ae31b44ff6eea02",
+  "checker_sha256": "fd3a4c9112ae1e09dacb9ff3fcb632c4da79f8dc112a226889bdb0fea6d3cb0e"
+}

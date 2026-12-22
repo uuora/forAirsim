@@ -1,0 +1,10 @@
+{
+  "provider": "Microsoft-Windows-Power-Troubleshooter",
+  "event": 1,
+  "entry_provider": "Microsoft-Windows-Kernel-Power",
+  "entry_event": 42,
+  "entry_message": "系统正在进入睡眠状态。\r\n\r\n睡眠原因: System Idle",
+  "key": "1/random-5via-10/attitude6",
+  "SleepTime": "2026-12-21T03:59:33.5057095Z",
+  "WakeTime": "2026-12-21T06:40:28.2819188Z"
+}
