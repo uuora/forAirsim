@@ -62,14 +62,14 @@ def choose_guarded(refs, extra):
 class AttitudePlanning(RefinedPlanning):
     """Use previously frozen comparators, never the paired flight ledger."""
 
-    def __init__(self, parent, response):
+    def __init__(self, parent, response, *, solver_options=None):
         self.parent = parent
         self.base = parent["base"]
         self.path = decode_route(self.base)
         self.model = parent["dynamics_model"]
         self.response = response
         self.forecast = AttitudeForecast(response, self.model)
-        self.solver = RefinedSolver(self.path, self.model, **SOLVER)
+        self.solver = RefinedSolver(self.path, self.model, **(SOLVER if solver_options is None else solver_options))
         self.log = []
         self.wall = {}
 

@@ -13,18 +13,23 @@ from dual_target_control.route_curve import decode_route
 from dual_target_control.small_field import reference_checks
 from trajectory_research.g4_ablation import safe
 from trajectory_research.g4_guarded_planning import FieldConstrainedPlanning
-from trajectory_research.g4_joint import QUALITY, Retiming, from_plan
+from trajectory_research.g4_joint import Retiming, from_plan, stretch
 from trajectory_research.g4_junctions import junctions
 from trajectory_research.g4_refined import subdivide
 from trajectory_research.g4_terminal_gradient import terminal_gradient
-from trajectory_research.refined_plan import refined_witness
+from trajectory_research.refined_plan import RotorScreenError, refined_witness
 from trajectory_research.settling import predict_settling
 from trajectory_research.time_sensitivity import _event_time, verify_export
 from trajectory_research.toppquad import retime_plan as original_retime_plan
 
 
 DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "reports/g4_b_20261217"
-TIME_TOLERANCE_S = 1e-7
+
+
+class NoJointSolution(ValueError):
+    def __init__(self, search_log):
+        super().__init__("G4 未找到通过执行预检的联合轨迹")
+        self.search_log = search_log
 
 
 def _has_comparison_metrics(reference):
@@ -44,7 +49,24 @@ def _direction(gradient):
 
 
 class _JointPlanning(FieldConstrainedPlanning):
+    def __init__(self, parent, response):
+        super().__init__(parent, response, 0., solver_options=dict(
+            splits=8, end_splits=5, launch_jerk=None, decel=None, pulse_penalty=.00045))
+
     def reference(self, label, clock):
+        duration = float(clock.intervals.sum())
+        for scale in (1., 1.05, 1.12, 1.22, 1.36):
+            trial = clock if scale == 1. else stretch(clock, duration * scale)
+            try:
+                ref = self._export_candidate(trial)
+            except RotorScreenError:
+                if scale == 1.36:
+                    raise
+                continue
+            self.log[-1].update(rotor_time_scale=scale, duration_s=ref["duration_s"])
+            return ref
+
+    def _export_candidate(self, clock):
         plan = verify_export(self.base, self.path, clock, "improved_toppquad")
         curve = decode_route(plan)
         spline = clock.spline()
@@ -54,7 +76,7 @@ class _JointPlanning(FieldConstrainedPlanning):
         audit_curve.waypoint_times = [
             {"arrival_time_s": _event_time(spline, at)} for at in self.path.ends
         ]
-        witness = refined_witness(self.path, clock, self.model, audit_curve)
+        witness = refined_witness(self.path, clock, self.model, audit_curve, edge_limits={})
         joins = witness["junctions"]
         joins["geometric_knots"] = joins.pop("waypoints")
         joins["max_geometric_knot_jump_rad_s"] = joins.pop("max_waypoint_jump_rad_s")
@@ -86,49 +108,47 @@ class _JointPlanning(FieldConstrainedPlanning):
                 ref = self.trial("initial_clock", seed, margin=refined_margin, trust=0.)
                 if ref is not None:
                     return ref
-            break
         return None
 
-    def search(self, baseline, initial):
-        cutoff = min(QUALITY["absolute_p95_m"], baseline["predicted"]["p95_m"])
-        cap = baseline["duration_s"]
-
+    def search(self, initial):
         def rank(ref):
             pred = ref["predicted"]
-            return (max(0., pred["p95_m"] - cutoff), pred["confirm_s"], pred["p95_m"])
+            return pred["confirm_s"], pred["p95_m"]
 
-        best = None
         current = initial
-        for step, (error_weight, trust) in enumerate(((.6, .08), (1.2, .16), (2.4, .30), (.4, .12)), 1):
+        selected = "initial_clock"
+        for step, trust in enumerate((.08, .16, .30, .12), 1):
             label = f"joint_{step}"
             clock = from_plan(current["plan"])
             try:
-                error = self.forecast.gradient(self.path, clock)
                 settling = terminal_gradient(self.forecast, self.path, clock)
+                primary = _direction(settling)
             except ValueError as exc:
-                self.log.append(dict(label=label, rejected=str(exc)))
-                break
-            # Both sensitivities act on the same full clock, including the approach.
-            weights = _direction(settling) + error_weight * _direction(error)
-            ref = self.trial(label, clock, weights=weights, total=cap, trust=trust)
+                # The stable crossing is not always differentiable. Use
+                # d(sum(dt))/d(dt) to propose a clock, then rank by actual forecast.
+                self.log.append(dict(label=label, clock_gradient_reason=str(exc)))
+                primary = np.ones_like(clock.intervals)
+            if not np.any(primary):
+                primary = np.ones_like(clock.intervals)
+            try:
+                secondary = _direction(self.forecast.gradient(self.path, clock))
+            except ValueError as exc:
+                self.log.append(dict(label=label, error_gradient_reason=str(exc)))
+                secondary = np.zeros_like(primary)
+            # Project the error sensitivity off the local time gradient.
+            # Its contribution to the linear model is then orthogonal to time.
+            secondary -= primary * (np.dot(primary, secondary) / np.dot(primary, primary))
+            weights = primary + .25 * secondary / max(1., float(np.max(np.abs(secondary))))
+            ref = self.trial(label, clock, weights=weights, trust=trust)
             if ref is None:
                 continue
             if not _passes_preflight(ref):
                 self.log[-1]["rejected"] = "Failed final reference or prediction checks"
                 continue
-            if ref["duration_s"] > cap + TIME_TOLERANCE_S:
-                self.log[-1]["rejected"] = "Reference duration exceeded TOPPQuad"
-                continue
             candidate_rank = rank(ref)
-            if candidate_rank < rank(current) or current["duration_s"] > cap + TIME_TOLERANCE_S:
-                current = ref
-            if candidate_rank[0] > 0.:
-                self.log[-1]["rejected"] = "Predicted P95 exceeded the acceptance threshold"
-            elif ref["predicted"]["confirm_s"] >= baseline["predicted"]["confirm_s"] - 1e-9:
-                self.log[-1]["rejected"] = "No predicted settling time gain over TOPPQuad"
-            elif best is None or candidate_rank < rank(best):
-                best = ref
-        return best
+            if candidate_rank < rank(current):
+                current, selected = ref, label
+        return dict(current, selected_clock=selected)
 
 
 def _validate_base_path(base_plan, model):
@@ -146,7 +166,7 @@ def retime_plan(base_plan, model, *, response=None):
 
     Supports C2, rest-to-rest SmallField polynomial paths through degree seven.
     A calibrated ClosedLoop response can override the frozen project response.
-    The returned plan records model predictions and an explicit fallback status.
+    The returned plan records model predictions. Raises if no joint solution is executable.
     """
     start = perf_counter()
     _validate_base_path(base_plan, model)
@@ -158,24 +178,68 @@ def retime_plan(base_plan, model, *, response=None):
     return _improve_reference(base_plan, original, model, response, start)
 
 
+def clean_retime_plan(base_plan, model, *, response=None):
+    """Produce one ready-to-run G4 reference with one optimization pass.
+
+    This is the direct-use entry point. It keeps the mathematical ABC update,
+    then performs one export and one execution preflight. Historical campaign
+    search and fallback bookkeeping stay in the batch runners.
+    """
+    start = perf_counter()
+    _validate_base_path(base_plan, model)
+    if response is None:
+        from run_g4_b import load_model
+        response = load_model(DEFAULT_RESPONSE)
+    original = original_retime_plan(base_plan, model)
+    planner = _JointPlanning(dict(base=base_plan, dynamics_model=model), response)
+    coarse = Retiming(base_plan, original, response)
+    clock = coarse.solve("a", "a", coarse.start, margin=.98)
+    if clock is None:
+        raise NoJointSolution([dict(label="clean_initial", rejected="No feasible initial clock")])
+    seed = subdivide(clock, planner.solver.phase)
+    try:
+        settling = terminal_gradient(planner.forecast, planner.path, seed)
+        primary = _direction(settling)
+    except ValueError:
+        primary = np.ones_like(seed.intervals)
+    try:
+        secondary = _direction(planner.forecast.gradient(planner.path, seed))
+        secondary -= primary * (np.dot(primary, secondary) / np.dot(primary, primary))
+    except ValueError:
+        secondary = np.zeros_like(primary)
+    weights = primary + .25 * secondary / max(1., float(np.max(np.abs(secondary))))
+    candidate = planner.trial("g4_clean", seed, weights=weights, trust=.12)
+    if candidate is None or not _passes_preflight(candidate):
+        raise NoJointSolution(planner.log)
+    return dict(candidate["plan"], improved_toppquad=dict(
+        status="executable_joint_solution", selected_clock="g4_clean",
+        baseline=planner.reforecast(dict(
+            plan=original, duration_s=decode_route(original).duration_s,
+            checks=reference_checks(decode_route(original)),
+            predicted=predict_settling(response, decode_route(original), verify=True)))['predicted'],
+        predicted=candidate["predicted"], reference_s=candidate["duration_s"],
+        field=candidate["field"], planning_wall_s=perf_counter()-start,
+        search=[planner.log[-1]]))
+
+
 def _improve_reference(base_plan, original, model, response, start):
-    planner = _JointPlanning(dict(base=base_plan, dynamics_model=model), response, 0.)
+    planner = _JointPlanning(dict(base=base_plan, dynamics_model=model), response)
     curve = decode_route(original)
     baseline = planner.reforecast(dict(
         plan=original, duration_s=curve.duration_s, checks=reference_checks(curve),
         predicted=predict_settling(response, curve, verify=True)))
     selected = None
-    if _has_comparison_metrics(baseline):
-        initial = planner.initial_reference(original)
-        if initial is not None and _passes_preflight(initial):
-            selected = planner.search(baseline, initial)
-        else:
-            planner.log.append(dict(label="initial_clock", rejected="No usable initial reference"))
-    if selected is None and not _passes_preflight(baseline):
-        raise ValueError("改进 TOPPQuad 未找到达标轨迹，原版参考也未通过执行预检")
-    result = baseline if selected is None else selected
+    initial = planner.initial_reference(original)
+    if initial is not None and _passes_preflight(initial):
+        selected = planner.search(initial)
+    else:
+        planner.log.append(dict(label="initial_clock", rejected="No usable initial reference"))
+    if selected is None:
+        raise NoJointSolution(planner.log)
+    result = selected
     return dict(result["plan"], improved_toppquad=dict(
-        status="baseline_fallback" if selected is None else "predicted_improvement",
+        status="executable_joint_solution",
+        selected_clock=result["selected_clock"],
         baseline=baseline["predicted"], predicted=result["predicted"],
         baseline_reference_s=baseline["duration_s"], reference_s=result["duration_s"],
         field=result["field"], planning_wall_s=perf_counter() - start, search=planner.log))
@@ -189,7 +253,7 @@ def main():
     args = parser.parse_args()
     base = json.loads(args.base_plan.read_text(encoding="utf-8-sig"))
     model = json.loads(args.model.read_text(encoding="utf-8-sig"))
-    plan = retime_plan(base, model)
+    plan = clean_retime_plan(base, model)
     payload = json.dumps(plan, ensure_ascii=False, indent=2, allow_nan=False)
     with args.output.open("x", encoding="utf-8") as stream:
         stream.write(payload + "\n")

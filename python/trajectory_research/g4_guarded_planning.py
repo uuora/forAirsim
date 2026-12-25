@@ -6,9 +6,9 @@ from .g4_field_guard import clearances, field_guard
 
 
 class FieldConstrainedPlanning(AttitudePlanning):
-    def __init__(self, parent, response, reserve_m):
+    def __init__(self, parent, response, reserve_m, *, solver_options=None):
         field_guard([0.] * 6, reserve_m)
-        super().__init__(parent, response)
+        super().__init__(parent, response, solver_options=solver_options)
         self.reserve_m = reserve_m
 
     def reforecast(self, ref):

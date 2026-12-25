@@ -30,7 +30,11 @@ METHOD = dict(edge_limits=EDGE_LIMITS, solver=SOLVER, equal_time=list(EQUAL), eq
               order="within-route rotation, reverse odd routes and even repetitions")
 
 
-def refined_witness(path, clock, model, curve):
+class RotorScreenError(ValueError):
+    """The exported clock failed the smooth-piece rotor allocation check."""
+
+
+def refined_witness(path, clock, model, curve, *, edge_limits=EDGE_LIMITS):
     dynamics = check_refined_dynamics(path, clock, model, curve)
     if not dynamics["passed"]:
         raise ValueError("Failed 100-node dynamics or continuous phase-acceleration check")
@@ -39,11 +43,11 @@ def refined_witness(path, clock, model, curve):
         raise ValueError("Final continuity or projected jump exceeded the budget")
     details = check_pieces(curve, dynamics["times_s"], model)
     for region in ("launch", "approach"):
-        for key, limit in EDGE_LIMITS.items():
+        for key, limit in edge_limits.items():
             if details[region][key] > limit+1e-6:
                 raise ValueError(f"{region} {key} exceeded {limit}: {details[region][key]}")
     if not details["time_domain_rotors"]["passed"]:
-        raise ValueError("Time-domain smooth-piece rotor screen failed")
+        raise RotorScreenError("Time-domain smooth-piece rotor screen failed")
     return dict(dynamics=dynamics, junctions=audit, refinement=details)
 
 

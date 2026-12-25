@@ -102,6 +102,8 @@ class RefinedSolver(JointSolver):
         c = (b[1:] - b[:-1])/dt
 
         def check_launch(phase, speed, accel, jerk, sign=1.):
+            if launch_jerk is None and decel is None and snap_limit is None:
+                return
             tangent = path.sample(phase, 1)
             unit = tangent / np.maximum(np.linalg.norm(tangent, axis=1, keepdims=True), 1e-12)
             v = ca.DM(tangent.T)
@@ -109,8 +111,10 @@ class RefinedSolver(JointSolver):
             j = ca.DM(path.sample(phase, 3).T)
             physical_acc = a*tile(speed**2) + v*tile(accel)
             physical_jerk = j*tile(speed**3) + 3*a*tile(speed*accel) + v*tile(jerk)
-            opt.subject_to(ca.sum1(physical_jerk**2) <= launch_jerk**2)
-            opt.subject_to(sign*ca.sum1(ca.DM(unit.T)*physical_acc) >= -decel)
+            if launch_jerk is not None:
+                opt.subject_to(ca.sum1(physical_jerk**2) <= launch_jerk**2)
+            if decel is not None:
+                opt.subject_to(sign*ca.sum1(ca.DM(unit.T)*physical_acc) >= -decel)
             if snap_limit is not None:
                 fourth = ca.DM(fourth_derivative(path, phase).T)
                 snap = (fourth*tile(speed**4) + 6*j*tile(speed**2*accel)
