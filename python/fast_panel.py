@@ -113,7 +113,12 @@ class Panel(QMainWindow):
         self.plan_job = None
         self.last_result_dir = None
         self.resize(1060, 760)
-        self.cfg = configuration()
+        # RouteMilestones requires at least one destination. Seed the runtime
+        # with the first catalog route, then let the selection callback replace
+        # it with the user's choice.
+        first_route = next(iter(self.route_presets.values()), None)
+        self.cfg = (configuration(first_route["waypoints"], first_route["start"])
+                    if first_route else configuration())
         lower, upper = self.cfg["small_field"]["bounds_zup_m"]
         title = " × ".join(f"{hi-lo:g}" for lo, hi in zip(lower, upper)) + " m"
         self.setWindowTitle(f"AirSim 轨迹实验 · {title}")

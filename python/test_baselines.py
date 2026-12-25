@@ -7,7 +7,7 @@ from numpy.polynomial import polynomial
 
 from dual_target_control.route_curve import decode_route
 from dual_target_control.small_field import reference_checks
-from fast_panel import EXPERIMENTS_PATH, configuration, read
+from fast_panel import ROUTE_PRESETS_PATH, configuration, read
 from trajectory_research.baselines import METHODS, build_plans
 from trajectory_research.toppquad import export_reference
 
@@ -15,16 +15,18 @@ from trajectory_research.toppquad import export_reference
 class BaselineChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        catalog = read(EXPERIMENTS_PATH)
-        cls.routes = catalog["routes"]
+        catalog = read(ROUTE_PRESETS_PATH)
+        field_config = read("configs/small_field.json")
+        cls.routes = {name: dict(route, start=field_config["start"])
+                      for name, route in catalog.items()}
         cls.plans = {
-            name: build_plans(configuration(route["waypoints"], route["start"])["small_field"],
-                              name, catalog["seed"])
+            name: build_plans(configuration([*route["waypoints"], route["goal"]], route["start"])["small_field"],
+                              name, 20261225)
             for name, route in cls.routes.items()
         }
 
     def test_all_methods_interpolate_on_the_common_clock(self):
-        self.assertEqual(len(self.routes), 3)
+        self.assertEqual(len(self.routes), 30)
         for name, plans in self.plans.items():
             route = self.routes[name]
             self.assertEqual(tuple(plans), tuple(METHODS))
@@ -37,7 +39,8 @@ class BaselineChecks(unittest.TestCase):
                     self.assertEqual(times, common_times)
                     curve = decode_route(plan)
                     self.assertTrue(reference_checks(curve)["passed"])
-                    np.testing.assert_allclose(curve.sample(times), [route["start"], *route["waypoints"]],
+                    np.testing.assert_allclose(curve.sample(times),
+                                               [route["start"], *route["waypoints"], route["goal"]],
                                                atol=1e-8, rtol=0.)
                     for order in (1, 2):
                         np.testing.assert_allclose(curve.sample([0., times[-1]], order), 0., atol=1e-8)
@@ -71,7 +74,7 @@ class BaselineChecks(unittest.TestCase):
                 self.assertLess(optimized["snap_integral_m2_s7"], plain["snap_integral_m2_s7"])
 
     def test_toppquad_export_coalesces_equivalent_waypoint_boundaries(self):
-        plan = self.plans["baseline-02"]["polynomial-minsnap"]
+        plan = self.plans[sorted(self.plans)[0]]["polynomial-minsnap"]
         curve = decode_route(plan)
         final_event = dict(curve.waypoint_times[-1], arrival_time_s=curve.duration_s + 1e-12)
         curve.waypoint_times[-1] = final_event
