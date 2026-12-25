@@ -410,6 +410,10 @@ def main():
     if args.route_preset:
         panel.route_choice.setCurrentIndex(panel.route_choice.findData(args.route_preset))
     panel.show()
+    # Preserve the original one-click workflow. The panel still owns the
+    # simulator lifecycle, while check and replay modes remain non-launching.
+    if not args.check and not args.replay:
+        QTimer.singleShot(0, panel.launch_sim)
     if args.check:
         assert not panel.runtime.snapshot()["connected"]
         assert not panel.start_button.isEnabled()
