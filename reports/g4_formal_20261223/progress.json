@@ -1,0 +1,15 @@
+{
+  "stage": "finished",
+  "pid": 25880,
+  "updated": "2026-12-24T15:27:40+08:00",
+  "routes": 30,
+  "requested": 360,
+  "distinct_logs": 271,
+  "reused": 75,
+  "gates": {
+    "accuracy": true,
+    "time": true,
+    "success": true
+  },
+  "summary": "summary.json"
+}

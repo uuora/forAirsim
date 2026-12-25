@@ -1,0 +1,1971 @@
+{
+  "seed": 2026122311,
+  "catalog": {
+    "final-3via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 8,
+      "waypoints": [
+        [
+          5.37,
+          1.588,
+          1.365
+        ],
+        [
+          2.2,
+          1.116,
+          0.976
+        ],
+        [
+          3.271,
+          3.401,
+          1.051
+        ],
+        [
+          3.029,
+          5.695,
+          0.763
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-3via-01"
+    },
+    "final-3via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 14,
+      "waypoints": [
+        [
+          6.311,
+          2.638,
+          1.808
+        ],
+        [
+          6.297,
+          4.281,
+          1.542
+        ],
+        [
+          2.908,
+          1.787,
+          1.584
+        ],
+        [
+          2.346,
+          3.866,
+          1.821
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-3via-02"
+    },
+    "final-3via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 4,
+      "waypoints": [
+        [
+          2.168,
+          4.64,
+          0.952
+        ],
+        [
+          4.757,
+          6.628,
+          1.116
+        ],
+        [
+          5.978,
+          4.017,
+          0.768
+        ],
+        [
+          3.38,
+          1.784,
+          1.24
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-3via-03"
+    },
+    "final-4via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 7,
+      "waypoints": [
+        [
+          5.442,
+          5.477,
+          1.305
+        ],
+        [
+          5.721,
+          2.981,
+          1.534
+        ],
+        [
+          2.27,
+          4.92,
+          1.724
+        ],
+        [
+          2.19,
+          1.18,
+          0.986
+        ],
+        [
+          4.481,
+          1.054,
+          0.976
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-4via-01"
+    },
+    "final-4via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 19,
+      "waypoints": [
+        [
+          5.22,
+          4.097,
+          1.605
+        ],
+        [
+          4.314,
+          1.632,
+          1.756
+        ],
+        [
+          2.014,
+          2.284,
+          1.056
+        ],
+        [
+          4.086,
+          5.808,
+          1.136
+        ],
+        [
+          1.816,
+          6.208,
+          1.597
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-4via-02"
+    },
+    "final-4via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 11,
+      "waypoints": [
+        [
+          4.335,
+          1.971,
+          1.508
+        ],
+        [
+          5.791,
+          3.28,
+          1.247
+        ],
+        [
+          5.862,
+          4.82,
+          1.431
+        ],
+        [
+          3.546,
+          6.998,
+          1.62
+        ],
+        [
+          2.598,
+          5.207,
+          1.75
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-4via-03"
+    },
+    "final-5via-01": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 193,
+      "waypoints": [
+        [
+          1.553,
+          1.39,
+          1.875
+        ],
+        [
+          1.195,
+          4.126,
+          1.863
+        ],
+        [
+          2.165,
+          5.734,
+          0.857
+        ],
+        [
+          5.568,
+          3.83,
+          1.706
+        ],
+        [
+          5.688,
+          1.605,
+          1.89
+        ],
+        [
+          2.204,
+          1.136,
+          0.944
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-5via-01"
+    },
+    "final-5via-02": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 28,
+      "waypoints": [
+        [
+          1.285,
+          2.487,
+          1.273
+        ],
+        [
+          4.236,
+          1.204,
+          1.797
+        ],
+        [
+          5.543,
+          2.483,
+          0.992
+        ],
+        [
+          6.967,
+          3.066,
+          1.442
+        ],
+        [
+          4.785,
+          5.514,
+          1.703
+        ],
+        [
+          1.004,
+          5.513,
+          1.168
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-5via-02"
+    },
+    "final-5via-03": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 11,
+      "waypoints": [
+        [
+          3.927,
+          2.456,
+          1.425
+        ],
+        [
+          2.536,
+          2.434,
+          0.763
+        ],
+        [
+          2.706,
+          4.963,
+          1.282
+        ],
+        [
+          1.197,
+          4.281,
+          1.249
+        ],
+        [
+          2.181,
+          2.684,
+          1.585
+        ],
+        [
+          4.843,
+          2.989,
+          1.524
+        ]
+      ],
+      "source_seed": 2026122311,
+      "source_key": "fresh-5via-03"
+    },
+    "final-3via-04": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 9,
+      "waypoints": [
+        [
+          5.226,
+          5.702,
+          1.288
+        ],
+        [
+          6.252,
+          3.53,
+          1.203
+        ],
+        [
+          4.705,
+          1.564,
+          1.14
+        ],
+        [
+          2.892,
+          2.14,
+          1.087
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-3via-01"
+    },
+    "final-3via-05": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 18,
+      "waypoints": [
+        [
+          3.069,
+          6.819,
+          1.604
+        ],
+        [
+          1.196,
+          5.994,
+          1.844
+        ],
+        [
+          2.407,
+          3.381,
+          1.78
+        ],
+        [
+          4.576,
+          3.24,
+          1.656
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-3via-02"
+    },
+    "final-3via-06": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 36,
+      "waypoints": [
+        [
+          1.736,
+          1.754,
+          1.538
+        ],
+        [
+          1.029,
+          3.039,
+          1.179
+        ],
+        [
+          3.165,
+          4.01,
+          1.63
+        ],
+        [
+          5.941,
+          6.144,
+          0.916
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-3via-03"
+    },
+    "final-4via-04": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 22,
+      "waypoints": [
+        [
+          4.989,
+          2.751,
+          1.805
+        ],
+        [
+          1.086,
+          1.578,
+          0.879
+        ],
+        [
+          2.023,
+          5.618,
+          1.642
+        ],
+        [
+          3.863,
+          3.715,
+          1.345
+        ],
+        [
+          5.053,
+          6.939,
+          1.716
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-4via-01"
+    },
+    "final-4via-05": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 18,
+      "waypoints": [
+        [
+          4.345,
+          6.549,
+          1.043
+        ],
+        [
+          1.838,
+          5.35,
+          0.964
+        ],
+        [
+          1.094,
+          2.427,
+          1.885
+        ],
+        [
+          3.2,
+          2.551,
+          1.414
+        ],
+        [
+          3.049,
+          4.794,
+          0.924
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-4via-02"
+    },
+    "final-4via-06": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 18,
+      "waypoints": [
+        [
+          6.957,
+          5.132,
+          1.217
+        ],
+        [
+          5.016,
+          6.71,
+          1.719
+        ],
+        [
+          3.665,
+          5.212,
+          0.782
+        ],
+        [
+          1.688,
+          4.9,
+          1.185
+        ],
+        [
+          2.025,
+          2.422,
+          1.101
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-4via-03"
+    },
+    "final-5via-04": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 21,
+      "waypoints": [
+        [
+          2.776,
+          5.097,
+          1.017
+        ],
+        [
+          4.459,
+          6.388,
+          1.451
+        ],
+        [
+          4.944,
+          3.645,
+          1.126
+        ],
+        [
+          3.858,
+          1.744,
+          1.87
+        ],
+        [
+          5.211,
+          1.277,
+          1.399
+        ],
+        [
+          5.907,
+          3.972,
+          1.303
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-5via-01"
+    },
+    "final-5via-05": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 84,
+      "waypoints": [
+        [
+          1.815,
+          1.297,
+          1.6
+        ],
+        [
+          1.362,
+          3.081,
+          1.536
+        ],
+        [
+          3.738,
+          5.235,
+          0.762
+        ],
+        [
+          2.083,
+          6.154,
+          1.086
+        ],
+        [
+          2.304,
+          3.297,
+          0.834
+        ],
+        [
+          5.788,
+          3.052,
+          1.586
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-5via-02"
+    },
+    "final-5via-06": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 19,
+      "waypoints": [
+        [
+          6.073,
+          4.108,
+          1.281
+        ],
+        [
+          4.563,
+          1.787,
+          1.569
+        ],
+        [
+          6.621,
+          1.204,
+          1.445
+        ],
+        [
+          5.946,
+          5.092,
+          1.449
+        ],
+        [
+          2.842,
+          6.368,
+          1.898
+        ],
+        [
+          3.568,
+          3.253,
+          1.029
+        ]
+      ],
+      "source_seed": 2026122312,
+      "source_key": "fresh-5via-03"
+    },
+    "final-3via-07": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 12,
+      "waypoints": [
+        [
+          6.887,
+          4.107,
+          1.579
+        ],
+        [
+          5.353,
+          6.047,
+          1.725
+        ],
+        [
+          1.881,
+          4.794,
+          1.292
+        ],
+        [
+          2.008,
+          6.417,
+          1.759
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-3via-01"
+    },
+    "final-3via-08": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 84,
+      "waypoints": [
+        [
+          6.406,
+          1.317,
+          1.281
+        ],
+        [
+          6.844,
+          3.314,
+          1.692
+        ],
+        [
+          5.168,
+          5.522,
+          0.811
+        ],
+        [
+          2.179,
+          3.41,
+          1.27
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-3via-02"
+    },
+    "final-3via-09": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 6,
+      "waypoints": [
+        [
+          6.155,
+          3.295,
+          1.311
+        ],
+        [
+          4.491,
+          2.003,
+          0.869
+        ],
+        [
+          2.162,
+          2.385,
+          1.179
+        ],
+        [
+          1.593,
+          5.225,
+          1.337
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-3via-03"
+    },
+    "final-4via-07": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 28,
+      "waypoints": [
+        [
+          6.188,
+          2.604,
+          1.56
+        ],
+        [
+          4.77,
+          1.826,
+          1.536
+        ],
+        [
+          3.381,
+          2.417,
+          1.416
+        ],
+        [
+          2.125,
+          5.863,
+          1.01
+        ],
+        [
+          4.664,
+          5.957,
+          1.619
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-4via-01"
+    },
+    "final-4via-08": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 20,
+      "waypoints": [
+        [
+          4.49,
+          6.034,
+          0.962
+        ],
+        [
+          6.024,
+          5.16,
+          0.979
+        ],
+        [
+          5.245,
+          1.686,
+          0.728
+        ],
+        [
+          2.464,
+          1.607,
+          0.872
+        ],
+        [
+          2.995,
+          3.165,
+          0.811
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-4via-02"
+    },
+    "final-4via-09": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 29,
+      "waypoints": [
+        [
+          5.453,
+          1.407,
+          1.685
+        ],
+        [
+          6.793,
+          4.151,
+          1.137
+        ],
+        [
+          4.353,
+          5.054,
+          0.708
+        ],
+        [
+          4.314,
+          3.165,
+          0.706
+        ],
+        [
+          1.593,
+          4.866,
+          1.416
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-4via-03"
+    },
+    "final-5via-07": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 40,
+      "waypoints": [
+        [
+          1.361,
+          4.426,
+          1.312
+        ],
+        [
+          2.132,
+          6.335,
+          1.001
+        ],
+        [
+          4.695,
+          4.973,
+          0.702
+        ],
+        [
+          5.794,
+          6.659,
+          1.668
+        ],
+        [
+          1.876,
+          6.906,
+          1.761
+        ],
+        [
+          3.447,
+          4.242,
+          1.626
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-5via-01"
+    },
+    "final-5via-08": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 17,
+      "waypoints": [
+        [
+          3.087,
+          6.869,
+          0.844
+        ],
+        [
+          6.462,
+          6.937,
+          1.044
+        ],
+        [
+          6.691,
+          3.287,
+          1.569
+        ],
+        [
+          4.946,
+          1.369,
+          1.231
+        ],
+        [
+          3.895,
+          2.541,
+          1.527
+        ],
+        [
+          1.875,
+          2.961,
+          0.753
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-5via-02"
+    },
+    "final-5via-09": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 22,
+      "waypoints": [
+        [
+          2.697,
+          6.482,
+          0.968
+        ],
+        [
+          4.422,
+          6.429,
+          1.409
+        ],
+        [
+          6.588,
+          2.941,
+          1.624
+        ],
+        [
+          5.122,
+          1.153,
+          0.816
+        ],
+        [
+          4.018,
+          3.108,
+          1.166
+        ],
+        [
+          2.989,
+          1.627,
+          1.36
+        ]
+      ],
+      "source_seed": 2026122313,
+      "source_key": "fresh-5via-03"
+    },
+    "final-3via-10": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 8,
+      "waypoints": [
+        [
+          3.889,
+          2.426,
+          0.746
+        ],
+        [
+          5.357,
+          1.264,
+          1.274
+        ],
+        [
+          6.509,
+          4.685,
+          1.331
+        ],
+        [
+          2.4,
+          5.386,
+          1.013
+        ]
+      ],
+      "source_seed": 2026122314,
+      "source_key": "fresh-3via-01"
+    },
+    "final-4via-10": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 17,
+      "waypoints": [
+        [
+          1.795,
+          1.864,
+          0.881
+        ],
+        [
+          5.773,
+          1.33,
+          1.438
+        ],
+        [
+          5.517,
+          3.46,
+          1.508
+        ],
+        [
+          1.984,
+          4.169,
+          1.089
+        ],
+        [
+          2.002,
+          5.772,
+          1.007
+        ]
+      ],
+      "source_seed": 2026122314,
+      "source_key": "fresh-4via-01"
+    },
+    "final-5via-10": {
+      "start": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "draws": 8,
+      "waypoints": [
+        [
+          4.688,
+          5.938,
+          1.58
+        ],
+        [
+          1.607,
+          4.993,
+          1.688
+        ],
+        [
+          2.518,
+          3.722,
+          1.791
+        ],
+        [
+          2.873,
+          1.99,
+          0.771
+        ],
+        [
+          4.705,
+          1.0,
+          1.557
+        ],
+        [
+          5.436,
+          3.971,
+          1.83
+        ]
+      ],
+      "source_seed": 2026122314,
+      "source_key": "fresh-5via-01"
+    }
+  },
+  "rules": {
+    "arms": [
+      "g0",
+      "g2",
+      "smooth",
+      "jerk",
+      "pace",
+      "a",
+      "curvature",
+      "random",
+      "b",
+      "ab",
+      "bc",
+      "abc"
+    ],
+    "quality": {
+      "absolute_p95_m": 0.2,
+      "max_p95_ratio": 1.05,
+      "max_reference_increase_s": 0.0
+    },
+    "observation": {
+      "hold_ns": 500000000,
+      "extra_ns": 3000000000
+    },
+    "jump_limit": 0.45,
+    "approach_m": [
+      2.1
+    ],
+    "p95_target_pct": 15.0,
+    "confirmed_target_pct": [
+      3.0,
+      5.0
+    ],
+    "comparisons": [
+      [
+        "g2",
+        "ab"
+      ],
+      [
+        "g2",
+        "abc"
+      ],
+      [
+        "b",
+        "bc"
+      ],
+      [
+        "ab",
+        "abc"
+      ],
+      [
+        "jerk",
+        "a"
+      ],
+      [
+        "smooth",
+        "a"
+      ],
+      [
+        "a",
+        "ab"
+      ],
+      [
+        "curvature",
+        "b"
+      ],
+      [
+        "random",
+        "b"
+      ],
+      [
+        "b",
+        "ab"
+      ],
+      [
+        "bc",
+        "abc"
+      ],
+      [
+        "g0",
+        "g2"
+      ],
+      [
+        "g0",
+        "abc"
+      ],
+      [
+        "g2",
+        "pace"
+      ],
+      [
+        "abc",
+        "pace"
+      ]
+    ],
+    "time_gate": "both confirmed, no reexit, both P95 <= .2 m, candidate P95 <= baseline x 1.05",
+    "statistics": "pairs within route, then median over routes, include fallbacks, separate equal times",
+    "primary": [
+      [
+        "g2",
+        "ab",
+        "equal"
+      ],
+      [
+        "g2",
+        "pace",
+        "quality"
+      ],
+      [
+        "ab",
+        "abc",
+        "all"
+      ]
+    ],
+    "pace_gate": {
+      "absolute_m": 0.196,
+      "ratio": 1.025,
+      "minimum_gain_s": 0.02
+    },
+    "fractions": [
+      0.045,
+      0.095,
+      0.17,
+      0.28,
+      0.44,
+      0.68
+    ],
+    "projection_penalty": 0.0003,
+    "field_reserve_m": 0.0,
+    "repetitions": 1,
+    "denominator": "All requests, no redraws",
+    "no_regression": "candidate confirmed count >= G2 confirmed count",
+    "alternative_controls": "cap retained offline and in the preceding development series",
+    "terminal": {
+      "approach_m": 2.1,
+      "reserve_s": [
+        0.12,
+        0.06
+      ],
+      "trust": 0.05,
+      "equal_ab": true,
+      "time_cap": "g2",
+      "selection": "G4Planning.brake_event"
+    },
+    "reuse": "First scheduled occurrence of identical trajectory within each route. Include failures."
+  },
+  "requested": 360,
+  "g2": {
+    "upstream": "3db181cb0c76baaa1669f859f16a83060c2ee7a0",
+    "nodes": 100,
+    "source": "dddc3c64e2494ceb48b8a92752eae9b1ce32a31d1a7f2ff628146dbe117baa02",
+    "solver": "f215c0d6dda9e8a9484bbdc1dc47e6fef63153217e8867478a72464b605e8a3f",
+    "step_limit": null
+  },
+  "schedule": {
+    "final-3via-01": [
+      "g0",
+      "g2",
+      "abc",
+      "smooth",
+      "bc",
+      "jerk",
+      "ab",
+      "pace",
+      "b",
+      "a",
+      "random",
+      "curvature"
+    ],
+    "final-3via-02": [
+      "g2",
+      "smooth",
+      "g0",
+      "jerk",
+      "abc",
+      "pace",
+      "bc",
+      "a",
+      "ab",
+      "curvature",
+      "b",
+      "random"
+    ],
+    "final-3via-03": [
+      "smooth",
+      "jerk",
+      "g2",
+      "pace",
+      "g0",
+      "a",
+      "abc",
+      "curvature",
+      "bc",
+      "random",
+      "ab",
+      "b"
+    ],
+    "final-4via-01": [
+      "jerk",
+      "pace",
+      "smooth",
+      "a",
+      "g2",
+      "curvature",
+      "g0",
+      "random",
+      "abc",
+      "b",
+      "bc",
+      "ab"
+    ],
+    "final-4via-02": [
+      "pace",
+      "a",
+      "jerk",
+      "curvature",
+      "smooth",
+      "random",
+      "g2",
+      "b",
+      "g0",
+      "ab",
+      "abc",
+      "bc"
+    ],
+    "final-4via-03": [
+      "a",
+      "curvature",
+      "pace",
+      "random",
+      "jerk",
+      "b",
+      "smooth",
+      "ab",
+      "g2",
+      "bc",
+      "g0",
+      "abc"
+    ],
+    "final-5via-01": [
+      "curvature",
+      "random",
+      "a",
+      "b",
+      "pace",
+      "ab",
+      "jerk",
+      "bc",
+      "smooth",
+      "abc",
+      "g2",
+      "g0"
+    ],
+    "final-5via-02": [
+      "random",
+      "b",
+      "curvature",
+      "ab",
+      "a",
+      "bc",
+      "pace",
+      "abc",
+      "jerk",
+      "g0",
+      "smooth",
+      "g2"
+    ],
+    "final-5via-03": [
+      "b",
+      "ab",
+      "random",
+      "bc",
+      "curvature",
+      "abc",
+      "a",
+      "g0",
+      "pace",
+      "g2",
+      "jerk",
+      "smooth"
+    ],
+    "final-3via-04": [
+      "ab",
+      "bc",
+      "b",
+      "abc",
+      "random",
+      "g0",
+      "curvature",
+      "g2",
+      "a",
+      "smooth",
+      "pace",
+      "jerk"
+    ],
+    "final-3via-05": [
+      "bc",
+      "abc",
+      "ab",
+      "g0",
+      "b",
+      "g2",
+      "random",
+      "smooth",
+      "curvature",
+      "jerk",
+      "a",
+      "pace"
+    ],
+    "final-3via-06": [
+      "abc",
+      "g0",
+      "bc",
+      "g2",
+      "ab",
+      "smooth",
+      "b",
+      "jerk",
+      "random",
+      "pace",
+      "curvature",
+      "a"
+    ],
+    "final-4via-04": [
+      "g0",
+      "g2",
+      "abc",
+      "smooth",
+      "bc",
+      "jerk",
+      "ab",
+      "pace",
+      "b",
+      "a",
+      "random",
+      "curvature"
+    ],
+    "final-4via-05": [
+      "g2",
+      "smooth",
+      "g0",
+      "jerk",
+      "abc",
+      "pace",
+      "bc",
+      "a",
+      "ab",
+      "curvature",
+      "b",
+      "random"
+    ],
+    "final-4via-06": [
+      "smooth",
+      "jerk",
+      "g2",
+      "pace",
+      "g0",
+      "a",
+      "abc",
+      "curvature",
+      "bc",
+      "random",
+      "ab",
+      "b"
+    ],
+    "final-5via-04": [
+      "jerk",
+      "pace",
+      "smooth",
+      "a",
+      "g2",
+      "curvature",
+      "g0",
+      "random",
+      "abc",
+      "b",
+      "bc",
+      "ab"
+    ],
+    "final-5via-05": [
+      "pace",
+      "a",
+      "jerk",
+      "curvature",
+      "smooth",
+      "random",
+      "g2",
+      "b",
+      "g0",
+      "ab",
+      "abc",
+      "bc"
+    ],
+    "final-5via-06": [
+      "a",
+      "curvature",
+      "pace",
+      "random",
+      "jerk",
+      "b",
+      "smooth",
+      "ab",
+      "g2",
+      "bc",
+      "g0",
+      "abc"
+    ],
+    "final-3via-07": [
+      "curvature",
+      "random",
+      "a",
+      "b",
+      "pace",
+      "ab",
+      "jerk",
+      "bc",
+      "smooth",
+      "abc",
+      "g2",
+      "g0"
+    ],
+    "final-3via-08": [
+      "random",
+      "b",
+      "curvature",
+      "ab",
+      "a",
+      "bc",
+      "pace",
+      "abc",
+      "jerk",
+      "g0",
+      "smooth",
+      "g2"
+    ],
+    "final-3via-09": [
+      "b",
+      "ab",
+      "random",
+      "bc",
+      "curvature",
+      "abc",
+      "a",
+      "g0",
+      "pace",
+      "g2",
+      "jerk",
+      "smooth"
+    ],
+    "final-4via-07": [
+      "ab",
+      "bc",
+      "b",
+      "abc",
+      "random",
+      "g0",
+      "curvature",
+      "g2",
+      "a",
+      "smooth",
+      "pace",
+      "jerk"
+    ],
+    "final-4via-08": [
+      "bc",
+      "abc",
+      "ab",
+      "g0",
+      "b",
+      "g2",
+      "random",
+      "smooth",
+      "curvature",
+      "jerk",
+      "a",
+      "pace"
+    ],
+    "final-4via-09": [
+      "abc",
+      "g0",
+      "bc",
+      "g2",
+      "ab",
+      "smooth",
+      "b",
+      "jerk",
+      "random",
+      "pace",
+      "curvature",
+      "a"
+    ],
+    "final-5via-07": [
+      "g0",
+      "g2",
+      "abc",
+      "smooth",
+      "bc",
+      "jerk",
+      "ab",
+      "pace",
+      "b",
+      "a",
+      "random",
+      "curvature"
+    ],
+    "final-5via-08": [
+      "g2",
+      "smooth",
+      "g0",
+      "jerk",
+      "abc",
+      "pace",
+      "bc",
+      "a",
+      "ab",
+      "curvature",
+      "b",
+      "random"
+    ],
+    "final-5via-09": [
+      "smooth",
+      "jerk",
+      "g2",
+      "pace",
+      "g0",
+      "a",
+      "abc",
+      "curvature",
+      "bc",
+      "random",
+      "ab",
+      "b"
+    ],
+    "final-3via-10": [
+      "jerk",
+      "pace",
+      "smooth",
+      "a",
+      "g2",
+      "curvature",
+      "g0",
+      "random",
+      "abc",
+      "b",
+      "bc",
+      "ab"
+    ],
+    "final-4via-10": [
+      "pace",
+      "a",
+      "jerk",
+      "curvature",
+      "smooth",
+      "random",
+      "g2",
+      "b",
+      "g0",
+      "ab",
+      "abc",
+      "bc"
+    ],
+    "final-5via-10": [
+      "a",
+      "curvature",
+      "pace",
+      "random",
+      "jerk",
+      "b",
+      "smooth",
+      "ab",
+      "g2",
+      "bc",
+      "g0",
+      "abc"
+    ]
+  },
+  "sources": [
+    {
+      "path": "python\\run_g4_c.py",
+      "sha256": "7aa855eba49b10962c9037ff8dacac50883c94b710f7cf43c9c8d2eb519585fb"
+    },
+    {
+      "path": "python\\verify_g4_c.py",
+      "sha256": "ef6be007a7c8b746169c1d36f63db9ca336e4a2c987e0cb99bb46536c52e2fc7"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\run.py",
+      "sha256": "ce3709c3e18add83a6edae89e84ee8dfc5d75039a85f794002454b6ce71fa3b4"
+    },
+    {
+      "path": "configs\\small_field.json",
+      "sha256": "438f8d520a8b95cc4dfbb51820674a7fe7d94e5740fc9d7ca202eca434c3b48d"
+    },
+    {
+      "path": "configs\\small_field_routes.json",
+      "sha256": "000b02802d76d74e5cc38008ed7677d5754e48f715c4d10f132f7520ec4177c6"
+    },
+    {
+      "path": "python\\run_g4_b.py",
+      "sha256": "4b6b48ed5e6c3d5b817bca1eeb71143ea924a16eabd8005a46ec52a40f5d0a07"
+    },
+    {
+      "path": "python\\run_g3_retiming.py",
+      "sha256": "7e0dc835d0e637a1f2aebfe9d34bde4a51be2a780f2a52dbf6b768accb163878"
+    },
+    {
+      "path": "python\\audit_small_field.py",
+      "sha256": "3d04a4011364e5ae5517fb1f961a9255f674841e2452dc4b670190cd6cff5a5a"
+    },
+    {
+      "path": "python\\trajectory_research\\closed_loop_model.py",
+      "sha256": "1280ebe625944f5d4d5488db7a2a067ca1d6e85a80014917fabe35c127ed65e9"
+    },
+    {
+      "path": "python\\trajectory_research\\model_identification.py",
+      "sha256": "0645d703d447dc4ba2360d118e07facaeafdb8de9838deb6ef06b5c51b57482e"
+    },
+    {
+      "path": "python\\trajectory_research\\settling.py",
+      "sha256": "d6a29d55be8acf25003c99262e256446d45cb086a5405ed20cea9bf5f5992db2"
+    },
+    {
+      "path": "python\\trajectory_research\\terminal_braking.py",
+      "sha256": "b67f5619d34884ce9bda72a8dbc1d989315d5bac1b76c48516634a599fafa830"
+    },
+    {
+      "path": "python\\trajectory_research\\time_sensitivity.py",
+      "sha256": "eb70c8919a31512299f72cc9fedfd3d310977dd2d87caa896501745022acd861"
+    },
+    {
+      "path": "python\\trajectory_research\\curves.py",
+      "sha256": "59b480963ff1a9e21e3569c7636acdfe5c803fd91e8a63d73ed406d006e61113"
+    },
+    {
+      "path": "python\\dual_target_control\\settling_live.py",
+      "sha256": "04fa92ec932847d45d3bf2ab132d18843d29bff3b972b69308dfa53f648b6f97"
+    },
+    {
+      "path": "python\\dual_target_control\\small_field_live.py",
+      "sha256": "159e697f44aa6df919c5b6689ecd3757697ce7c0af56242bd74792093b3f080c"
+    },
+    {
+      "path": "python\\dual_target_control\\small_field.py",
+      "sha256": "54983f5999b2ef162dcfd0bacc55f76564ba8381b1db6eedd5d734b0f8320949"
+    },
+    {
+      "path": "python\\dual_target_control\\curve_live.py",
+      "sha256": "8132a0720cd41ee2316dcc40eb21b3e070bebe73d492c2e509db111ac5cbe8df"
+    },
+    {
+      "path": "python\\dual_target_control\\geometric_control.py",
+      "sha256": "4ad8dc81573b6cc6d6d46f4c0704c47841865a0ba8d57cae66447c33a37d9bab"
+    },
+    {
+      "path": "python\\dual_target_control\\route_curve.py",
+      "sha256": "d039c0810255385b510d8bac608b2ce47db4fb5474c30645ea96fe28824b7fc2"
+    },
+    {
+      "path": "python\\run_g4_joint.py",
+      "sha256": "20b42ad8433c0ab4ef0c06749ba379b3cb2af7b3d17f68a5cc98f5f4fe171125"
+    },
+    {
+      "path": "python\\verify_g4_joint.py",
+      "sha256": "18ca293c509090388058f816fcf829dd71a9addca9de147816966ed8ec13a710"
+    },
+    {
+      "path": "python\\analyze_g4_junctions.py",
+      "sha256": "fa71fabccfe9d4bd976bf74cfb47e72ca3f4518bc4e7b031ee5982e886ef074e"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_joint.py",
+      "sha256": "ce645e3bad12915d5fa8d0a6466623db105c4c9013bef02f4c84d15325095a38"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_dynamics.py",
+      "sha256": "f49f9ce68c0714c1dcafbf3f057885935a4f76248b6c21defbcfe3e6e3c74d51"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_solver.py",
+      "sha256": "e0643dff66674513554bbbec154d276913facae1fef13fdf4d8a6027326d75fb"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_junctions.py",
+      "sha256": "5437beed2521585fad9284ced0f6e22294fcf85535e594dd32dda7f20448d166"
+    },
+    {
+      "path": "python\\trajectory_research\\toppquad.py",
+      "sha256": "79760fbdfa0246ec28a53fdcd839079b60cb12425391c154887b8fb90573e62d"
+    },
+    {
+      "path": "python\\trajectory_research\\baselines.py",
+      "sha256": "219e935b4dcb9744a7d53f531bb9a289e69db7e0edac344f14d53030c31f9148"
+    },
+    {
+      "path": "python\\trajectory_research\\spatial_ph.py",
+      "sha256": "4cb4e551857718f922511e5f184423273486d2538a36ffd202c1588a6f34fcb3"
+    },
+    {
+      "path": "python\\trajectory_research\\g3_retiming.py",
+      "sha256": "110a038ae9ea4a4be02e37912f00b9e7b29370e60cb0d7b570fb3446b1b9ef96"
+    },
+    {
+      "path": "python\\fast_panel.py",
+      "sha256": "8f223c24d298ebc94b8b51d373f8ec9ba0ccaaf300723125e0361f4fda1d1e0e"
+    },
+    {
+      "path": "python\\dual_target_control\\dynamics.py",
+      "sha256": "1ef915b566061685a3f762d952845c96c333110024d2e79c245d4195e6996a43"
+    },
+    {
+      "path": "python\\run_g4_refined.py",
+      "sha256": "a65200abcdb6d89747422521542dc60c415172a8fd550b1c54550bf23e6bd1a7"
+    },
+    {
+      "path": "python\\dual_target_control\\runtime.py",
+      "sha256": "3eb16bf3a6befb85387e94dfd7373eb9d7b7c48dad3dd9966cfe0c32391ba2a0"
+    },
+    {
+      "path": "python\\dual_target_control\\simulator.py",
+      "sha256": "d29e16fe93051fd1df684994b6f524323603fd087498bb024a564ff020d07680"
+    },
+    {
+      "path": "python\\dual_target_control\\g4_observation.py",
+      "sha256": "ca26f3bc965feb5a342bb278825c3ed0093f00a5ae34edc15a6f8667654f7cd9"
+    },
+    {
+      "path": "python\\dual_target_control\\g4_startup.py",
+      "sha256": "613877dd2eb7ed92934b0f50ce59771c0a7df8a3ee1dd869215fff8b0eee443e"
+    },
+    {
+      "path": "python\\dual_target_control\\g4_polling.py",
+      "sha256": "0d5f9286f5bdb37ddb7f01521f8cf294bdd944c9c0a8a5708505af199ca78473"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_refined.py",
+      "sha256": "b25e0ec2ad40a9d45dedd2a62650a4e33968acde90f14840a81bc73ce8c3e4cd"
+    },
+    {
+      "path": "python\\trajectory_research\\refined_checks.py",
+      "sha256": "a30f4aa90c58d887e8918306f4490083eecd0b0ecf26add4e21fd52530777e43"
+    },
+    {
+      "path": "python\\trajectory_research\\refined_adjoint.py",
+      "sha256": "6ede6191f1160e30993477ae9426f41569b1e9bff574db2fceebd97c7ef25faa"
+    },
+    {
+      "path": "python\\trajectory_research\\refined_plan.py",
+      "sha256": "1b8a66ea8a17b51fbd246a465148917a5699b54144d1eabd59570dfdbdb98a5f"
+    },
+    {
+      "path": "python\\run_g4_attitude.py",
+      "sha256": "111cb83f4ab28cb2ad5c52963d636ee67a5ddafddeb5f9fd1be8e0b0ca959ca6"
+    },
+    {
+      "path": "python\\verify_g4_refined.py",
+      "sha256": "f8badeb9e8a9484e291987f1eec4191fd05b44c6a7251d6cc4ff3188a1d205fc"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_attitude.py",
+      "sha256": "0673f5982321c865c9c6fb34638d2f7cc6763c27cad19f2273a14287f1fcbee8"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_terminal_gradient.py",
+      "sha256": "1cf20049335682341a881bdf46c5928291e09a36bfc14fb8083e8bec75de78f7"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_attitude_plan.py",
+      "sha256": "6370d92cb60281c261ed3806bcbb1687e0cd0cae64fd75b86c1927bd3c9bb3f6"
+    },
+    {
+      "path": "python\\run_g4_field_pilot.py",
+      "sha256": "17c9aaf0494b422dcac844e37424d9b0ef47c8ab0af450430d47e38431344556"
+    },
+    {
+      "path": "python\\dual_target_control\\g4_sample_timing.py",
+      "sha256": "19623bc7d8bf6e3cf2de5be22ba7a81fbff42b16501e9dbf785a1f296faad157"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_guarded_planning.py",
+      "sha256": "12bf5521736242fa6aff507e796f1fef21d80acf9b24e14a99204e7c2f7c4695"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_field_guard.py",
+      "sha256": "91f15b0145b1e2933b52a2e09e68d4d501afd615c61977a465323cef99b1c233"
+    },
+    {
+      "path": "python\\plan_g4_ablation.py",
+      "sha256": "cd1c751349d352b7df6c707e68cd2a8edf268dc58a74cada2510346d5b764d86"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_ablation.py",
+      "sha256": "361ee19c0e641db2cf0e017bc420bfdd8f063648e1a5b2b19b05fec3ffbd0a9c"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_locked.py",
+      "sha256": "94f072641768e52bc6bda890a9ced9e12a66d58e4061b4e8df5543dbf5f7004a"
+    },
+    {
+      "path": "python\\run_g4_final.py",
+      "sha256": "dded3da3b92ce971962d2db329e772f02a921cabe4ac43268b1b819ee5d93c83"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_budget.py",
+      "sha256": "48f1f0b3c2aaac64c6f71d06f11fe66d278d801e359fa97f64bb398ea4c445d4"
+    },
+    {
+      "path": "python\\run_g4_ablation.py",
+      "sha256": "844cee7c6c3b84a9e2dc7c79ff7d7b903bf1a7c6e116b13405e223b80c2abd5f"
+    },
+    {
+      "path": "python\\verify_g4_ablation.py",
+      "sha256": "4a04c028abf61c250ac5e8d02cb1854b1342d254c1b9addd7be96e4156495682"
+    },
+    {
+      "path": "python\\check_g4_primary.py",
+      "sha256": "32d92a9f8dd5de6aaa9c0b140e44a8ce581ee620df2d8f4c49a9c09e27cdfb7f"
+    },
+    {
+      "path": "python\\accept_g4_delta.py",
+      "sha256": "a1f008c28768abcf2607e6f77908ce11131016523cceccb951509c7cd47e29f0"
+    },
+    {
+      "path": "python\\plan_g4_braking.py",
+      "sha256": "c48de5df700949be69a03b86a4ec202501fb84266260b18d6f739b8f2c140ff0"
+    },
+    {
+      "path": "python\\trajectory_research\\g4_braking.py",
+      "sha256": "d72d4a61f6bd6062991ece797fe54a19b1c72fcf140bf72c4e9eab7307d91413"
+    },
+    {
+      "path": "python\\g4_formal_plan.py",
+      "sha256": "ffcd4f1edcaf22dc7916a23172be25ec97d5330b25ce112f5c652d8b1ce0c285"
+    },
+    {
+      "path": "python\\run_g4_formal.py",
+      "sha256": "5c14a41b5c9c5706f49f6e5278e24ce1932a82b39402e83b81f2ba2be289583b"
+    },
+    {
+      "path": "python\\verify_g4_formal.py",
+      "sha256": "133a6efc5f2288fd0c9af9dcc6f48ff60d83a14ba59eea67639c24334cb3d251"
+    },
+    {
+      "path": "python\\verify_g4_braking.py",
+      "sha256": "1adb0f5b6d2b2578dc9a3e710b2d5830cd3db1525331487e84d0d9c74840c8bb"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "reports\\g4_b_20261217\\response.json",
+      "sha256": "2f649b29fd5f853f8a2bcb89009dd308a6f25a1bd010bd3ead7c059965486c75"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\random-3via-10\\plans.json",
+      "sha256": "a76e8de168c37193927285f9588d01c7e07f649c12475833d59f477f806c4b8e"
+    }
+  ]
+}

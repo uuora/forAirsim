@@ -1,0 +1,61 @@
+{
+  "scope": "Current runner check only. Never replace the failed AB.",
+  "design_sha256": "b7ef593beabd694801d68d4b2c5ba7883f42decc7ed90303cb62f7032d4b2c0f",
+  "campaign": {
+    "path": "reports\\g4_completion_20261223\\braking_stability\\campaign.json",
+    "sha256": "f4dc8c65cb5032fcb0aa71e9fdaa0e63bd2d3f69f52ecab9c0856ed4b1f9325a"
+  },
+  "attempts": [
+    {
+      "route": "fresh-5via-03",
+      "arm": "ab",
+      "number": 1,
+      "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261223_164114_474448",
+      "issued": true,
+      "status": "passed",
+      "runtime_error": null,
+      "safe_landing": true,
+      "host_wall_s": 33.52567749994341,
+      "game_pids": [
+        12712
+      ],
+      "cleanup.json": "f657b1a96f8fe7b6b54913dcd3e892b0261e4fffb9c1f7521e750adf95c9bffe",
+      "live_manifest.json": "a71860571683000669afac3730822813ce3af0c44824435b94111851af5468ce",
+      "trace.json": "80652204f827453bda6431cfa6a372fc06f24aeaf25c0508e976583e6d2604ec",
+      "states.csv": "5fca5488e1eb13b23c16a619ec441c3352034eb0aef8bfc866f2c8233074e2d1",
+      "config.json": "fedd42c73ef7e0cd8bba189963dac9e7df3478b58776fe6afa03d072e30c9ba9",
+      "summary.json": "8d988dd3a9df3ecccbf7ac31c4d144063064f7d9f18c77fb6e4a92b5ed07077b",
+      "preparation.json": "0aa9beaae2a16d3bfe99080c55fdf6c91aaef85e377ecfaf6bb843db5cd93e21"
+    }
+  ],
+  "metrics": {
+    "route": "fresh-5via-03",
+    "arm": "ab",
+    "status": "passed",
+    "attempts": 1,
+    "origin": "new",
+    "run": "dual_target_airsim_20261223_164114_474448",
+    "plan_id": "ecaa7d85766e74245e1b1f88c5fc2e63755ba4fa15166d9f7faa6230786c37b5",
+    "duration_s": 13.576468111615332,
+    "fallback": null,
+    "selected": "ab_6",
+    "predicted_p95_m": 0.14386288120590615,
+    "predicted_confirm_s": 13.461,
+    "jump_rad_s": 0.44981180595882,
+    "fingerprint": "2f4ac22fe381a24d1b1ffd402447229ecbf4af9be46356ab4b26ece710940f8a",
+    "csv_sha256": "5fca5488e1eb13b23c16a619ec441c3352034eb0aef8bfc866f2c8233074e2d1",
+    "departure_s": 1.452030976,
+    "worst_waypoint_min_m": 0.15220180534532665,
+    "p95_m": 0.14725939383636036,
+    "rmse_m": 0.13286915446227363,
+    "peak_m": 0.18813648874423397,
+    "confirm_s": 13.482287616,
+    "reexit": false,
+    "post_end_s": 3.0090641919999985,
+    "command_to_confirm_wall_s": 17.43621209997218,
+    "max_gap_s": 0.030000639999999024,
+    "coverage": 0.8723076923076923,
+    "active_samples": 567,
+    "final_s": 3.1710676479999993
+  }
+}

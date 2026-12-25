@@ -1,0 +1,13 @@
+{
+  "design_sha256": "acafb8081788cac8fd226de64d3df1acade08cd92518e4c90113852549fc803b",
+  "key": "fresh-3via-01/balanced",
+  "result": {
+    "status": "runtime_failed",
+    "started": "2026-12-22T17:42:32.547348+08:00",
+    "reference_duration_s": 10.499626089038443,
+    "runtime_error": "独立试验端口已被占用，未连接已有模拟器。",
+    "runtime_closed": true,
+    "run": null,
+    "finished": "2026-12-22T17:42:32.616409+08:00"
+  }
+}

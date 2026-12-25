@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-12-24T07:32:50+00:00",
+  "scope": "G4 formal campaign close-out. Read-only derived analysis.",
+  "audit": {
+    "campaign_finished": "2026-12-23T20:25:22.181175+08:00",
+    "accuracy": true,
+    "time": true,
+    "success": true,
+    "passed": true,
+    "runtime_failed_attempts": 0
+  },
+  "cardinality": {
+    "routes": 30,
+    "logical_requests": 360,
+    "distinct_logs": 271,
+    "reused_log_assignments": 75,
+    "attempts": 271,
+    "ready_routes": 29,
+    "parent_rejected_routes": 1
+  },
+  "hashes": {
+    "preregistered.json": "7a75203b4a514b9648bdfb7045c20347f75675cd60548bff45ddc9da98441a13",
+    "design.json": "542b1bd1f25825b0e80b808a23f57b933c0ec27a346ee4982f9f2fe70084bb9a",
+    "campaign.json": "e5359370bb995f49b41587596e4eea5a421efbaf8c81923de2bdae87a3078b2a",
+    "summary.json": "a260973685e8023d40384d69cdca64395d6dfebb92a5c162f3248b323a49a53f",
+    "metrics.csv": "bed543e25ab892ba2e8832d1b8e7512e3f4d86b8e6e3973dd882a349e1e6621d",
+    "pairs.csv": "c22971055c35d61b4e4644b0394ac99e43c9f00491c13d40c96a7ffdc3ba08e8",
+    "attempts.csv": "3debb0c9a0105fb652297c1aca1f85ca207a9e15379a229c70e4b71423922361",
+    "search.csv": "40a3578f110d70d41c6a3c7db93f1674c58f3ef14407903879de3fe2d9b7f7cd",
+    "denominator.csv": "e9481a84e984ba137667459bd91005dffb43a62468534bf56726d4130aa1fb64",
+    "arm_counts.csv": "1e52431f9cdc85ecf1a6971c010855e761e1b17dfb847fe91b68939ade6e737c",
+    "metric_separation.csv": "6ccc3246aeb2e7212614f785f5654cbf63831262392a58035108226112080c37",
+    "c_stability.csv": "8d5525a0955222672ab992eda801d187306a6651ba5af3be6c88d0e70353f679"
+  },
+  "source_hashes": {
+    "design_sha256": "542b1bd1f25825b0e80b808a23f57b933c0ec27a346ee4982f9f2fe70084bb9a",
+    "campaign_sha256": "e5359370bb995f49b41587596e4eea5a421efbaf8c81923de2bdae87a3078b2a",
+    "preregistered_sha256": "7a75203b4a514b9648bdfb7045c20347f75675cd60548bff45ddc9da98441a13"
+  },
+  "c_review_routes": [
+    "final-3via-01",
+    "final-4via-03",
+    "final-4via-05",
+    "final-5via-06",
+    "final-5via-08"
+  ],
+  "g5_status": "undefined_in_repository"
+}

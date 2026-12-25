@@ -1,0 +1,1961 @@
+{
+  "design_sha256": "0226e45287cf99d4cda4c131b2066099ab92a08d76cfed28e106de2934450232",
+  "sources": [
+    {
+      "path": "python\\run_g4_ablation.py",
+      "sha256": "844cee7c6c3b84a9e2dc7c79ff7d7b903bf1a7c6e116b13405e223b80c2abd5f"
+    },
+    {
+      "path": "reports\\small_field_30_routes_no_thrust_step_20261214\\run.py",
+      "sha256": "ce3709c3e18add83a6edae89e84ee8dfc5d75039a85f794002454b6ce71fa3b4"
+    },
+    {
+      "path": "python\\verify_g4_c.py",
+      "sha256": "ef6be007a7c8b746169c1d36f63db9ca336e4a2c987e0cb99bb46536c52e2fc7"
+    },
+    {
+      "path": "python\\audit_small_field.py",
+      "sha256": "3d04a4011364e5ae5517fb1f961a9255f674841e2452dc4b670190cd6cff5a5a"
+    }
+  ],
+  "started": "2026-12-25T09:28:11.224196+08:00",
+  "results": {
+    "final-3via-01__quintic-bspline/baseline": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:28:11.454066+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 12.463745773968174,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 61,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092826_780547",
+          "safe_landing": true,
+          "command_to_landed_s": 20.113916900008917,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092826_780547",
+            "method": "quintic-bspline",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.09370898734778166
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              5.494803190231323e-08
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4813598347827792
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.4329672030722609,
+              "peak_acceleration_mps2": 1.4304200864900396,
+              "min_position_zup_m": [
+                2.1555250480373447,
+                0.9431372427674741,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.411851050987,
+                5.6950000000019765,
+                1.3814090762329747
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.08125806141312207,
+                  "hit_time_s": 2.7900595200000002,
+                  "hit_distance_m": 0.293866619873833,
+                  "hit_speed_mps": 0.7923444462126147,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.054273286182438325,
+                  "hit_time_s": 6.378136064,
+                  "hit_distance_m": 0.2862706973882556,
+                  "hit_speed_mps": 0.7539463610138527,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.05626865030064215,
+                  "hit_time_s": 9.498202624000001,
+                  "hit_distance_m": 0.2978800432185145,
+                  "hit_speed_mps": 1.0209337116854953,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.0900810930894557,
+                "reference_end_speed_mps": 0.16259281741545553,
+                "end_position_error_m": 0.03849462768066441,
+                "end_speed_mps": 0.005271606068971203,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.028335534981814146,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 12.468265984
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 9.628034239437445,
+              "measured_peak_speed_mps": 1.5899376810333348,
+              "max_position_error_m": 0.10769030788301913,
+              "rmse_position_m": 0.07076399596736548,
+              "tracking_time_s": 15.468329984
+            },
+            "condition_fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c"
+          },
+          "fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c",
+          "samples": 727,
+          "measured_peak_acceleration_mps2": 1.7059961545208742,
+          "game_pids": [
+            7832
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:28:47.179876+08:00",
+          "host_wall_s": 35.69990599993616
+        }
+      ]
+    },
+    "final-3via-01__quintic-bspline/toppquad": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:28:47.395838+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 11.162138243877175,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 74,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092852_757078",
+          "safe_landing": true,
+          "command_to_landed_s": 18.90593260002788,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092852_757078",
+            "method": "quintic-bspline+toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.086062784306705
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              6.612390279769897e-08
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "toppquad_model": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.48147987853735685
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5992652640803506,
+              "peak_acceleration_mps2": 1.4999970000045002,
+              "min_position_zup_m": [
+                2.1555250480373447,
+                0.9431372427674741,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.411851050987,
+                5.6950000000019765,
+                1.3814090762329747
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.13545554258796175,
+                  "hit_time_s": 3.8730826240000003,
+                  "hit_distance_m": 0.29961011209460575,
+                  "hit_speed_mps": 1.112965926139803,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.1037335161568363,
+                  "hit_time_s": 6.5131389440000005,
+                  "hit_distance_m": 0.2997121986159524,
+                  "hit_speed_mps": 1.1221073052212278,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.0575609754972556,
+                  "hit_time_s": 8.811187968,
+                  "hit_distance_m": 0.27431953537575504,
+                  "hit_speed_mps": 1.5741033072026327,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.1190827044448429,
+                "reference_end_speed_mps": 0.18568169625421369,
+                "end_position_error_m": 0.03849601284439204,
+                "end_speed_mps": 0.006740629801452095,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.025713145398802296,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 11.169238272000001
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 11.408804969120464,
+              "measured_peak_speed_mps": 1.8013691245662153,
+              "max_position_error_m": 0.17368427630282068,
+              "rmse_position_m": 0.11099364243708083,
+              "tracking_time_s": 14.178302464000001
+            },
+            "condition_fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c"
+          },
+          "fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c",
+          "samples": 666,
+          "measured_peak_acceleration_mps2": 1.9462826581948396,
+          "game_pids": [
+            4496
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:29:12.162322+08:00",
+          "host_wall_s": 24.764636900043115
+        }
+      ]
+    },
+    "final-3via-01__quintic-bspline/g4": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:29:12.379356+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 11.115785765144825,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 20204,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092917_920779",
+          "safe_landing": true,
+          "command_to_landed_s": 19.12841450003907,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092917_920779",
+            "method": "quintic-bspline+improved_toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.086062784306705
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.03115702886134386
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4813993526622653
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5970872372585454,
+              "peak_acceleration_mps2": 1.4984206670439466,
+              "min_position_zup_m": [
+                2.1555250480373447,
+                0.9431372427674741,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.411851050987,
+                5.6950000000019765,
+                1.3814090762329747
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.13511738649325586,
+                  "hit_time_s": 3.3900723200000002,
+                  "hit_distance_m": 0.2885907481523196,
+                  "hit_speed_mps": 1.0977231129568277,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.10541640263829985,
+                  "hit_time_s": 6.021128448000001,
+                  "hit_distance_m": 0.28922116784695767,
+                  "hit_speed_mps": 1.1105658119721222,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.06574651501197075,
+                  "hit_time_s": 8.394179072,
+                  "hit_distance_m": 0.27979630607826533,
+                  "hit_speed_mps": 1.5898490717243332,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.05295044730520871,
+                "reference_end_speed_mps": 0.17346627452973168,
+                "end_position_error_m": 0.038423763722825355,
+                "end_speed_mps": 0.0024797875634302363,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.03369639366212956,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 11.121237248
+              },
+              "max_sample_gap_s": 0.027000575999999832,
+              "peak_tilt_deg": 11.435688022186962,
+              "measured_peak_speed_mps": 1.7975230017785688,
+              "max_position_error_m": 0.15600284468740924,
+              "rmse_position_m": 0.10708165815548037,
+              "tracking_time_s": 14.127301376
+            },
+            "condition_fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c"
+          },
+          "fingerprint": "0c6eca538058e01e5fb0df35d0c0af04869842c81222bbeff759d5d55c69128c",
+          "samples": 663,
+          "measured_peak_acceleration_mps2": 1.9507608503263012,
+          "game_pids": [
+            11696
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:29:37.521329+08:00",
+          "host_wall_s": 25.13589629996568
+        }
+      ]
+    },
+    "final-3via-01__polynomial-minsnap/baseline": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:29:37.736432+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 12.463745773968174,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 26055,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092943_193947",
+          "safe_landing": true,
+          "command_to_landed_s": 20.182027200004086,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092943_193947",
+            "method": "polynomial-minsnap",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.086062784306705
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              5.494803190231323e-08
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.48134937416762114
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5729945264179468,
+              "peak_acceleration_mps2": 1.2667910622494896,
+              "min_position_zup_m": [
+                2.1651202464715524,
+                0.727439936318394,
+                0.4999999999999998
+              ],
+              "max_position_zup_m": [
+                5.374042235214872,
+                5.694999999999997,
+                1.4923345458428943
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.08281287719537597,
+                  "hit_time_s": 3.0240645120000003,
+                  "hit_distance_m": 0.2909645646729809,
+                  "hit_speed_mps": 1.3120192531600736,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.024856699563587995,
+                  "hit_time_s": 6.342135296,
+                  "hit_distance_m": 0.2872694849493073,
+                  "hit_speed_mps": 0.8828232948393757,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.08247882171546385,
+                  "hit_time_s": 9.645205760000001,
+                  "hit_distance_m": 0.2741562678583533,
+                  "hit_speed_mps": 1.5494230850895625,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.047866224087704516,
+                "reference_end_speed_mps": 0.13450185499617417,
+                "end_position_error_m": 0.038492321591871034,
+                "end_speed_mps": 0.0015038034597670642,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.036568208641984325,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 12.48026624
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 8.164496800879423,
+              "measured_peak_speed_mps": 1.6369718274006801,
+              "max_position_error_m": 0.13011949409263518,
+              "rmse_position_m": 0.07916373032614372,
+              "tracking_time_s": 15.483330304
+            },
+            "condition_fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b"
+          },
+          "fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b",
+          "samples": 727,
+          "measured_peak_acceleration_mps2": 1.4036495893377023,
+          "game_pids": [
+            16428
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:30:03.569248+08:00",
+          "host_wall_s": 25.831063200021163
+        }
+      ]
+    },
+    "final-3via-01__polynomial-minsnap/toppquad": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:30:03.783872+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.814499793292303,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 34516,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093009_341499",
+          "safe_landing": true,
+          "command_to_landed_s": 18.745986800058745,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093009_341499",
+            "method": "polynomial-minsnap+toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08604186307638884
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.01154415775090456
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "toppquad_model": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.48143308889120817
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5999984000016,
+              "peak_acceleration_mps2": 1.4976614700442505,
+              "min_position_zup_m": [
+                2.1651202464715524,
+                0.727439936318394,
+                0.4999999999999998
+              ],
+              "max_position_zup_m": [
+                5.374042235214872,
+                5.694999999999997,
+                1.4923345458428943
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.10251656957315308,
+                  "hit_time_s": 3.1620674560000004,
+                  "hit_distance_m": 0.2699619103200665,
+                  "hit_speed_mps": 1.5631496326167398,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.04763284894464731,
+                  "hit_time_s": 5.961127168,
+                  "hit_distance_m": 0.2868359108978743,
+                  "hit_speed_mps": 1.247667623815918,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.11827510570969273,
+                  "hit_time_s": 8.496181248000001,
+                  "hit_distance_m": 0.2800748192363986,
+                  "hit_speed_mps": 1.6444753282041793,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.10648779261497987,
+                "reference_end_speed_mps": 0.15408892875516667,
+                "end_position_error_m": 0.03851133053761949,
+                "end_speed_mps": 0.006259903179013771,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.025053238171662936,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.824230912
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 10.869934347395166,
+              "measured_peak_speed_mps": 1.812020700161329,
+              "max_position_error_m": 0.17853467496261352,
+              "rmse_position_m": 0.11069645007883039,
+              "tracking_time_s": 13.839295232000001
+            },
+            "condition_fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b"
+          },
+          "fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b",
+          "samples": 650,
+          "measured_peak_acceleration_mps2": 1.856543285603976,
+          "game_pids": [
+            11656
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:30:28.406772+08:00",
+          "host_wall_s": 24.616725000087172
+        }
+      ]
+    },
+    "final-3via-01__polynomial-minsnap/g4": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:30:28.612709+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.81449979277489,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 20016,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093034_143794",
+          "safe_landing": true,
+          "command_to_landed_s": 18.8354511000216,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093034_143794",
+            "method": "polynomial-minsnap+improved_toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08483826648443937
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.036138073541224
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4815277410671115
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5969998644760928,
+              "peak_acceleration_mps2": 1.4974254982917006,
+              "min_position_zup_m": [
+                2.1651202464715524,
+                0.727439936318394,
+                0.4999999999999998
+              ],
+              "max_position_zup_m": [
+                5.374042235214872,
+                5.694999999999995,
+                1.4923345458428943
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.1024293484973544,
+                  "hit_time_s": 2.934062592,
+                  "hit_distance_m": 0.28900443721270697,
+                  "hit_speed_mps": 1.5705180712238673,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.0476860867132606,
+                  "hit_time_s": 5.769123072,
+                  "hit_distance_m": 0.27771990965371807,
+                  "hit_speed_mps": 1.2416528746674724,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.11666658260671353,
+                  "hit_time_s": 8.283176704,
+                  "hit_distance_m": 0.29177690220167507,
+                  "hit_speed_mps": 1.6445769054182764,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.06939917278832584,
+                "reference_end_speed_mps": 0.23608877522904395,
+                "end_position_error_m": 0.038479784380780396,
+                "end_speed_mps": 0.0036298888690780564,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.026205900184468885,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.818230784
+              },
+              "max_sample_gap_s": 0.027000576000000276,
+              "peak_tilt_deg": 10.886230085305098,
+              "measured_peak_speed_mps": 1.805042819660092,
+              "max_position_error_m": 0.1788836839445202,
+              "rmse_position_m": 0.10934828548448454,
+              "tracking_time_s": 13.821294848
+            },
+            "condition_fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b"
+          },
+          "fingerprint": "56c5d5d07ff9634f1fae0e79e0562c0a01a3f570436cccad0ac405bdfc250f5b",
+          "samples": 650,
+          "measured_peak_acceleration_mps2": 1.8595973336467075,
+          "game_pids": [
+            28944
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:30:53.551544+08:00",
+          "host_wall_s": 24.928520899964496
+        }
+      ]
+    },
+    "final-3via-01__spatial-quintic-ph/baseline": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:30:53.761011+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 12.463745773968174,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 27352,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093059_311386",
+          "safe_landing": true,
+          "command_to_landed_s": 20.205190900014713,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093059_311386",
+            "method": "spatial-quintic-ph",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08604186307638884
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.012546134181320667
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.48155274521559477
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.455815870422546,
+              "peak_acceleration_mps2": 1.325535307257751,
+              "min_position_zup_m": [
+                2.182927900643239,
+                0.195852178287786,
+                0.5
+              ],
+              "max_position_zup_m": [
+                5.387959697830398,
+                5.695000000000002,
+                1.4744173060552228
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.11350004171185922,
+                  "hit_time_s": 3.087065856,
+                  "hit_distance_m": 0.2999148317648913,
+                  "hit_speed_mps": 1.5192816020213533,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.05768179879553011,
+                  "hit_time_s": 6.534139392,
+                  "hit_distance_m": 0.28675131719474584,
+                  "hit_speed_mps": 0.9488732397147162,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.06968852121594475,
+                  "hit_time_s": 9.6002048,
+                  "hit_distance_m": 0.299694324348466,
+                  "hit_speed_mps": 1.1660442545393976,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.056530386305265794,
+                "reference_end_speed_mps": 0.15335974928695104,
+                "end_position_error_m": 0.03848313491628979,
+                "end_speed_mps": 0.002537293062873162,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.025540627680880355,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 12.474266112
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 8.856189350566728,
+              "measured_peak_speed_mps": 1.5496263099193812,
+              "max_position_error_m": 0.13570721127035906,
+              "rmse_position_m": 0.08574526063859719,
+              "tracking_time_s": 15.483330304
+            },
+            "condition_fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b"
+          },
+          "fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b",
+          "samples": 726,
+          "measured_peak_acceleration_mps2": 1.5196870630777954,
+          "game_pids": [
+            25468
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:31:19.828198+08:00",
+          "host_wall_s": 26.06063669989817
+        }
+      ]
+    },
+    "final-3via-01__spatial-quintic-ph/toppquad": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:31:20.039804+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.330909570113835,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 37683,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093125_505691",
+          "safe_landing": true,
+          "command_to_landed_s": 18.179595199995674,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093125_505691",
+            "method": "spatial-quintic-ph+toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08569144736975431
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              5.122274160385132e-08
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "toppquad_model": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4815733088180423
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5973715946231217,
+              "peak_acceleration_mps2": 1.4999970000045002,
+              "min_position_zup_m": [
+                2.182927900643239,
+                0.19585217828778623,
+                0.5
+              ],
+              "max_position_zup_m": [
+                5.387959697830397,
+                5.695000000000002,
+                1.4744173060552228
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.14315926340470558,
+                  "hit_time_s": 3.3390712320000002,
+                  "hit_distance_m": 0.27453009865920974,
+                  "hit_speed_mps": 1.6738465777156153,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.16757709348230382,
+                  "hit_time_s": 6.117130496000001,
+                  "hit_distance_m": 0.28290684453771664,
+                  "hit_speed_mps": 1.4163503268097097,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.12331787009685737,
+                  "hit_time_s": 7.989170432000001,
+                  "hit_distance_m": 0.27985543091762327,
+                  "hit_speed_mps": 1.5585474363945702,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.12129546423260387,
+                "reference_end_speed_mps": 0.1775117270058415,
+                "end_position_error_m": 0.0384952960212899,
+                "end_speed_mps": 0.006251243462752114,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.014403522996673043,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.344220672
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 10.376669447551063,
+              "measured_peak_speed_mps": 1.8192809202950633,
+              "max_position_error_m": 0.2220429757004405,
+              "rmse_position_m": 0.13408550862941884,
+              "tracking_time_s": 13.356284928000001
+            },
+            "condition_fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b"
+          },
+          "fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b",
+          "samples": 626,
+          "measured_peak_acceleration_mps2": 1.839825098451476,
+          "game_pids": [
+            15732
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:31:44.050193+08:00",
+          "host_wall_s": 24.006498500006273
+        }
+      ]
+    },
+    "final-3via-01__spatial-quintic-ph/g4": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:31:44.265276+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.330909569397374,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 20036,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093150_081000",
+          "safe_landing": true,
+          "command_to_landed_s": 18.51826100004837,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093150_081000",
+            "method": "spatial-quintic-ph+improved_toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08602082263678312
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.011376229114830494
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.481470282189548
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5969957013715994,
+              "peak_acceleration_mps2": 1.4981524086445137,
+              "min_position_zup_m": [
+                2.182927900643239,
+                0.19585217828778623,
+                0.5
+              ],
+              "max_position_zup_m": [
+                5.387959697830397,
+                5.695000000000001,
+                1.4744173060552228
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.14419226670568985,
+                  "hit_time_s": 3.1110663680000004,
+                  "hit_distance_m": 0.2810775483051559,
+                  "hit_speed_mps": 1.6845415633673355,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.153438556059636,
+                  "hit_time_s": 5.898125824,
+                  "hit_distance_m": 0.2824172305674656,
+                  "hit_speed_mps": 1.3351718033591555,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.11610570689829351,
+                  "hit_time_s": 7.821166848000001,
+                  "hit_distance_m": 0.274260790893088,
+                  "hit_speed_mps": 1.5761221722851846,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.08984090683604266,
+                "reference_end_speed_mps": 0.25756522260977827,
+                "end_position_error_m": 0.03845226423240958,
+                "end_speed_mps": 0.0037504214652727967,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.014295828683845732,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.341220608
+              },
+              "max_sample_gap_s": 0.027000575999999832,
+              "peak_tilt_deg": 10.456938599290943,
+              "measured_peak_speed_mps": 1.8200556557949952,
+              "max_position_error_m": 0.2196918082136187,
+              "rmse_position_m": 0.13189204011138428,
+              "tracking_time_s": 13.347284736
+            },
+            "condition_fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b"
+          },
+          "fingerprint": "17edd5bed5f5655f30805901a6d7445a84453eefdc949a89ecc8f8cbcfe7036b",
+          "samples": 626,
+          "measured_peak_acceleration_mps2": 1.8707433919749223,
+          "game_pids": [
+            26636
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:32:08.897693+08:00",
+          "host_wall_s": 24.62793080008123
+        }
+      ]
+    },
+    "final-3via-01__quintic-bspline-minsnap/baseline": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:32:09.108467+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 12.463745773968174,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 24802,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093214_665594",
+          "safe_landing": true,
+          "command_to_landed_s": 20.245980700012296,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093214_665594",
+            "method": "quintic-bspline-minsnap",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08604186307638884
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.009683766402304173
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4815235687419772
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5841584158415831,
+              "peak_acceleration_mps2": 1.2719847587713007,
+              "min_position_zup_m": [
+                2.1624749132155676,
+                0.7221826089303558,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.37482386849953,
+                5.69500000000192,
+                1.4934390638940076
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.08377346676524312,
+                  "hit_time_s": 3.039064832,
+                  "hit_distance_m": 0.27534664332913084,
+                  "hit_speed_mps": 1.3273961513766768,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.024695303476870073,
+                  "hit_time_s": 6.3481354240000005,
+                  "hit_distance_m": 0.2981515486297411,
+                  "hit_speed_mps": 0.9042785582460653,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.08394018594337535,
+                  "hit_time_s": 9.648205824000001,
+                  "hit_distance_m": 0.2705026270997497,
+                  "hit_speed_mps": 1.5532588697589107,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.047597883913062036,
+                "reference_end_speed_mps": 0.13164050159075222,
+                "end_position_error_m": 0.03849148430096347,
+                "end_speed_mps": 0.0014656788235978043,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.036489057650065375,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 12.474266112
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 8.339325093170876,
+              "measured_peak_speed_mps": 1.648064320239379,
+              "max_position_error_m": 0.13055072192607012,
+              "rmse_position_m": 0.07981951102447021,
+              "tracking_time_s": 15.483330304
+            },
+            "condition_fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3"
+          },
+          "fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3",
+          "samples": 726,
+          "measured_peak_acceleration_mps2": 1.4328521267004874,
+          "game_pids": [
+            19536
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:32:35.029570+08:00",
+          "host_wall_s": 25.913826999953017
+        }
+      ]
+    },
+    "final-3via-01__quintic-bspline-minsnap/toppquad": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:32:35.241748+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.822928406758221,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 33098,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093240_645247",
+          "safe_landing": true,
+          "command_to_landed_s": 18.523341299965978,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093240_645247",
+            "method": "quintic-bspline-minsnap+toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08604186307638884
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.012046356685459614
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "toppquad_model": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4814289463683963
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5999984000015999,
+              "peak_acceleration_mps2": 1.4969390212862632,
+              "min_position_zup_m": [
+                2.162474913215567,
+                0.7221826089303559,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.37482386849953,
+                5.69500000000192,
+                1.4934390638940076
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.10142263063838121,
+                  "hit_time_s": 3.147067136,
+                  "hit_distance_m": 0.28769954628930605,
+                  "hit_speed_mps": 1.562816125439926,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.04801158552602217,
+                  "hit_time_s": 5.958127104000001,
+                  "hit_distance_m": 0.29558400672385066,
+                  "hit_speed_mps": 1.2647051208379188,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.11957801487625114,
+                  "hit_time_s": 8.499181312000001,
+                  "hit_distance_m": 0.2929026556985278,
+                  "hit_speed_mps": 1.6458281195895597,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.10282300486162851,
+                "reference_end_speed_mps": 0.1512528656418661,
+                "end_position_error_m": 0.03855824222132813,
+                "end_speed_mps": 0.00641512302616777,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.02663913437427968,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.830231040000001
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 10.779081990746329,
+              "measured_peak_speed_mps": 1.8119883439714926,
+              "max_position_error_m": 0.17805111536269624,
+              "rmse_position_m": 0.10970818479787875,
+              "tracking_time_s": 13.836295168000001
+            },
+            "condition_fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3"
+          },
+          "fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3",
+          "samples": 650,
+          "measured_peak_acceleration_mps2": 1.841344121413095,
+          "game_pids": [
+            17556
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:32:59.684195+08:00",
+          "host_wall_s": 24.429762599989772
+        }
+      ]
+    },
+    "final-3via-01__quintic-bspline-minsnap/g4": {
+      "status": "tracking_failed",
+      "attempts": [
+        {
+          "started": "2026-12-25T09:32:59.906157+08:00",
+          "status": "tracking_failed",
+          "reference_duration_s": 10.82292840672235,
+          "port": 41460,
+          "port_free_before": true,
+          "gc_before": 20194,
+          "runtime_closed": true,
+          "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093305_261289",
+          "safe_landing": true,
+          "command_to_landed_s": 18.64568059996236,
+          "audit": {
+            "run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093305_261289",
+            "method": "quintic-bspline-minsnap+improved_toppquad",
+            "outcome": "COMPLETED",
+            "error": null,
+            "policy": "pass",
+            "safe_landing": true,
+            "passed": false,
+            "measured_takeoff_zup_m": [
+              4.0,
+              4.0,
+              0.08602082263678312
+            ],
+            "ground_contact_zup_m": [
+              3.8500000089406967,
+              3.8500000089406967,
+              -0.0336392717435956
+            ],
+            "checks": {
+              "reference_limits": true,
+              "shared_clock": true,
+              "preparation": true,
+              "recorded_tilt": true,
+              "yaw_slew": true,
+              "telemetry_acceptance": true,
+              "metrics_match": true,
+              "source_snapshots": true,
+              "configuration": true,
+              "physics": true,
+              "recording_disabled": true,
+              "start_heading": true,
+              "baseline_selection": false,
+              "sample_magnitudes": true,
+              "geometric_commands": true,
+              "vehicle_bounds_match_frozen_conditions": true,
+              "runtime_vehicle_geometry": true,
+              "ground_launch": true
+            },
+            "measured_start_ned_m": [
+              4.0,
+              4.0,
+              -0.4813989354297519
+            ],
+            "reference": {
+              "passed": true,
+              "peak_speed_mps": 1.5970039560410256,
+              "peak_acceleration_mps2": 1.4974491267786896,
+              "min_position_zup_m": [
+                2.162474913215567,
+                0.7221826089303559,
+                0.4999999999999997
+              ],
+              "max_position_zup_m": [
+                5.37482386849953,
+                5.69500000000192,
+                1.4934390638940076
+              ],
+              "inside_field": true,
+              "terminal_reference_at_rest": true
+            },
+            "metrics": {
+              "control_error_gates_passed": true,
+              "acceptance_checks": {
+                "waypoints": true,
+                "terminal_hold": true,
+                "tilt": true,
+                "spatial_bounds": true,
+                "sample_clock": true
+              },
+              "waypoint_results": [
+                {
+                  "index": 0,
+                  "point": [
+                    5.37,
+                    1.588,
+                    1.365
+                  ],
+                  "minimum_distance_m": 0.1008708155221984,
+                  "hit_time_s": 2.949062912,
+                  "hit_distance_m": 0.26622728502632365,
+                  "hit_speed_mps": 1.5559043429301544,
+                  "passed": true
+                },
+                {
+                  "index": 1,
+                  "point": [
+                    2.2,
+                    1.116,
+                    0.976
+                  ],
+                  "minimum_distance_m": 0.04842091398863834,
+                  "hit_time_s": 5.772123136,
+                  "hit_distance_m": 0.2751883449831564,
+                  "hit_speed_mps": 1.2426076060865343,
+                  "passed": true
+                },
+                {
+                  "index": 2,
+                  "point": [
+                    3.271,
+                    3.401,
+                    1.051
+                  ],
+                  "minimum_distance_m": 0.11993683582234209,
+                  "hit_time_s": 8.295176960000001,
+                  "hit_distance_m": 0.28607362293773125,
+                  "hit_speed_mps": 1.643572023698498,
+                  "passed": true
+                }
+              ],
+              "terminal_hold": {
+                "reference_end_position_error_m": 0.06583024828373629,
+                "reference_end_speed_mps": 0.2354678129182228,
+                "end_position_error_m": 0.03846970258547941,
+                "end_speed_mps": 0.0031738794971636047,
+                "continuous_s": 0.0,
+                "minimum_distance_m": 0.026974270019445273,
+                "reference_end_passed": true,
+                "end_passed": true,
+                "first_failed_time_s": null,
+                "passed": true,
+                "sample_time_s": 10.842231296000001
+              },
+              "max_sample_gap_s": 0.02400051200000064,
+              "peak_tilt_deg": 10.8674463707018,
+              "measured_peak_speed_mps": 1.8049282532101238,
+              "max_position_error_m": 0.1794109783941284,
+              "rmse_position_m": 0.10931091105791658,
+              "tracking_time_s": 13.86029568
+            },
+            "condition_fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3"
+          },
+          "fingerprint": "54d2a89198e31ec8abb65f376c52df64ad6d1ea7e2cf80b1635d3a4bf4d0e0b3",
+          "samples": 649,
+          "measured_peak_acceleration_mps2": 1.8563010944595755,
+          "game_pids": [
+            24420
+          ],
+          "issued": true,
+          "released_before_start": [],
+          "remaining_owned": [],
+          "port_free_after": true,
+          "finished": "2026-12-25T09:33:24.586092+08:00",
+          "host_wall_s": 24.67111459991429
+        }
+      ]
+    }
+  },
+  "finished": "2026-12-25T09:33:24.592085+08:00"
+}

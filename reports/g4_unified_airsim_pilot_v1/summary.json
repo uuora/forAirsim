@@ -1,0 +1,46 @@
+{
+  "design_sha256": "0226e45287cf99d4cda4c131b2066099ab92a08d76cfed28e106de2934450232",
+  "requested": 12,
+  "counts": {
+    "passed": 12
+  },
+  "finished": true,
+  "comparisons": [
+    {
+      "route": "final-3via-01",
+      "method": "五次 B 样条",
+      "reused": false,
+      "settling_saved_s": 0.47101004799999835,
+      "p95_saved_m": 0.0103537249638401,
+      "original_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092852_757078",
+      "improved_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_092917_920779"
+    },
+    {
+      "route": "final-3via-01",
+      "method": "MinSnap（七次多项式）",
+      "reused": false,
+      "settling_saved_s": 0.21900467199999873,
+      "p95_saved_m": 0.0084167497283206,
+      "original_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093009_341499",
+      "improved_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093034_143794"
+    },
+    {
+      "route": "final-3via-01",
+      "method": "三维 C² 五次 PH 样条",
+      "reused": false,
+      "settling_saved_s": 0.18000383999999947,
+      "p95_saved_m": 0.01858890521883816,
+      "original_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093125_505691",
+      "improved_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093150_081000"
+    },
+    {
+      "route": "final-3via-01",
+      "method": "五次 B 样条 MinSnap",
+      "reused": false,
+      "settling_saved_s": 0.19800422399999995,
+      "p95_saved_m": 0.005350933126401003,
+      "original_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093240_645247",
+      "improved_run": "D:\\foraisimTOPPQuad\\logs\\dual_target_airsim_20261225_093305_261289"
+    }
+  ]
+}

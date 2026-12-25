@@ -1,0 +1,8 @@
+category,count,denominator,meaning
+logical_requests,360,360,30 routes x 12 arms
+passed_logical_items,331,360,accepted or reused and independently audited
+parent_rejected_items,12,360,one common PH geometry preflight rejection replicated across 12 arms
+field_rejected_items,17,360,two route-level field preflight rejections propagated to eligible arms
+distinct_flights,271,360,AirSim logs after exact trajectory reuse
+reused_log_assignments,75,360,logical items mapped to an already executed identical trajectory
+runtime_failed_attempts,0,271,attempt table status other than passed

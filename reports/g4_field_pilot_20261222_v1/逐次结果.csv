@@ -1,0 +1,7 @@
+﻿航线,组别,回执,状态,计划时长_s,预测最小边界余量_m,最紧边界,回退来源,样本数,正交误差P95_m,确认停稳_s,最大采样间隔_s,峰值加速度_mps2,条件指纹,采样CSV_SHA256,原始日志,失败说明
+fresh-3via-01,g2,campaign.json,passed,10.499626089038442,0.4794096344081664,z_min,,634,0.19220498925766455,10.611226368,0.02400051200000064,2.062676514609701,80dc520289752a2da4b28f5c48eeb384a7d71a6a810426907152fe44203c14c5,96fb3b3b7dee818a19a3ff550875b054fefe73e2fdc4419237dac69db46413f8,logs\dual_target_airsim_20261222_173915_584266,
+fresh-3via-01,balanced,campaign.json,runtime_failed,10.499626089038443,0.482,z_min,,,,,,,,,,正在启动后台 AirSim；连接后可点击“查看 UE4 场景”。
+fresh-5via-03,g2,campaign.json,field_rejected,14.79301475188266,-0.05547326530895624,x_max,,,,,,,,,,
+fresh-5via-03,balanced,campaign.json,field_rejected,14.79301475188266,-0.05547326530895624,x_max,g2,,,,,,,,,
+fresh-3via-01,balanced,retry.json,runtime_failed,10.499626089038443,0.482,z_min,,,,,,,,,,独立试验端口已被占用，未连接已有模拟器。
+fresh-3via-01,balanced,retry_after_port_release.json,passed,10.499626089038443,0.482,z_min,,635,0.16264312592533584,10.413222144,0.02400051200000064,2.1064299659697516,80dc520289752a2da4b28f5c48eeb384a7d71a6a810426907152fe44203c14c5,401b8ab0f3383ca276a2c3735c235f200f534b7c87a7661261e1d55362e7ca58,logs\dual_target_airsim_20261222_174315_365579,

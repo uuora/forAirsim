@@ -1,0 +1,9 @@
+metric,value,unit,n,source
+accuracy_g2_to_ab_equal_p95_gain,16.736965830175066,%,27,summary.json comparisons.g2-ab.equal
+accuracy_g2_to_ab_equal_confirm_gain,1.5340613624544974,%,27,summary.json comparisons.g2-ab.equal
+settling_g2_to_pace_quality_saved,408.0087040000002,ms,11,summary.json comparisons.g2-pace.quality
+settling_g2_to_pace_quality_confirm_gain,3.455284552845528,%,11,summary.json comparisons.g2-pace.quality
+planning_wall_median_ready_route,71.56293690006714,s,29,design.json route planning_wall_s
+planning_wall_min_ready_route,57.53534479998052,s,29,design.json route planning_wall_s
+planning_wall_max_ready_route,77.81064209993929,s,29,design.json route planning_wall_s
+parent_geometry_planning_median_ready_route,42.750170000013895,s,29,design.json route parent_wall_s

@@ -1,0 +1,158 @@
+{
+  "scope": "Matched development acceptance. One run per new trajectory.",
+  "design_sha256": "2feb6fd2235d5a88fe79091903cee34c7b5eb49b14b02fbb8cb507629d0ddcfc",
+  "campaign_sha256": "dbacfde142c2ec65749523b3a2ee0ede74475c0d366153ab704582766ae2b56d",
+  "requested_routes": 9,
+  "rejected": {
+    "fresh-3via-02": "PH geometry rejected by SmallField"
+  },
+  "counts": {
+    "g2": {
+      "passed": 8,
+      "parent_rejected": 1
+    },
+    "ab": {
+      "passed": 7,
+      "parent_rejected": 1,
+      "tracking_failed": 1
+    },
+    "abc": {
+      "passed": 7,
+      "parent_rejected": 1,
+      "tracking_failed": 1
+    },
+    "pace": {
+      "passed": 8,
+      "parent_rejected": 1
+    }
+  },
+  "new_requests": 15,
+  "new_attempts": 15,
+  "new_logs": 15,
+  "new_statuses": {
+    "passed": 14,
+    "tracking_failed": 1
+  },
+  "unique_logs": 23,
+  "median_incremental_planning_wall_s": 64.861396149965,
+  "comparisons": {
+    "g2-ab": {
+      "all": {
+        "n": 7,
+        "p95_gain_pct": 17.040749492333408,
+        "confirm_gain_pct": 1.576747720364735,
+        "saved_ms": 174.0037120000011,
+        "post_launch_saved_ms": -186.0039679999985
+      },
+      "equal": {
+        "n": 7,
+        "p95_gain_pct": 17.040749492333408,
+        "confirm_gain_pct": 1.576747720364735,
+        "saved_ms": 174.0037120000011,
+        "post_launch_saved_ms": -186.0039679999985
+      },
+      "quality": {
+        "n": 5,
+        "p95_gain_pct": 17.040749492333408,
+        "confirm_gain_pct": 1.576747720364735,
+        "saved_ms": 198.00422399999997,
+        "post_launch_saved_ms": -186.0039679999985
+      },
+      "changed": {
+        "n": 7,
+        "p95_gain_pct": 17.040749492333408,
+        "confirm_gain_pct": 1.576747720364735,
+        "saved_ms": 174.0037120000011,
+        "post_launch_saved_ms": -186.0039679999985
+      },
+      "quality_changed": {
+        "n": 5,
+        "p95_gain_pct": 17.040749492333408,
+        "confirm_gain_pct": 1.576747720364735,
+        "saved_ms": 198.00422399999997,
+        "post_launch_saved_ms": -186.0039679999985
+      },
+      "fallback_count": 0,
+      "reused": 0
+    },
+    "g2-pace": {
+      "all": {
+        "n": 8,
+        "p95_gain_pct": 1.0208715039359606,
+        "confirm_gain_pct": 2.9742235147469986,
+        "saved_ms": 439.5093760000002,
+        "post_launch_saved_ms": 27.00057600000061
+      },
+      "equal": {
+        "n": 1,
+        "p95_gain_pct": 0.0,
+        "confirm_gain_pct": 0.0,
+        "saved_ms": 0.0,
+        "post_launch_saved_ms": 0.0
+      },
+      "quality": {
+        "n": 5,
+        "p95_gain_pct": -0.07556212585773103,
+        "confirm_gain_pct": 2.944528875379937,
+        "saved_ms": 414.0088320000004,
+        "post_launch_saved_ms": 27.00057600000072
+      },
+      "changed": {
+        "n": 7,
+        "p95_gain_pct": 2.041743007871921,
+        "confirm_gain_pct": 3.0039181541140603,
+        "saved_ms": 465.00991999999997,
+        "post_launch_saved_ms": 27.00057600000072
+      },
+      "quality_changed": {
+        "n": 5,
+        "p95_gain_pct": -0.07556212585773103,
+        "confirm_gain_pct": 2.944528875379937,
+        "saved_ms": 414.0088320000004,
+        "post_launch_saved_ms": 27.00057600000072
+      },
+      "fallback_count": 3,
+      "reused": 1
+    },
+    "ab-abc": {
+      "all": {
+        "n": 7,
+        "p95_gain_pct": 0.0,
+        "confirm_gain_pct": 0.0,
+        "saved_ms": 0.0,
+        "post_launch_saved_ms": -2.220446049250313e-13,
+        "peak_jump_delta_rad_s": 0.0
+      },
+      "equal": {
+        "n": 7,
+        "p95_gain_pct": 0.0,
+        "confirm_gain_pct": 0.0,
+        "saved_ms": 0.0,
+        "post_launch_saved_ms": -2.220446049250313e-13,
+        "peak_jump_delta_rad_s": 0.0
+      },
+      "quality": {
+        "n": 6,
+        "p95_gain_pct": 0.0,
+        "confirm_gain_pct": 0.0,
+        "saved_ms": 0.0,
+        "post_launch_saved_ms": -4.440892098500626e-13,
+        "peak_jump_delta_rad_s": 0.0
+      },
+      "changed": {
+        "n": 0
+      },
+      "quality_changed": {
+        "n": 0
+      },
+      "fallback_count": 7,
+      "reused": 7
+    }
+  },
+  "gates": {
+    "accuracy": true,
+    "time": false,
+    "success": false
+  },
+  "passed": false
+}
