@@ -169,7 +169,19 @@ class Panel(QMainWindow):
     def apply_selection(self):
         self.clear_replay()
         name = self.route_choice.currentData()
-        route = self.route_presets[name]
+        route = self.route_presets.get(name)
+        if route is None:
+            self.start.setText("等待生成随机场景")
+            self.points.setText("等待生成随机场景")
+            self.points_label.setText("航点 → 终点")
+            self.base_plan = None
+            self.plan_error = "当前没有加载实验场景，请先生成新的随机点集。"
+            self.feedback = self.plan_error
+            self.start_button.setEnabled(False)
+            self.solve_button.setEnabled(False)
+            self.runtime.configure(self.cfg)
+            self.status.setText(self.plan_error)
+            return
         self.start.setText(json.dumps(route["start"]))
         points = json.dumps(route["waypoints"])
         self.points.setText(points)

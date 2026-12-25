@@ -13,9 +13,7 @@
 | 三维 C² 五次 PH 样条 | 由 C¹ 二次四元数 B 样条构造 PH 速度，再积分得到五次位置曲线 |
 | 五次 B 样条 MinSnap | 共用五次 B 样条节点与插值条件，优化控制点以最小化全程积分平方 snap |
 
-面板默认列出 30 条随机航线，分别包含 3、4、5 个中间航点。[30 条航线的坐标](configs/small_field_routes.json)
-
-三组早期实验使用 NumPy PCG64 种子 `20261211`，在 X/Y ∈ [1, 7] m、Z ∈ [0.5, 2] m 内均匀采样四点并保留到毫米。冻结坐标来自第 2、3、5 次抽样，点间距均至少 1 m。当前四种基线在这三组坐标上均通过场内预检。[早期实验坐标](configs/baseline_experiments.json)
+当前工作区不预置随机航线。旧的 30 条随机航线和早期点集已归档，等待重新生成新的实验场景。实验面板保留算法、实验参数和地图设置，新的场景写入 `configs/small_field_routes.json` 或 `configs/baseline_experiments.json` 后即可使用。
 
 每组四种参考共用同一套航点时刻，起终点参考速度与加速度均为零。先由航段距离和参考限幅确定相对时长，再根据四条曲线的连续时间速度和加速度峰值统一调整时长。
 
@@ -51,7 +49,7 @@ git -C .runtime/toppquad_upstream checkout --detach 3db181cb0c76baaa1669f859f16a
 
 在「本项目飞行记录」中选择记录即可回放或打开数据目录。使用「显示 UE 场景」查看仿真地图。
 
-下载仓库后可在浏览器打开 30 条航线的离线结果页，查看逐条配对、跟踪时间和三维回放。该批次使用取消相邻节点推力差上限后的 TOPPQuad，在启用起步航向对准前完成。[30 条航线结果页](outputs/small_field_30_routes_no_thrust_step_20261214/index.html)
+历史 30 条航线结果仍保存在归档报告中，用于复核旧实验，不会自动进入新的实验批次。
 
 每次飞行的 `vehicle_geometry.json` 保存尺寸、碰撞资产哈希和 UE 读回的机体根组件。飞行动力采用 SimpleFlight / GenericQuadX 的 1 kg、推重比 2.5 配置。原始遥测和落地回执在 `logs/`，冻结规划与批次审计在 `reports/`。
 
