@@ -198,6 +198,7 @@ def execute(folder, batch, routes, model, book, pilot_only):
                     ref = (plan_reference(geometry["plans"][method], arm, model, response)
                            if "plans" in geometry else dict(status="geometry_failed", error=geometry["error"]))
                     batch.write(plan_path, ref)
+                    ref = batch.read(plan_path)
                 row = dict(status=ref["status"], route=name, method=method, arm=arm,
                            started=batch.now(), plan_file=str(plan_path), plan_sha256=batch.digest(plan_path),
                            geometry_s=geometry["geometry_s"], retiming_s=ref.get("retiming_s"),
@@ -328,7 +329,7 @@ def verify_completed(folder, batch, book):
             if repr(error) != row.get("audit_error"):
                 raise
             audit = {}
-        if audit and json.loads(json.dumps(audit)) != row.get("audit"):
+        if audit and json.loads(json.dumps(audit)) != json.loads(json.dumps(row.get("audit"))):
             raise ValueError(f"Flight audit differs: {key}")
         if row.get("measured") and measure(run, ref, row) != row["measured"]:
             raise ValueError(f"Settling audit differs: {key}")
