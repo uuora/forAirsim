@@ -12,18 +12,22 @@ import numpy as np
 from dual_target_control.route_curve import decode_route
 from dual_target_control.small_field import reference_checks
 from trajectory_research.g4_ablation import safe
+from trajectory_research.g4_braking import APPROACH_M, approach_peak
 from trajectory_research.g4_guarded_planning import FieldConstrainedPlanning
 from trajectory_research.g4_joint import Retiming, from_plan, stretch
 from trajectory_research.g4_junctions import junctions
+from trajectory_research.g4_locked import remaining_arc
 from trajectory_research.g4_refined import subdivide
 from trajectory_research.g4_terminal_gradient import terminal_gradient
 from trajectory_research.refined_plan import RotorScreenError, refined_witness
 from trajectory_research.settling import predict_settling
-from trajectory_research.time_sensitivity import _event_time, verify_export
+from trajectory_research.time_sensitivity import _event_time, export_clock, verify_export
 from trajectory_research.toppquad import retime_plan as original_retime_plan
 
 
 DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "reports/g4_response_12x12x5"
+CLEAN_PARAMETERS = dict(initial_margin=.98, trust=.12, error_weight=.25,
+                        braking_distance_m=APPROACH_M, braking_weight=.5)
 
 
 class NoJointSolution(ValueError):
@@ -193,24 +197,49 @@ def clean_retime_plan(base_plan, model, *, response=None):
     original = original_retime_plan(base_plan, model)
     planner = _JointPlanning(dict(base=base_plan, dynamics_model=model), response)
     coarse = Retiming(base_plan, original, response)
-    clock = coarse.solve("a", "a", coarse.start, margin=.98)
+    clock = coarse.solve("a", "a", coarse.start, margin=CLEAN_PARAMETERS["initial_margin"])
     if clock is None:
-        raise NoJointSolution([dict(label="clean_initial", rejected="No feasible initial clock")])
+        raise NoJointSolution(coarse.log)
     seed = subdivide(clock, planner.solver.phase)
+    planner.log.extend(coarse.log)
+    gradient = dict(label="abc_gradient", terminal_source="settling_event")
+    planner.log.append(gradient)
     try:
         settling = terminal_gradient(planner.forecast, planner.path, seed)
         primary = _direction(settling)
-    except ValueError:
+        if np.linalg.norm(primary) < 1e-8:
+            raise ValueError("Zero terminal sensitivity")
+        gradient.update(active=settling["active"], crossing_s=settling["crossing_s"])
+    except ValueError as exc:
+        gradient.update(terminal_source="reference_duration", terminal_reason=str(exc))
         primary = np.ones_like(seed.intervals)
+    # An equal-time exchange across the last approach speed peak advances or
+    # delays the local braking transition. Price it with the same C adjoint.
+    before = approach_peak(decode_route(export_clock(base_plan, planner.path, seed, "braking_seed")))
+    left = remaining_arc(planner.path, seed)
+    waypoint = base_plan["waypoint_times"][-2]["arrival_time_s"]
+    tail = (left[:-1] <= APPROACH_M) & (seed.phase[:-1] >= waypoint)
+    if before is not None and gradient["terminal_source"] == "settling_event":
+        split = seed.spline()(before["time_s"])
+        early = tail & (seed.phase[1:] <= split)
+        late = tail & (seed.phase[1:] > split)
+        if early.any() and late.any():
+            exchange = early / early.sum() - late / late.sum()
+            price = float(primary @ exchange)
+            primary += CLEAN_PARAMETERS["braking_weight"] * price * exchange / (exchange @ exchange)
+            gradient.update(braking_exchange_price=price, braking_split_phase=float(split))
+    gradient["braking_before"] = before
     try:
         secondary = _direction(planner.forecast.gradient(planner.path, seed))
         secondary -= primary * (np.dot(primary, secondary) / np.dot(primary, primary))
-    except ValueError:
+    except ValueError as exc:
+        gradient["error_gradient_reason"] = str(exc)
         secondary = np.zeros_like(primary)
-    weights = primary + .25 * secondary / max(1., float(np.max(np.abs(secondary))))
-    candidate = planner.trial("g4_clean", seed, weights=weights, trust=.12)
+    weights = primary + CLEAN_PARAMETERS["error_weight"] * secondary / max(1., float(np.max(np.abs(secondary))))
+    candidate = planner.trial("g4_clean", seed, weights=weights, trust=CLEAN_PARAMETERS["trust"])
     if candidate is None or not _passes_preflight(candidate):
         raise NoJointSolution(planner.log)
+    gradient["braking_after"] = approach_peak(decode_route(candidate["plan"]))
     return dict(candidate["plan"], improved_toppquad=dict(
         status="executable_joint_solution", selected_clock="g4_clean",
         baseline=planner.reforecast(dict(
@@ -219,7 +248,7 @@ def clean_retime_plan(base_plan, model, *, response=None):
             predicted=predict_settling(response, decode_route(original), verify=True)))['predicted'],
         predicted=candidate["predicted"], reference_s=candidate["duration_s"],
         field=candidate["field"], planning_wall_s=perf_counter()-start,
-        search=[planner.log[-1]]))
+        parameters=CLEAN_PARAMETERS, search=planner.log))
 
 
 def _improve_reference(base_plan, original, model, response, start):
