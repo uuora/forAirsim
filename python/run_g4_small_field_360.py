@@ -282,7 +282,8 @@ def report(folder, batch, routes, book):
             statuses = Counter(r["status"] for r in group_rows if r["arm"] == arm)
             for key in ("passed", "planning_failed", "geometry_failed", "preflight_failed", "boundary_failed",
                         "startup_failed", "tracking_failed", "runtime_failed", "settling_failed", "pending",
-                        "takeoff_or_preparation_failed", "sample_timing_failed", "needs_reconciliation"):
+                        "takeoff_or_preparation_failed", "sample_timing_failed", "needs_reconciliation",
+                        "landing_confirmation_failed"):
                 summary[f"{arm}_{key}"] = statuses[key]
         for arm in ARMS[:2]:
             valid = [p for p in group_pairs if p["control"] == arm and p["valid"]]
@@ -321,7 +322,16 @@ def verify_completed(folder, batch, book):
         if run in logs:
             raise ValueError(f"Reused raw log: {key}")
         logs.add(run)
-        completed_trial(row)
+        if row["status"] == "landing_confirmation_failed":
+            recovery = row["recovery"]
+            receipt = Path(recovery["receipt"])
+            if (batch.digest(receipt) != recovery["sha256"]
+                    or batch.read(receipt)["run"] != str(run) or row["safe_landing"]
+                    or not batch.read(receipt)["port_free"] or not batch.read(receipt)["processes_gone"]
+                    or row["audit"]["outcome"] != "FAILED" or row["audit"]["passed"]):
+                raise ValueError(f"Invalid failed-landing recovery receipt: {key}")
+        else:
+            completed_trial(row)
         ref = batch.read(path)
         try:
             audit = audit_trial(run)
