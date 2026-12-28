@@ -23,7 +23,7 @@ from trajectory_research.time_sensitivity import _event_time, verify_export
 from trajectory_research.toppquad import retime_plan as original_retime_plan
 
 
-DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "reports/g4_b_20261217"
+DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "reports/g4_response_12x12x5"
 
 
 class NoJointSolution(ValueError):
