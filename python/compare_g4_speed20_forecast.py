@@ -24,7 +24,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compare(folder):
+def compare(folder, historical19=False):
     design, book = [read(folder / name) for name in ("design.json", "campaign.json")]
     if digest(folder / "design.json") != book["design_sha256"]:
         raise ValueError("Design hash mismatch")
@@ -33,11 +33,13 @@ def compare(folder):
     if digest(response_path) != design["sources"][rel]:
         raise ValueError("Response file hash mismatch")
     model = read(response_path)
-    if not valid_speed_policy(model["rules"]):
+    if historical19 and "measured_speed_limit_mps" in model["rules"]:
+        raise ValueError("Historical mode requires the pre-protocol 20 response")
+    if not historical19 and not valid_speed_policy(model["rules"]):
         raise ValueError("Expected protocol 20")
     response = ClosedLoop(model["parameters"], model["training"]["gains"], model["rules"])
     forecasts = {n*3: AttitudeForecast(response, design["dynamics"], AttitudeSettings(dt=.003*n, substeps=n))
-                 for n in (6, 7, 8)}
+                 for n in ((7,) if historical19 else (6, 7, 8))}
     rows = []
     for key, row in book["results"].items():
         if not row.get("run") or row["status"] in ("running", "needs_reconciliation"):
@@ -61,11 +63,16 @@ def compare(folder):
         peak = float(np.linalg.norm(velocity, axis=1).max())
         result = dict(key=key, arm=row["arm"], status=row["status"], trace_sha256=digest(trace_path),
                       reference_sha256=row["plan_sha256"], measured_peak_mps=peak,
-                      forecast_saved_mps=ref["forecast_peak_speed_mps"])
-        for ms, model in forecasts.items():
-            _, state, _ = model.predict(curve, return_states=True)
-            predicted = forecast_speed(state, curve.spec["small_field"])
-            if ms == 21 and abs(predicted - ref["forecast_peak_speed_mps"]) > 1e-9:
+                      forecast_saved_mps=ref.get("forecast_peak_speed_mps"))
+        for ms, forecast in forecasts.items():
+            events, state, _ = forecast.predict(curve, return_states=True)
+            if historical19:
+                if events != ref["predicted"]:
+                    raise ValueError(f"Archived model mismatch {key}")
+                predicted = float(np.linalg.norm(state[:, 3:6], axis=1).max())
+            else:
+                predicted = forecast_speed(state, curve.spec["small_field"])
+            if not historical19 and ms == 21 and abs(predicted - ref["forecast_peak_speed_mps"]) > 1e-9:
                 raise ValueError(f"Nominal forecast mismatch {key}")
             result[f"predicted_{ms}ms_mps"] = predicted
             result[f"measured_minus_{ms}ms_mps"] = peak - predicted
@@ -81,6 +88,8 @@ def summarize(rows):
             continue
         reports = results[arm] = dict(n=len(used), max_measured_mps=max(r["measured_peak_mps"] for r in used))
         for dt in (18, 21, 24):
+            if f"measured_minus_{dt}ms_mps" not in used[0]:
+                continue
             values = [r[f"measured_minus_{dt}ms_mps"] for r in used]
             reports[str(dt)] = dict(median=median(values), minimum=min(values), maximum=max(values))
     return results
@@ -90,8 +99,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--historical19", action="store_true", help="Audit the archived 21 ms model only")
     args = parser.parse_args()
-    rows = compare(args.folder.resolve())
+    rows = compare(args.folder.resolve(), args.historical19)
     if not rows:
         raise ValueError("No completed traces")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -99,7 +109,8 @@ def main():
         writer = csv.DictWriter(file, list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    report = dict(source=str(args.folder.resolve()), trace_count=len(rows),
+    report = dict(source=str(args.folder.resolve()), trace_count=len(rows), historical19=args.historical19,
+                  maximum_underestimate_all_mps=max(r["measured_minus_21ms_mps"] for r in rows),
                   scope="Measured minus predicted tracking + observation peak speed (m/s). "
                         "All traces retained. Summaries use completed passes only.",
                   by_arm=summarize(rows))

@@ -21,6 +21,7 @@ from trajectory_research.g4_refined import subdivide
 from trajectory_research.g4_terminal_gradient import terminal_gradient
 from trajectory_research.refined_plan import RotorScreenError, refined_witness
 from trajectory_research.settling import OBSERVATION, predict_settling
+from trajectory_research.speed_reserve import apply_speed_reserve
 from trajectory_research.time_sensitivity import _event_time, export_clock, verify_export
 from trajectory_research.toppquad import retime_plan as original_retime_plan
 
@@ -148,7 +149,9 @@ class _JointPlanning(FieldConstrainedPlanning):
         if "forecast_peak_speed_mps" in ref:
             self.log[-1].update(forecast_peak_speed_mps=ref["forecast_peak_speed_mps"],
                                 forecast_speed_passed=ref["forecast_speed_passed"])
-        if not _passes_preflight(ref):
+        # For the clean entry the common reserve check can still stretch the
+        # candidate. Its final speed must pass the full preflight below.
+        if not getattr(self, "common_speed_reserve", False) and not _passes_preflight(ref):
             raise ValueError("Exported candidate did not pass reference, field or tracking checks")
         return ref
 
@@ -312,8 +315,25 @@ def clean_retime_plan(base_plan, model, *, response=None):
         gradient["error_gradient_reason"] = str(exc)
         secondary = np.zeros_like(primary)
     weights = primary + brake + CLEAN_PARAMETERS["error_weight"] * secondary
+    planner.common_speed_reserve = True
     candidate = planner.trial("g4_clean", seed, weights=weights, trust=CLEAN_PARAMETERS["trust"])
-    if candidate is None or not _passes_preflight(candidate):
+    if candidate is None:
+        raise NoJointSolution(planner.log)
+    unscaled = from_plan(candidate["plan"])
+
+    def rescale(scale):
+        nonlocal candidate
+        clock = stretch(unscaled, unscaled.intervals.sum()*scale)
+        candidate = planner._export_candidate(clock)
+        return candidate["plan"]
+
+    guarded = apply_speed_reserve(candidate["plan"], response, model, rescale,
+                                  nominal=candidate["forecast_peak_speed_mps"])
+    candidate["plan"] = guarded
+    planner.log[-1].update(speed_reserve_scale=guarded["speed_reserve"]["scale"],
+                           duration_s=candidate["duration_s"], predicted=candidate["predicted"])
+    if not _passes_preflight(candidate):
+        planner.log[-1]["rejected"] = "Exported candidate failed reference, field or tracking checks"
         raise NoJointSolution(planner.log)
     gradient["braking_after"] = approach_peak(decode_route(candidate["plan"]))
     if "local_confirm_s" in gradient:

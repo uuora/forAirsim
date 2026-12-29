@@ -28,6 +28,8 @@ from trajectory_research.g4_attitude import AttitudeForecast
 from trajectory_research.g4_field_guard import clearances
 from trajectory_research.g4_guarded_planning import forecast_speed
 from trajectory_research.settling import OBSERVATION
+from trajectory_research.speed_reserve import (INTERVALS_MS, RESERVE_MPS, TARGET_MPS,
+                                               SpeedPreflightError, apply_speed_reserve, export_scaled)
 from trajectory_research.toppquad import NODE_COUNT, UPSTREAM, author_solver, retime_plan
 from verify_g4_c import measure
 
@@ -87,7 +89,8 @@ def register(folder, batch, routes, model):
     spec = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 sources={str(p.relative_to(ROOT)): batch.digest(p) for p in sorted(set(sources))},
                 routes=routes, methods=list(METHODS), arms=list(ARMS), requested=360,
-                protocol=20, motion_file="phase_motion.json",
+                protocol=20, motion_file="phase_motion.json", speed_reserve_mps=RESERVE_MPS,
+                forecast_intervals_ms=list(INTERVALS_MS),
                 parameters=CLEAN_PARAMETERS, dynamics=model, observation=OBSERVATION,
                 settings=config["airsim"]["settings"], editor=str(editor),
                 solver=dict(upstream=UPSTREAM, author_sha256=author_hash,
@@ -119,13 +122,20 @@ def plan_reference(base, arm, model, response):
             plan = retime_plan(base, model)
         else:
             plan = clean_retime_plan(base, model, response=response)
+        if arm != "g4":
+            unscaled = plan
+            plan = apply_speed_reserve(plan, response, model, lambda scale: export_scaled(unscaled, base, scale))
+    except SpeedPreflightError as error:
+        return dict(status="preflight_failed", error=str(error), speed_history=error.history,
+                    retiming_s=perf_counter()-start)
     except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
         search = getattr(error, "search_log", [])
         failed_screen = any(s.get("forecast_speed_passed") is False for s in search)
         return dict(status="preflight_failed" if failed_screen else "planning_failed",
                     error=str(error), search=search,
                     retiming_s=perf_counter() - start)
-    retiming = perf_counter() - start if arm != "baseline" else 0.
+    guard = plan["speed_reserve"]
+    retiming = max(0., perf_counter() - start - guard["wall_s"]) if arm != "baseline" else 0.
     start = perf_counter()
     if plan["route"] != base["route"] or plan["baseline"] != base["baseline"]:
         raise RuntimeError("The retimer changed its registered path or flight conditions")
@@ -139,17 +149,18 @@ def plan_reference(base, arm, model, response):
         position = state[:, :3] * [1., 1., -1.]
         faces = clearances(position.min(axis=0), position.max(axis=0), rules["bounds_zup_m"])
     except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
-        return dict(status="preflight_failed", error=str(error), plan=plan,
+        return dict(status="preflight_failed", error=str(error), plan=plan, speed_reserve=guard,
                     retiming_s=retiming, preflight_s=perf_counter() - start)
     reasons = []
     if not checks["passed"]:
         reasons.append("continuous reference checks")
     if min(faces) < 0.:
         reasons.append("predicted field boundary")
-    if forecast_peak > rules["measured_speed_limit_mps"]:
+    if (forecast_peak > TARGET_MPS or guard["worst_mps"] > TARGET_MPS
+            or abs(forecast_peak - guard["history"][-1]["peaks_mps"]["21"]) > 1e-9):
         reasons.append("predicted three-dimensional speed")
     return dict(status="preflight_failed" if reasons else "ready", error=", ".join(reasons) or None,
-                duration_s=curve.duration_s, plan=plan, retiming_s=retiming,
+                duration_s=curve.duration_s, plan=plan, retiming_s=retiming, speed_reserve=guard,
                 preflight_s=perf_counter() - start, checks=checks, predicted=predicted,
                 forecast_clearance_m=min(faces), forecast_peak_speed_mps=forecast_peak)
 
@@ -239,10 +250,12 @@ def execute(folder, batch, routes, model, book, pilot_only):
                            geometry_sha256=geometry_digest,
                            started=batch.now(), plan_file=str(plan_path), plan_sha256=batch.digest(plan_path),
                            geometry_s=geometry["geometry_s"], retiming_s=ref.get("retiming_s"),
+                           speed_reserve_s=ref.get("speed_reserve", {}).get("wall_s"),
+                           speed_reserve_scale=ref.get("speed_reserve", {}).get("scale"),
                            preflight_s=ref.get("preflight_s"), reference_duration_s=ref.get("duration_s"),
                            error=ref.get("error"))
                 if row["retiming_s"] is not None:
-                    row["planning_s"] = row["geometry_s"] + row["retiming_s"]
+                    row["planning_s"] = row["geometry_s"] + row["retiming_s"] + (row["speed_reserve_s"] or 0.)
                 if ref["status"] == "ready":
                     if (folder / "stop.request").exists():
                         return
@@ -291,7 +304,8 @@ def report(folder, batch, routes, book):
                                          via_count=len(route["waypoints"]),
                                          points=[*route["waypoints"], route["goal"]],
                                          status=row.get("status", "pending"))
-                for key in ("geometry_s", "retiming_s", "planning_s", "preflight_s", "reference_duration_s",
+                for key in ("geometry_s", "retiming_s", "speed_reserve_s", "speed_reserve_scale",
+                            "planning_s", "preflight_s", "reference_duration_s",
                             "command_to_landed_s", "fingerprint", "run", "error", "runtime_error"):
                     item[key] = row.get(key)
                 for key in ("original_check_s", "confirm_s", "rmse_m", "p95_m", "peak_m",

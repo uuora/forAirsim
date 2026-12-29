@@ -132,6 +132,7 @@ def solve(curve, model):
                    ipopt_wall_s=seconds, solve_wall_s=perf_counter() - started, attempts=attempts)
     if solved:
         receipt.update(anchors=phases.tolist(), h=result["h"].ravel().tolist(), times_s=result["t"].tolist(),
+                       q_wxyz=result["q"].tolist(), w_phase=result["w"].tolist(),
                        motor_thrust_n=result["T"].tolist())
     return receipt
 
