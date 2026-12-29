@@ -14,7 +14,7 @@ from trajectory_research.g4_refined import fourth_derivative, launch_grid, subdi
 from trajectory_research.g4_solver import JointClock
 from trajectory_research.refined_adjoint import clock_vjp, time_prices, timing_gradient, trajectory_vjp
 from trajectory_research.refined_checks import (check_refined_dynamics, edge_metrics,
-                                                norm_peak, smooth_rotors)
+                                                norm_peak, roots01, smooth_rotors)
 from trajectory_research.refined_plan import choose_rapid
 from verify_g4_refined import summarize_pairs, weighted_percentile
 
@@ -71,6 +71,13 @@ class ClockTests(unittest.TestCase):
             self.assertAlmostEqual(stats["speed_variation_against_motion_mps"], .25)
             self.assertAlmostEqual(stats["max_opposing_accel_mps2"], 1.)
         self.assertAlmostEqual(norm_peak(np.array([[0., 0.], [4., 0.], [-4., 0.]])), 1.)
+
+    def test_polynomial_roots_scale_and_overflow_fallback(self):
+        roots = roots01(np.array([-.25, 0., 1.]))
+        self.assertTrue(np.any(np.isclose(roots, .5)))
+        fallback = roots01(np.array([np.inf, 1., -1.]))
+        self.assertTrue(np.isfinite(fallback).all())
+        self.assertTrue(np.all((fallback > 0.) & (fallback < 1.)))
 
 
 class FixtureTests(unittest.TestCase):
