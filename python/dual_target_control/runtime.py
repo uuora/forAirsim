@@ -282,7 +282,8 @@ class ControlRuntime:
                 error = goal - position
                 dt = max(.005, min(.1, tick - previous))
                 command = 1.5 * error
-                command *= min(1., 2. / max(np.linalg.norm(command), 1e-9))
+                cap = min(2., self.cfg.max_speed) if 'small_field' in self.config else 2.
+                command *= min(1., cap / max(np.linalg.norm(command), 1e-9))
                 change = command - last_command
                 change *= min(1., self.cfg.max_acceleration * dt / max(np.linalg.norm(change), 1e-9))
                 command = last_command + change

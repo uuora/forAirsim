@@ -1,15 +1,18 @@
 """AirSim-free checks of the new timing variables, adjoints and reporting boundaries."""
 import threading
 import unittest
+from copy import deepcopy
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 from dual_target_control.g4_polling import BatchStatus, wait_for_status
 from dual_target_control.route_curve import decode_route
-from run_g4_joint import BATCH, B_FOLDER, PILOT_METHOD, load_model, read_json
+from run_g4_joint import BATCH, B_FOLDER, PILOT_METHOD, read_json
 from run_g4_refined import ARMS, HOLDOUT_SEED, completed_trial, fresh_catalog, order_for
 from trajectory_research.g4_dynamics import check_dynamics
+from g4_test_fixtures import archived_response
 from trajectory_research.g4_refined import fourth_derivative, launch_grid, subdivide
 from trajectory_research.g4_solver import JointClock
 from trajectory_research.refined_adjoint import clock_vjp, time_prices, timing_gradient, trajectory_vjp
@@ -72,12 +75,25 @@ class ClockTests(unittest.TestCase):
             self.assertAlmostEqual(stats["max_opposing_accel_mps2"], 1.)
         self.assertAlmostEqual(norm_peak(np.array([[0., 0.], [4., 0.], [-4., 0.]])), 1.)
 
-    def test_polynomial_roots_scale_and_overflow_fallback(self):
-        roots = roots01(np.array([-.25, 0., 1.]))
-        self.assertTrue(np.any(np.isclose(roots, .5)))
-        fallback = roots01(np.array([np.inf, 1., -1.]))
-        self.assertTrue(np.isfinite(fallback).all())
-        self.assertTrue(np.all((fallback > 0.) & (fallback < 1.)))
+    def test_polynomial_roots_extreme_scale_and_tiny_leading_coefficient(self):
+        for scale in (1e-260, 1., 1e260):
+            np.testing.assert_allclose(roots01(np.array([-.25, 0., 1.])*scale), [.5])
+        # Degree 75 as in the exported MinSnap launch. The two roots lie
+        # inside a single interval of the historical 257-point grid.
+        c = np.zeros(76)
+        c[:3] = np.polynomial.polynomial.polyfromroots([.5001, .5002])
+        c[-1] = 3.17803e-319
+        with np.errstate(all="raise"):
+            np.testing.assert_allclose(roots01(c), [.5001, .5002], atol=1e-10, rtol=0.)
+
+    def test_extrema_include_tangency_and_reject_nonfinite_coefficients(self):
+        with patch("numpy.polynomial.polynomial.polyroots", side_effect=np.linalg.LinAlgError):
+            np.testing.assert_allclose(roots01([.25, -1., 1.]), [.5])
+        for invalid in (np.nan, np.inf, -np.inf):
+            with self.assertRaises(ValueError):
+                roots01([invalid, 1., -1.])
+        for c in ([], [0., 0.], [2.], [0., 1., -1.]):
+            self.assertEqual(len(roots01(c)), 0)
 
 
 class FixtureTests(unittest.TestCase):
@@ -86,7 +102,7 @@ class FixtureTests(unittest.TestCase):
         original = read_json(BATCH/"random-3via-10"/"plans.json")[PILOT_METHOD]
         cls.model = original["toppquad"]["plan"]["toppquad"]["dynamics_model"]
         cls.path = decode_route(original["baseline"]["plan"])
-        cls.response = load_model(B_FOLDER)
+        cls.response = archived_response(B_FOLDER, cls.path)
         phase = np.linspace(0., cls.path.duration_s, 100)
         cls.clock = JointClock(phase, np.diff(phase), (1., 1.))
 
@@ -130,7 +146,7 @@ class FixtureTests(unittest.TestCase):
                                              self.model["inertia_diag_kgm2"][1]*alpha, 0.], atol=1e-10)
 
     def test_delayed_dynamics_vjp(self):
-        model = load_model(B_FOLDER)
+        model = deepcopy(self.response)
         model.delay = np.array([.043, .02, .005])
         rng = np.random.default_rng(119)
         t = np.arange(31)*model.dt

@@ -1,6 +1,7 @@
 """Independent export checks for a cubic clock with extra near-rest knots."""
 import numpy as np
 from numpy.polynomial import polynomial as poly
+from scipy.optimize import brentq
 
 from .g4_dynamics import multiply, witness
 from .toppquad import NODE_COUNT
@@ -81,49 +82,48 @@ def smooth_rotors(acceleration, jerk, snap, model):
     return np.linalg.solve(model["thrust_allocation_flu"], wrench.T).T
 
 
-def _sampled_roots01(coefficients, samples=257):
-    """Return a finite fallback grid when a polynomial root solve is unsafe.
-
-    Near-rest checks are diagnostics around a constrained export.  A dense
-    normalized-time grid is preferable to aborting the whole candidate because
-    a high-order product overflowed while constructing a companion matrix.
-    """
-    grid = np.linspace(0., 1., samples)
-    values = poly.polyval(grid, coefficients)
-    finite = np.isfinite(values)
-    if not finite.any():
-        return grid[1:-1]
-    points = []
-    for i in range(len(grid)-1):
-        if not (finite[i] and finite[i+1]):
-            continue
-        a, b = float(values[i]), float(values[i+1])
-        if a == 0.:
-            points.append(grid[i])
-        elif a*b < 0.:
-            fraction = abs(a)/(abs(a)+abs(b))
-            points.append(grid[i] + fraction*(grid[i+1]-grid[i]))
-    return np.asarray(points, dtype=float)
+def _bracket_roots01(c):
+    """Isolate roots between stationary points, including tangencies."""
+    if len(c) < 2:
+        return np.empty(0)
+    c = c / np.max(np.abs(c))
+    # On [0,1] the tail cannot compensate a larger constant term.
+    if abs(c[0]) > np.sum(abs(c[1:])) * (1. + len(c)*np.finfo(float).eps):
+        return np.empty(0)
+    grid = np.r_[0., _bracket_roots01(poly.polyder(c)), 1.]
+    values = poly.polyval(grid, c)
+    err = 4.*len(c)*np.finfo(float).eps*poly.polyval(grid, abs(c))
+    points = list(grid[1:-1][abs(values[1:-1]) <= err[1:-1]])
+    for i in np.flatnonzero(np.signbit(values[:-1]) != np.signbit(values[1:])):
+        if values[i] != 0. and values[i+1] != 0.:
+            points.append(brentq(poly.polyval, grid[i], grid[i+1], args=(c,), xtol=1e-14))
+    return np.unique([x for x in points if 0. < x < 1.])
 
 
 def roots01(coefficients):
-    # Use normalized piece time. Test the original polynomial at all returned extrema.
-    coefficients = np.asarray(coefficients, dtype=float).ravel()
-    if coefficients.size <= 1:
-        return np.empty(0, dtype=float)
-    if not np.isfinite(coefficients).all():
-        return _sampled_roots01(coefficients)
-    scale = float(np.max(np.abs(coefficients)))
-    if not np.isfinite(scale) or scale == 0.:
-        return np.empty(0, dtype=float)
-    try:
-        # Roots are invariant to a common scale.  This prevents finite but huge
-        # coefficients from overflowing inside the companion matrix.
-        roots = poly.polyroots(coefficients / scale)
-    except (FloatingPointError, np.linalg.LinAlgError, ValueError):
-        return _sampled_roots01(coefficients)
-    if not np.isfinite(roots).all():
-        return _sampled_roots01(coefficients)
+    """Interior extrema use the original polynomial, never a substitute grid."""
+    c = np.asarray(coefficients, dtype=float)
+    if c.ndim != 1 or not np.isfinite(c).all():
+        raise ValueError("Expected finite polynomial coefficients")
+    # Removing a factor of x leaves every interior root unchanged.
+    c = np.trim_zeros(c)
+    if len(c) < 2:
+        return np.empty(0)
+    with np.errstate(under="ignore"):
+        c = np.trim_zeros(c / np.max(abs(c)))
+        if len(c) < 2:
+            return np.empty(0)
+        # A common scale does not change c[:-1]/c[-1]. A near-zero
+        # highest coefficient can overflow the companion matrix even then.
+        if abs(c[-1]) < np.sqrt(np.finfo(float).tiny):
+            return _bracket_roots01(c)
+        try:
+            with np.errstate(over="raise", invalid="raise", divide="raise"):
+                roots = poly.polyroots(c)
+        except (FloatingPointError, np.linalg.LinAlgError, ValueError):
+            return _bracket_roots01(c)
+        if not np.isfinite(roots).all():
+            return _bracket_roots01(c)
     return roots.real[(abs(roots.imag) < 1e-7) & (roots.real > 0.) & (roots.real < 1.)]
 
 

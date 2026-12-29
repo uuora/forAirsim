@@ -48,6 +48,31 @@ def subdivide(clock, phase):
 class RefinedSolver(JointSolver):
     """Cubic phase with variable endpoint rates. PH endpoints have zero velocity and acceleration."""
 
+    def price_confirmation_delay(self, seed, confirm_s, interval_gradient, boundary_gradient, weight):
+        """Charge max(0, linearized confirmation - reference end) in seconds.
+
+        The epigraph variable is free to grow. Neither endpoint has a deadline
+        inherited from the original TOPPQuad solution. Configure once, before
+        the first solve, on the single-use G4 refinement problem only.
+        """
+        if hasattr(self, "confirmation_delay"):
+            raise ValueError("Confirmation price already set")
+        ca, opt = self.ca, self.opti
+        dt0 = np.asarray(seed.intervals)
+        g = np.asarray(interval_gradient, dtype=float)
+        b = np.asarray(boundary_gradient, dtype=float)
+        if (g.shape != dt0.shape or b.shape != (2,) or not 0. < weight <= 1.
+                or not np.isfinite(np.r_[g, b, confirm_s]).all()):
+            raise ValueError("Invalid confirmation time or sensitivity")
+        confirm = (float(confirm_s) + ca.dot(ca.DM(g).T, self.dt - ca.DM(dt0).T)
+                   + b[0]*(self.rate[0] - seed.boundary_rates[0])
+                   + b[1]*(self.rate[-1] - seed.boundary_rates[1]))
+        delay = self.confirmation_delay = opt.variable()
+        opt.subject_to(delay >= 0.)
+        opt.subject_to(delay >= confirm - ca.sum2(self.dt))
+        opt.set_initial(delay, max(0., float(confirm_s) - dt0.sum()))
+        opt.minimize(opt.f + weight*delay)
+
     def __init__(self, path, model, splits=6, launch_jerk=12., decel=.15, smooth_phase=False,
                  end_splits=1, snap_limit=None, pulse_penalty=0.):
         author_solver()

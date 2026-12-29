@@ -15,10 +15,41 @@ from dual_target_control.small_field import (BODY_PROTOCOL_REVISION, COLLISION_P
                                               flight_metrics, reference_checks, scaled_vehicle_bounds,
                                               start_tangent_yaw, total_tilt_deg)
 from dual_target_control.route_curve import decode_route
+from dual_target_control.small_field import (SPEED_PROTOCOL_REVISION, SPEED_LIMIT_MPS,
+                                              phase_speed_peaks, valid_speed_policy)
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def speed_audit(directory, states, fault=None):
+    """Include phases outside trace.json and any rejected first over-limit frame."""
+    samples = {"tracking": [s.get("velocity_zup_mps") for s in states]}
+    if fault is not None:
+        samples["tracking"].append(fault.get("velocity_zup_mps"))
+    motion_file = directory / "phase_motion.json"
+    motion = read(motion_file) if motion_file.is_file() else None
+    aligned = True
+    for stage in ("takeoff", "preparation", "landing"):
+        path = directory / (stage + ".json")
+        rows = read(path) if path.is_file() else []
+        if stage == "preparation" and isinstance(rows, dict):
+            rows = rows.get("samples", [])
+        samples[stage] = [s.get("velocity") for s in rows]
+        if motion is not None:
+            # A last read before the hand-off, or a rejected frame, may have
+            # no command row. Include it in the peak instead of discarding it.
+            raw = [s.get("velocity_zup_mps") for s in motion.get(stage, [])]
+            aligned &= bool(samples[stage] and raw[:len(rows)] == samples[stage])
+            samples[stage].extend(raw)
+    path = directory / "speed_fault.json"
+    if path.is_file():
+        samples["rejected"] = [read(path).get("velocity_zup_mps")]
+    peaks = phase_speed_peaks(samples)
+    return dict(limit_mps=SPEED_LIMIT_MPS, peaks_mps=peaks,
+                  passed=aligned and "rejected" not in peaks and all(
+                    v is not None and v <= SPEED_LIMIT_MPS for v in peaks.values()))
 
 
 def audit_trial(directory):
@@ -32,6 +63,12 @@ def audit_trial(directory):
     rules = summary["config"]["small_field"]
     received = dict(run=str(directory), method=summary["method"], outcome=summary["outcome"], error=summary["error"],
                     policy=summary["route"]["policy"], safe_landing=safe, passed=False)
+    strict_speed = ("measured_speed_limit_mps" in rules
+                    or manifest["protocol_revision"] == SPEED_PROTOCOL_REVISION
+                    or summary.get("protocol_revision") == SPEED_PROTOCOL_REVISION)
+    if strict_speed:
+        path = directory / "tracking_fault.json"
+        received["speed_audit"] = speed_audit(directory, states, read(path) if path.is_file() else None)
     if not states:
         return received
 
@@ -76,7 +113,8 @@ def audit_trial(directory):
     dynamics = summary["dynamics"]
     body_geometry = "vehicle_bounds_frd_m" in rules
     live_geometry = "vehicle_dimensions_m" in rules
-    expected_protocol = (COLLISION_PROTOCOL_REVISION if live_geometry
+    expected_protocol = (SPEED_PROTOCOL_REVISION if strict_speed
+                         else COLLISION_PROTOCOL_REVISION if live_geometry
                          else BODY_PROTOCOL_REVISION if body_geometry else POINT_PROTOCOL_REVISION)
     checks = dict(
         reference_limits=reference["passed"],
@@ -213,6 +251,10 @@ def audit_trial(directory):
             # In an initial overlap UE can report an impact point inside the floor.
             # The six collision rays verify dimensions independently of this contact.
             received['ground_contact_zup_m'] = ground['impact_point_zup_m']
+    if strict_speed:
+        checks["all_phase_speed"] = (valid_speed_policy(rules) and received["speed_audit"]["passed"]
+                                    and summary.get("protocol_revision") == SPEED_PROTOCOL_REVISION
+                                    and manifest["conditions"].get("small_field") == rules)
     return dict(received, checks=checks, measured_start_ned_m=position_ned, reference=reference, metrics=metrics,
                 condition_fingerprint=manifest["condition_fingerprint"],
                 passed=all(checks.values()) and safe and summary["outcome"] == "COMPLETED")

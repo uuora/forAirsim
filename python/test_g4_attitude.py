@@ -6,7 +6,8 @@ import numpy as np
 from dual_target_control.geometric_control import track_zup
 from dual_target_control.route_curve import decode_route
 from dual_target_control.small_field import start_tangent_yaw
-from run_g4_joint import BATCH, B_FOLDER, PILOT_METHOD, load_model, read_json
+from g4_test_fixtures import archived_response
+from run_g4_joint import BATCH, B_FOLDER, PILOT_METHOD, read_json
 from trajectory_research.g4_attitude import AttitudeForecast, AttitudeSettings
 from trajectory_research.g4_attitude_plan import choose_guarded, guard_ok
 from trajectory_research.g4_terminal_gradient import crossing_seed, terminal_gradient
@@ -26,7 +27,7 @@ class ModelTests(unittest.TestCase):
         cls.path = decode_route(bundle["baseline"]["plan"])
         cls.g2 = decode_route(bundle["toppquad"]["plan"])
         cls.model = bundle["toppquad"]["plan"]["toppquad"]["dynamics_model"]
-        cls.response = load_model(B_FOLDER)
+        cls.response = archived_response(B_FOLDER, cls.path)
         cls.forecast = AttitudeForecast(cls.response, cls.model)
 
     def test_bad_integration(self):

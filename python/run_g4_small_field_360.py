@@ -12,6 +12,8 @@ from statistics import median
 import subprocess
 from time import perf_counter
 
+import numpy as np
+
 from dual_target_control.machine_config import apply_machine_config
 from dual_target_control.route_curve import decode_route
 from dual_target_control.small_field import reference_checks
@@ -24,6 +26,7 @@ from run_g4_refined import completed_trial
 from trajectory_research.baselines import METHODS, build_plans
 from trajectory_research.g4_attitude import AttitudeForecast
 from trajectory_research.g4_field_guard import clearances
+from trajectory_research.g4_guarded_planning import forecast_speed
 from trajectory_research.settling import OBSERVATION
 from trajectory_research.toppquad import NODE_COUNT, UPSTREAM, author_solver, retime_plan
 from verify_g4_c import measure
@@ -69,6 +72,8 @@ def register(folder, batch, routes, model):
         raise FileNotFoundError(editor)
     sources = [Path(__file__), ROOT / "python/improved_toppquad.py", ROOT / "python/fast_panel.py",
                ROOT / "python/run_g4_ablation.py",
+               ROOT / "python/plan_g4_ablation.py", ROOT / "python/run_g4_field_pilot.py",
+               ROOT / "python/velocity_command.py",
                ROOT / "python/run_g4_refined.py", ROOT / "python/run_g4_b.py",
                ROOT / "python/audit_small_field.py", ROOT / "python/verify_g4_c.py",
                ROOT / "scripts/start_g4_small_field_360.ps1",
@@ -82,6 +87,7 @@ def register(folder, batch, routes, model):
     spec = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 sources={str(p.relative_to(ROOT)): batch.digest(p) for p in sorted(set(sources))},
                 routes=routes, methods=list(METHODS), arms=list(ARMS), requested=360,
+                protocol=20, motion_file="phase_motion.json",
                 parameters=CLEAN_PARAMETERS, dynamics=model, observation=OBSERVATION,
                 settings=config["airsim"]["settings"], editor=str(editor),
                 solver=dict(upstream=UPSTREAM, author_sha256=author_hash,
@@ -90,6 +96,9 @@ def register(folder, batch, routes, model):
     if path.exists():
         if batch.read(path) != spec:
             raise ValueError("Frozen design or sources changed")
+        for name, digest in spec["sources"].items():
+            if batch.digest(folder / "source" / name) != digest:
+                raise ValueError(f"Changed source snapshot: {name}")
     else:
         for name in spec["sources"]:
             target = folder / "source" / name
@@ -100,6 +109,8 @@ def register(folder, batch, routes, model):
 
 
 def plan_reference(base, arm, model, response):
+    if arm not in ARMS:
+        raise ValueError(f"Unknown timing method: {arm}")
     start = perf_counter()
     try:
         if arm == "baseline":
@@ -108,25 +119,39 @@ def plan_reference(base, arm, model, response):
             plan = retime_plan(base, model)
         else:
             plan = clean_retime_plan(base, model, response=response)
-    except (ValueError, RuntimeError) as error:
-        return dict(status="planning_failed", error=str(error), search=getattr(error, "search_log", []),
+    except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
+        search = getattr(error, "search_log", [])
+        failed_screen = any(s.get("forecast_speed_passed") is False for s in search)
+        return dict(status="preflight_failed" if failed_screen else "planning_failed",
+                    error=str(error), search=search,
                     retiming_s=perf_counter() - start)
     retiming = perf_counter() - start if arm != "baseline" else 0.
     start = perf_counter()
     if plan["route"] != base["route"] or plan["baseline"] != base["baseline"]:
         raise RuntimeError("The retimer changed its registered path or flight conditions")
-    curve = decode_route(plan)
-    checks = reference_checks(curve)
-    forecast = AttitudeForecast(response, model)
-    predicted, state, _ = forecast.predict(curve, return_states=True)
-    position = state[:, :3] * [1., 1., -1.]
-    faces = clearances(position.min(axis=0), position.max(axis=0),
-                       curve.spec["small_field"]["bounds_zup_m"])
-    accepted = checks["passed"] and min(faces) >= 0.
-    return dict(status="ready" if accepted else "preflight_failed",
+    try:
+        curve = decode_route(plan)
+        checks = reference_checks(curve)
+        forecast = AttitudeForecast(response, model)
+        predicted, state, _ = forecast.predict(curve, return_states=True)
+        rules = curve.spec["small_field"]
+        forecast_peak = forecast_speed(state, rules)
+        position = state[:, :3] * [1., 1., -1.]
+        faces = clearances(position.min(axis=0), position.max(axis=0), rules["bounds_zup_m"])
+    except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
+        return dict(status="preflight_failed", error=str(error), plan=plan,
+                    retiming_s=retiming, preflight_s=perf_counter() - start)
+    reasons = []
+    if not checks["passed"]:
+        reasons.append("continuous reference checks")
+    if min(faces) < 0.:
+        reasons.append("predicted field boundary")
+    if forecast_peak > rules["measured_speed_limit_mps"]:
+        reasons.append("predicted three-dimensional speed")
+    return dict(status="preflight_failed" if reasons else "ready", error=", ".join(reasons) or None,
                 duration_s=curve.duration_s, plan=plan, retiming_s=retiming,
                 preflight_s=perf_counter() - start, checks=checks, predicted=predicted,
-                forecast_clearance_m=min(faces))
+                forecast_clearance_m=min(faces), forecast_peak_speed_mps=forecast_peak)
 
 
 def fly(batch, config, model, route, ref, row):
@@ -138,6 +163,8 @@ def fly(batch, config, model, route, ref, row):
     if not port_available(config, 10.):
         raise RuntimeError("AirSim port is still occupied")
     if row["status"] == "passed":
+        if not (Path(row["run"]) / "phase_motion.json").is_file():
+            raise RuntimeError("Missing phase telemetry after landing")
         row["measured"] = measure(Path(row["run"]), ref, row)
         if row["measured"]["confirm_s"] is None or row["measured"]["reexit"] is not False:
             row["status"] = "settling_failed"
@@ -145,6 +172,10 @@ def fly(batch, config, model, route, ref, row):
         row["status"] = "startup_failed"
     if row.get("run"):
         run = Path(row["run"])
+        if row.get("audit", {}).get("speed_audit", {}).get("peaks_mps"):
+            speed = row["audit"]["speed_audit"]
+            if any(v is not None and v > speed["limit_mps"] for v in speed["peaks_mps"].values()):
+                row["status"] = "measured_speed_failed"
         row["summary"] = batch.read(run / "summary.json")["metrics"] if (run / "summary.json").is_file() else {}
         checks = row["summary"].get("acceptance_checks", {})
         if row["status"] in ("tracking_failed", "runtime_failed"):
@@ -182,6 +213,11 @@ def execute(folder, batch, routes, model, book, pilot_only):
             geometry["geometry_s"] = perf_counter() - start
             batch.write(base_file, geometry)
         geometry = batch.read(base_file)
+        geometry_digest = batch.digest(base_file)
+        frozen_geometry = book.setdefault("geometry_sha256", {})
+        if frozen_geometry.setdefault(name, geometry_digest) != geometry_digest:
+            raise ValueError(f"Changed shared geometry: {name}")
+        batch.write(ledger, book)
         for method_index, method in enumerate(METHODS):
             offset = (route_index + method_index) % len(ARMS)
             for arm in ARMS[offset:] + ARMS[:offset]:
@@ -199,7 +235,8 @@ def execute(folder, batch, routes, model, book, pilot_only):
                            if "plans" in geometry else dict(status="geometry_failed", error=geometry["error"]))
                     batch.write(plan_path, ref)
                     ref = batch.read(plan_path)
-                row = dict(status=ref["status"], route=name, method=method, arm=arm,
+                row = dict(status=ref["status"], route=name, method=method, arm=arm, experiment_id=key,
+                           geometry_sha256=geometry_digest,
                            started=batch.now(), plan_file=str(plan_path), plan_sha256=batch.digest(plan_path),
                            geometry_s=geometry["geometry_s"], retiming_s=ref.get("retiming_s"),
                            preflight_s=ref.get("preflight_s"), reference_duration_s=ref.get("duration_s"),
@@ -207,6 +244,8 @@ def execute(folder, batch, routes, model, book, pilot_only):
                 if row["retiming_s"] is not None:
                     row["planning_s"] = row["geometry_s"] + row["retiming_s"]
                 if ref["status"] == "ready":
+                    if (folder / "stop.request").exists():
+                        return
                     if not port_available(config, 12.):
                         raise RuntimeError("AirSim port occupied before dispatch")
                     row["status"] = "running"
@@ -264,7 +303,7 @@ def report(folder, batch, routes, book):
             g4 = group["g4"]
             for arm in ARMS[:2]:
                 control = group[arm]
-                valid = (g4["status"] == control["status"] == "passed"
+                valid = (g4["status"] == control["status"] == "passed" and bool(g4["fingerprint"])
                          and g4["fingerprint"] == control["fingerprint"])
                 pair = dict(route=route_name, method=method, control=arm, valid=valid)
                 for metric in ("original_check_s", "confirm_s", "task_s", "rmse_m", "p95_m"):
@@ -283,7 +322,7 @@ def report(folder, batch, routes, book):
             for key in ("passed", "planning_failed", "geometry_failed", "preflight_failed", "boundary_failed",
                         "startup_failed", "tracking_failed", "runtime_failed", "settling_failed", "pending",
                         "takeoff_or_preparation_failed", "sample_timing_failed", "needs_reconciliation",
-                        "landing_confirmation_failed"):
+                        "landing_confirmation_failed", "measured_speed_failed"):
                 summary[f"{arm}_{key}"] = statuses[key]
         for arm in ARMS[:2]:
             valid = [p for p in group_pairs if p["control"] == arm and p["valid"]]
@@ -312,7 +351,18 @@ def verify_completed(folder, batch, book):
         raise ValueError("Campaign is incomplete")
     audits = {}
     logs = set()
+    if batch.digest(folder / "design.json") != book["design_sha256"]:
+        raise ValueError("Changed campaign design")
+    design = batch.read(folder / "design.json")
+    for name, digest in design["sources"].items():
+        if batch.digest(folder / "source" / name) != digest:
+            raise ValueError(f"Changed source snapshot: {name}")
+    for name, digest in book.get("geometry_sha256", {}).items():
+        if batch.digest(folder / name / "geometry.json") != digest:
+            raise ValueError(f"Changed shared geometry: {name}")
     for key, row in book["results"].items():
+        if "geometry_sha256" in book and row["geometry_sha256"] != book["geometry_sha256"][row["route"]]:
+            raise ValueError(f"Geometry provenance differs: {key}")
         path = Path(row["plan_file"])
         if batch.digest(path) != row["plan_sha256"]:
             raise ValueError(f"Changed plan: {key}")
@@ -333,6 +383,9 @@ def verify_completed(folder, batch, book):
         else:
             completed_trial(row)
         ref = batch.read(path)
+        if design.get("protocol") == 20 and row["status"] == "passed":
+            if not (run / design["motion_file"]).is_file():
+                raise ValueError(f"Missing phase telemetry: {key}")
         try:
             audit = audit_trial(run)
         except (ValueError, KeyError, FileNotFoundError) as error:
@@ -383,6 +436,9 @@ def main():
             raise ValueError("Ledger and frozen design differ")
         if any(row["status"] in ("running", "needs_reconciliation") for row in book["results"].values()):
             raise RuntimeError("Unresolved flight. Preserve and reconcile the existing evidence before resuming.")
+        if book.get("finished"):
+            verify_completed(folder, batch, book)
+            return
         for row in book["results"].values():
             if batch.digest(Path(row["plan_file"])) != row["plan_sha256"]:
                 raise ValueError("Saved reference changed")

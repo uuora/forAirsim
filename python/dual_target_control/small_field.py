@@ -10,6 +10,36 @@ POSITION_ROUNDOFF_M = 1e-9
 POINT_PROTOCOL_REVISION = 17
 BODY_PROTOCOL_REVISION = 18
 COLLISION_PROTOCOL_REVISION = 19
+SPEED_PROTOCOL_REVISION = 20
+SPEED_LIMIT_MPS = 1.60
+
+
+def valid_speed_policy(rules):
+    try:
+        reference = rules["reference_speed_mps"]
+        command = rules["command_limits"]["max_speed_mps"]
+        return (rules["measured_speed_limit_mps"] == SPEED_LIMIT_MPS
+                and type(reference) in (int, float) and 0 < reference <= 1.25
+                and type(command) in (int, float) and 0 < command <= 1.20)
+    except (KeyError, TypeError):
+        return False
+
+
+def phase_speed_peaks(samples):
+    """Never treat missing or non-finite speed evidence as a zero."""
+    peaks = {}
+    for stage, vectors in samples.items():
+        try:
+            v = np.asarray(vectors, dtype=float)
+        except (TypeError, ValueError):
+            peaks[stage] = None
+            continue
+        if not v.size or v.ndim != 2 or v.shape[1] != 3 or not np.isfinite(v).all():
+            peaks[stage] = None
+        else:
+            peak = float(np.hypot.reduce(v, axis=1).max())
+            peaks[stage] = peak if math.isfinite(peak) else None
+    return peaks
 
 
 def start_tangent_yaw(curve):
@@ -243,6 +273,10 @@ def flight_metrics(states, curve, fault=None):
                   tilt=max(tilts) <= rules["max_tilt_deg"] and (not fault or fault["orientation_ned_xyzw"] is not None),
                   spatial_bounds=inside, sample_clock=bool(np.all(np.diff(stamps) > 0)
                   and gap <= rules["max_sample_gap_s"] + 1e-9 and (not fault or fault["sample_gap_s"] >= 0)))
+    if "measured_speed_limit_mps" in rules:
+        checks["measured_speed"] = bool(valid_speed_policy(rules) and np.isfinite(speeds).all()
+                                       and peak_speed <= SPEED_LIMIT_MPS
+                                       and (not fault or np.linalg.norm(fault["velocity_zup_mps"]) <= SPEED_LIMIT_MPS))
     metrics = dict(control_error_gates_passed=all(checks.values()), acceptance_checks=checks,
                 waypoint_results=waypoint_rows, terminal_hold=hold, max_sample_gap_s=gap,
                 peak_tilt_deg=max(tilts), measured_peak_speed_mps=peak_speed,

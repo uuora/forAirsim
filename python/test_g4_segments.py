@@ -6,12 +6,14 @@ import numpy as np
 from scipy.spatial import cKDTree
 from types import SimpleNamespace
 
-from analyze_g4_segments import (DELTA, DEST, decode_route, from_plan, inputs, local_projection,
+from accept_g4_delta import BASE, OUT, PRIOR
+from analyze_g4_segments import (DELTA, DEST, decode_route, from_plan, local_projection,
                                  lower_times, phase_times, provenance, read_json, table)
 from bound_g4_clock import next_rate_cap, phase_envelope
 from check_g4_locked_headroom import compare_prefix
 from dual_target_control.small_field import reference_checks
-from plan_g4_ablation import B_FOLDER, ROOT, load_model, refined_witness
+from g4_test_fixtures import archived_response
+from plan_g4_ablation import B_FOLDER, ROOT, refined_witness
 from trajectory_research.g4_budget import pace_ok
 from trajectory_research.g4_attitude import AttitudeForecast
 from trajectory_research.g4_solver import JointClock
@@ -92,29 +94,58 @@ class EvidenceTests(TestCase):
         self.assertEqual(len(events),15)
 
     def test_reconstruct_candidates_without_new_optimizations(self):
-        _,parent,old,_=inputs()
-        response=load_model(B_FOLDER)
+        # Use the frozen inputs for this numerical test. The production
+        # acceptance runner separately enforces an identical live workspace.
+        digest = provenance(OUT/'design.json')['sha256']
+        self.assertEqual(digest, (OUT/'design.sha256').read_text('ascii'))
+        summary = read_json(OUT/'summary.json')
+        self.assertEqual(summary['design_sha256'], digest)
+        self.assertEqual(summary['campaign_sha256'], provenance(OUT/'campaign.json')['sha256'])
+        marks = {item['path']: item for item in read_json(OUT/'design.json')['artifacts']}
+
+        def archived_input(path):
+            self.assertEqual(provenance(path), marks[str(path.relative_to(ROOT))])
+            return read_json(path)
+
+        parent = archived_input(BASE/'dev_parent/design.json')
+        old = archived_input(PRIOR/'design.json')
         rows=table(DEST/'locked/results.csv')
         self.assertEqual(len(rows),5)
         for row in rows:
             name=row['route']
             with self.subTest(name=name):
                 prior=parent['routes'][name]
-                original=read_json(DELTA/(name+'.json'))['references']['pace']
+                original=archived_input(DELTA/(name+'.json'))['references']['pace']
                 g2=old['routes'][name]['references']['g2']
                 item=read_json(DEST/'locked'/(name+'.json'))
                 self.assertEqual(provenance(ROOT/item['mark']['script']['path']),item['mark']['script'])
                 ref=item['candidate']
                 plan=ref['plan']
                 path=decode_route(prior['base'])
+                response=archived_response(B_FOLDER, path)
                 model=prior['dynamics_model']
                 curve=decode_route(plan)
                 clock=from_plan(plan)
                 compare_prefix(from_plan(original['plan']),clock,int(row['lock_index']))
                 self.assertEqual(reference_checks(curve),ref['checks'])
                 self.assertTrue(ref['checks']['passed'])
-                for k,v in refined_witness(path,clock,model,curve).items():
-                    self.assertEqual(v,plan['g4_joint'][k])
+                witness = refined_witness(path,clock,model,curve)
+                for k, v in witness.items():
+                    expected = plan['g4_joint'][k]
+                    if k == 'refinement':
+                        # Normalizing the derivative before solving for its
+                        # roots can change the last bits of these diagnostics.
+                        floating = ('max_opposing_accel_mps2', 'speed_variation_against_motion_mps')
+                        def exact_parts(record):
+                            return {key: {m: x for m, x in value.items() if m not in floating}
+                                    if key in ('launch', 'approach') else value
+                                    for key, value in record.items()}
+                        for end in ('launch', 'approach'):
+                            for metric in floating:
+                                np.testing.assert_array_max_ulp(v[end][metric], expected[end][metric], maxulp=2)
+                        self.assertEqual(exact_parts(v), exact_parts(expected))
+                    else:
+                        self.assertEqual(v, expected)
                 pred=AttitudeForecast(response,model).predict(curve)
                 self.assertEqual(pred,ref['predicted'])
                 self.assertEqual(pace_ok(ref,g2),row['candidate_eligible']=='True')

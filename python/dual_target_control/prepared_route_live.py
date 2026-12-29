@@ -78,7 +78,8 @@ class PreparedRouteRuntime(RouteLiveRuntime):
         tick=time.perf_counter();p,v,yaw,_=self._read_state();dt=max(.005,min(.1,tick-previous))
         self._check_initial_position(p)
         raw=1.5*(goal-p)-.8*v
-        limited=limit_command(raw,self._hold_previous,dt,2.,self.cfg.max_acceleration)
+        cap = min(2., self.cfg.max_speed) if 'small_field' in self.config else 2.
+        limited=limit_command(raw,self._hold_previous,dt,cap,self.cfg.max_acceleration)
         self._hold_previous=np.array(limited['limited']);self._send(self._hold_previous,math.degrees(yaw_target))
         errors=[float(np.linalg.norm(goal-p)),float(np.linalg.norm(v)),abs(wrap_angle(yaw-yaw_target))]
         self.preparation_rows.append(dict(host_monotonic_s=tick,stage=stage,position=p.tolist(),velocity=v.tolist(),

@@ -36,6 +36,19 @@ def _event_time(spline, phase):
     return brentq(lambda t: float(spline(t)) - phase, 0., spline.x[-1], xtol=1e-13)
 
 
+def _compose_coefficients(coefficients, local_phase):
+    """Horner composition on ascending coefficients without Polynomial temporaries."""
+    axes = []
+    for c in coefficients.T:
+        values = c[-1:]
+        for constant in c[-2::-1]:
+            values = np.convolve(values, local_phase)
+            values[0] += constant
+        axes.append(np.polynomial.polynomial.polytrim(values))
+    width = max(map(len, axes))
+    return np.column_stack([np.pad(c, (0, width - len(c))) for c in axes])
+
+
 def export_clock(base, path, clock, label):
     """Compose cubic phase with each path polynomial, splitting at both sets of knots."""
     spline = clock.spline()
@@ -52,9 +65,7 @@ def export_clock(base, path, clock, label):
         local = Polynomial([left - spline.x[k], right - left])
         phase = Polynomial(spline.c[::-1, k])(local)
         u = (phase - starts[index]) / segment.duration_s
-        axes = [Polynomial(c)(u).coef for c in segment.coefficients.T]
-        width = max(map(len, axes))
-        coefficients = np.column_stack([np.pad(c, (0, width - len(c))) for c in axes])
+        coefficients = _compose_coefficients(segment.coefficients, u.coef)
         pieces.append(dict(coefficients=coefficients.tolist(), duration_s=float(right - left)))
     events = []
     for event in path.waypoint_times:
@@ -65,7 +76,7 @@ def export_clock(base, path, clock, label):
     return dict(base, timed_segments=pieces, waypoint_times=events, group_id=base["group_id"] + "+" + label)
 
 
-def verify_export(base, path, clock, label):
+def verify_export(base, path, clock, label, *, return_checks=False):
     plan = export_clock(base, path, clock, label)
     curve = decode_route(plan)
     checks = reference_checks(curve)
@@ -82,7 +93,7 @@ def verify_export(base, path, clock, label):
     plan["g4_b"] = dict(phase=clock.phase.tolist(), intervals_s=clock.intervals.tolist(),
                         max_geometry_error_m=float(drift.max()), max_jumps_pva=list(map(float, jumps)),
                         rotor_thrust_recomputed=False)
-    return plan
+    return (plan, checks) if return_checks else plan
 
 
 def window_profiles(intervals, count=6):

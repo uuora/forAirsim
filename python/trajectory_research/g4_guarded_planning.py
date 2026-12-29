@@ -1,8 +1,21 @@
 """Apply the predicted field constraint to G4 search and final selection."""
 from dual_target_control.route_curve import decode_route
+from dual_target_control.small_field import phase_speed_peaks, valid_speed_policy
 
 from .g4_attitude_plan import AttitudePlanning
 from .g4_field_guard import clearances, field_guard
+
+
+def forecast_speed(state, rules):
+    """Full nominal position-control rollout, including the endpoint observation."""
+    if not valid_speed_policy(rules):
+        raise ValueError("Invalid SmallField speed policy")
+    if getattr(state, "ndim", 0) != 2 or state.shape[1] < 6:
+        raise ValueError("Missing forecast velocity")
+    peak = phase_speed_peaks({"forecast": state[:, 3:6]})["forecast"]
+    if peak is None:
+        raise ValueError("Missing or non-finite forecast velocity")
+    return peak
 
 
 class FieldConstrainedPlanning(AttitudePlanning):
@@ -17,6 +30,11 @@ class FieldConstrainedPlanning(AttitudePlanning):
         position = state[:, :3] * [1., 1., -1.]
         bounds = curve.spec["small_field"]["bounds_zup_m"]
         faces = clearances(position.min(axis=0), position.max(axis=0), bounds)
+        rules = curve.spec["small_field"]
+        if "measured_speed_limit_mps" in rules:
+            peak = forecast_speed(state, rules)
+            ref = dict(ref, forecast_peak_speed_mps=peak,
+                       forecast_speed_passed=peak <= rules["measured_speed_limit_mps"])
         return dict(ref, translational_prediction=ref["predicted"], predicted=prediction,
                     field=dict(field_guard(faces, self.reserve_m), clearances_m=faces))
 

@@ -11,7 +11,8 @@
     "reference_line_cm": 1.2,
     "actual_line_cm": 2.0
   },
-  "reference_speed_mps": 1.6,
+  "measured_speed_limit_mps": 1.6,
+  "reference_speed_mps": 1.25,
   "reference_acceleration_mps2": 1.5,
   "target_distance_mode": "center",
   "waypoint_radius_m": 0.3,
@@ -22,5 +23,5 @@
   "max_yaw_rate_deg_s": 120.0,
   "control_hz": 50,
   "max_sample_gap_s": 0.1,
-  "command_limits": {"max_speed_mps": 12.0, "max_slew_mps2": 6.0}
+  "command_limits": {"max_speed_mps": 1.2, "max_slew_mps2": 6.0}
 }

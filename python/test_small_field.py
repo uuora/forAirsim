@@ -11,7 +11,7 @@ from fast_panel import configuration
 
 class SmallFieldChecks(unittest.TestCase):
     def setUp(self):
-        config = configuration()
+        config = configuration([[9.372, 9.2, 3.785], [9.13, 6.773, 3.127], [5.024, 6.952, 2.907]])
         self.rules = config["small_field"]
         self.spec = dict(policy="pass", waypoints=self.rules["waypoints"], small_field=self.rules)
         self.point_rules = dict(self.rules, terminal_hold_s=1., minimum_pass_speed_mps=.5)
@@ -147,9 +147,9 @@ class SmallFieldChecks(unittest.TestCase):
 
     def test_positive_field_matches_native_observer(self):
         config = configuration()
-        self.assertEqual(config["small_field"]["bounds_zup_m"], [[0., 0., 0.], [8., 8., 2.5]])
+        self.assertEqual(config["small_field"]["bounds_zup_m"], [[0., 0., 0.], [12., 12., 5.]])
         command = NativeScene(config, None)._field_bounds_command()
-        self.assertTrue(command.endswith("SetFieldBounds 0.0 8.0 0.0 8.0 0.0 2.5"))
+        self.assertTrue(command.endswith("SetFieldBounds 0.0 12.0 0.0 12.0 0.0 5.0"))
 
 
 if __name__ == "__main__":

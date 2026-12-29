@@ -11,15 +11,16 @@ import numpy as np
 from .prepared_route_live import PreparedRouteRuntime
 from .dynamics import generic_quadx_model
 from .geometric_control import track_zup
-from .runtime import wrap_angle
+from .runtime import from_ned, wrap_angle
 from .simulator import ROOT, SMALL_FIELD_PAWN_KEY, small_field_pawn_assets
-from .small_field import (COLLISION_PROTOCOL_REVISION, centered_vehicle_bounds, expected_dynamics,
+from .small_field import (SPEED_PROTOCOL_REVISION, SPEED_LIMIT_MPS, valid_speed_policy,
+                          centered_vehicle_bounds, expected_dynamics,
                           flight_metrics, inside_field, reference_checks, start_tangent_yaw,
                           target_distance, terminal_hold, total_tilt_deg)
 
 
 class SmallFieldRuntime(PreparedRouteRuntime):
-    protocol_revision = COLLISION_PROTOCOL_REVISION
+    protocol_revision = SPEED_PROTOCOL_REVISION
     _local_ground_origin_zup = np.zeros(3)
     additional_source_paths = PreparedRouteRuntime.additional_source_paths + [
         Path(__file__), Path(__file__).with_name("small_field.py"), ROOT / "configs/small_field.json",
@@ -125,6 +126,7 @@ class SmallFieldRuntime(PreparedRouteRuntime):
             raise RuntimeError("请先接入参考轨迹。")
         if self._active or self._flight_owned:
             return
+        self._validate_speed_policy(self.config["curve_experiment"]["plan"])
         if self.mode == 'airsim':
             if self._client is None:
                 self._connect()
@@ -182,6 +184,9 @@ class SmallFieldRuntime(PreparedRouteRuntime):
 
     def _begin_run(self):
         self.tracking_fault = None
+        self._speed_phase = "takeoff"
+        self._speed_fault = None
+        self._phase_motion = {stage: [] for stage in ("takeoff", "preparation", "landing")}
         super()._begin_run()
         self._start_yaw_target = None
         if self.config["preparation"].get("align_start_heading"):
@@ -203,7 +208,67 @@ class SmallFieldRuntime(PreparedRouteRuntime):
     def _rise(self, height):
         super()._rise(height, yaw_target=self._start_yaw_target)
 
+    def _settle(self, *args, **kwargs):
+        self._speed_phase = "preparation"
+        return super()._settle(*args, **kwargs)
+
+    def _land(self):
+        self._speed_phase = "landing"
+        owned = self._flight_owned
+        try:
+            return super()._land()
+        finally:
+            if owned and self._run_dir and hasattr(self, "_phase_motion"):
+                (self._run_dir / "phase_motion.json").write_text(
+                    json.dumps(self._phase_motion), encoding="utf-8")
+
+    def _read_state(self):
+        state = super()._read_state()
+        if self._flight_owned and not self._active:
+            self._record_phase_motion(*state[:3])
+            self._check_phase_speed(state[1])
+        return state
+
+    def _record_phase_motion(self, position, velocity, yaw):
+        """Reuse the current AirSim state. No extra RPC or disk I/O during control."""
+        kin = self._last_state.kinematics_estimated
+        q, w = kin.orientation, kin.angular_velocity
+        quat = [q.x_val, q.y_val, q.z_val, q.w_val]
+        try:
+            tilt = total_tilt_deg(quat)
+        except ValueError:
+            tilt = None
+        self._phase_motion[self._speed_phase].append(dict(
+            sim_timestamp_ns=int(self._last_state.timestamp), position_zup_m=position.tolist(),
+            velocity_zup_mps=velocity.tolist(), yaw_rad=float(yaw), orientation_ned_xyzw=quat,
+            tilt_deg=tilt, acceleration_zup_mps2=from_ned(kin.linear_acceleration).tolist(),
+            angular_velocity_body=[w.x_val, w.y_val, w.z_val]))
+
+    def _check_phase_speed(self, velocity):
+        speed = float(np.linalg.norm(velocity))
+        if speed <= SPEED_LIMIT_MPS or self._speed_fault is not None:
+            return
+        self._speed_fault = dict(stage=self._speed_phase, speed_mps=speed,
+                                 velocity_zup_mps=np.asarray(velocity).tolist(),
+                                 sim_timestamp_ns=int(self._last_state.timestamp))
+        reason = f"{self._speed_phase} 实测速度 {speed:.6f} m/s 超过 {SPEED_LIMIT_MPS:.2f} m/s"
+        self._failure = "；".join(filter(None, (self._failure, reason)))
+        try:
+            (self._run_dir / "speed_fault.json").write_text(
+                json.dumps(self._speed_fault, indent=2), encoding="utf-8")
+        except OSError as error:
+            self._failure += f"；故障帧写入失败 {error}"
+        # During descent, preserve the failure but never interrupt safe landing.
+        if self._speed_phase != "landing":
+            raise RuntimeError(reason)
+
+    def _validate_speed_policy(self, plan):
+        if (not valid_speed_policy(self.rules) or plan["route"]["small_field"] != self.rules
+                or self.cfg.max_speed != self.rules["command_limits"]["max_speed_mps"]):
+            raise ValueError("实测限速协议不匹配，请按当前条件重新生成参考。")
+
     def _decode_reference(self, plan, factor):
+        self._validate_speed_policy(plan)
         curve = super()._decode_reference(plan, factor)
         checks = reference_checks(curve)
         if not checks["passed"]:
@@ -234,7 +299,8 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         orientation = self._last_state.kinematics_estimated.orientation
         quaternion = [orientation.x_val, orientation.y_val, orientation.z_val, orientation.w_val]
         why = None
-        if self.live_previous_stamp is not None and observed == 0:
+        speed = float(np.linalg.norm(v))
+        if self.live_previous_stamp is not None and observed == 0 and speed <= SPEED_LIMIT_MPS:
             return None
         if observed < 0 or observed > self.rules["max_sample_gap_s"] + 1e-9:
             why = f"实测状态采样间隔异常 {observed:.6f} s"
@@ -259,6 +325,8 @@ class SmallFieldRuntime(PreparedRouteRuntime):
             tilt = None
         if tilt is not None and tilt > self.rules["max_tilt_deg"]:
             why = f"实测机体总倾角 {tilt:.3f}° 超限"
+        if not speed <= SPEED_LIMIT_MPS:
+            why = f"实测速度 {speed:.6f} m/s 超过 {SPEED_LIMIT_MPS:.2f} m/s"
         if why:
             self.tracking_fault = dict(reason=why, sim_timestamp_ns=stamp, sample_gap_s=observed,
                                        position_zup_m=p.tolist(), velocity_zup_mps=v.tolist(), yaw_rad=yaw,
@@ -312,7 +380,7 @@ class SmallFieldRuntime(PreparedRouteRuntime):
         metrics = self._compute_metrics(None)
         if not metrics["control_error_gates_passed"]:
             labels = dict(waypoints="有序航点", terminal_hold="终点距离或速度" if hold_s is None else "终点连续停稳", tilt="总倾角",
-                          spatial_bounds="空间边界", sample_clock="采样时钟")
+                          spatial_bounds="空间边界", sample_clock="采样时钟", measured_speed="实测三维速度")
             if timeout is not None:
                 labels["terminal_hold"] += f"（{timeout:g} s 超时）"
             failed = [labels[key] for key, ok in metrics["acceptance_checks"].items() if not ok]
