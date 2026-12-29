@@ -25,8 +25,12 @@ from trajectory_research.time_sensitivity import _event_time, export_clock, veri
 from trajectory_research.toppquad import retime_plan as original_retime_plan
 
 
-DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "reports/g4_response_12x12x5"
+DEFAULT_RESPONSE = Path(__file__).resolve().parents[1] / "configs/g4_response_speed20"
+# The duration term is deliberately explicit.  The live runtime must follow the
+# frozen reference until its end, so an earlier predicted settling event cannot
+# by itself reduce task completion time.
 CLEAN_PARAMETERS = dict(initial_margin=.98, trust=.12, error_weight=.25,
+                        duration_weight=.65, terminal_weight=.35,
                         braking_distance_m=APPROACH_M, braking_weight=.5)
 
 
@@ -50,6 +54,23 @@ def _passes_preflight(reference):
 def _direction(gradient):
     values = np.asarray(gradient["interval_gradient"], dtype=float)
     return values / max(float(np.max(np.abs(values))), 1e-9)
+
+
+def _task_key(reference):
+    """Rank feasible references by the time the live runtime actually waits for."""
+    predicted = reference["predicted"]
+    duration = float(reference["duration_s"])
+    confirm = float(predicted["confirm_s"])
+    return max(duration, confirm), duration, confirm, float(predicted["p95_m"])
+
+
+def _joint_time_price(terminal_gradient, *, duration_weight, terminal_weight):
+    """Combine direct duration pressure with terminal-settling sensitivity."""
+    terminal = _direction(terminal_gradient)
+    if not np.isfinite(terminal).all():
+        terminal = np.zeros_like(terminal)
+    weights = duration_weight * np.ones_like(terminal) + terminal_weight * terminal
+    return weights, terminal
 
 
 class _JointPlanning(FieldConstrainedPlanning):
@@ -116,8 +137,7 @@ class _JointPlanning(FieldConstrainedPlanning):
 
     def search(self, initial):
         def rank(ref):
-            pred = ref["predicted"]
-            return pred["confirm_s"], pred["p95_m"]
+            return _task_key(ref)
 
         current = initial
         selected = "initial_clock"
@@ -126,11 +146,14 @@ class _JointPlanning(FieldConstrainedPlanning):
             clock = from_plan(current["plan"])
             try:
                 settling = terminal_gradient(self.forecast, self.path, clock)
-                primary = _direction(settling)
+                primary, terminal = _joint_time_price(
+                    settling, duration_weight=CLEAN_PARAMETERS["duration_weight"],
+                    terminal_weight=CLEAN_PARAMETERS["terminal_weight"])
             except ValueError as exc:
                 # The stable crossing is not always differentiable. Use
                 # d(sum(dt))/d(dt) to propose a clock, then rank by actual forecast.
                 self.log.append(dict(label=label, clock_gradient_reason=str(exc)))
+                terminal = np.zeros_like(clock.intervals)
                 primary = np.ones_like(clock.intervals)
             if not np.any(primary):
                 primary = np.ones_like(clock.intervals)
@@ -142,7 +165,8 @@ class _JointPlanning(FieldConstrainedPlanning):
             # Project the error sensitivity off the local time gradient.
             # Its contribution to the linear model is then orthogonal to time.
             secondary -= primary * (np.dot(primary, secondary) / np.dot(primary, primary))
-            weights = primary + .25 * secondary / max(1., float(np.max(np.abs(secondary))))
+            weights = primary + CLEAN_PARAMETERS["error_weight"] * secondary / max(
+                1., float(np.max(np.abs(secondary))))
             ref = self.trial(label, clock, weights=weights, trust=trust)
             if ref is None:
                 continue
@@ -206,12 +230,15 @@ def clean_retime_plan(base_plan, model, *, response=None):
     planner.log.append(gradient)
     try:
         settling = terminal_gradient(planner.forecast, planner.path, seed)
-        primary = _direction(settling)
+        primary, terminal = _joint_time_price(
+            settling, duration_weight=CLEAN_PARAMETERS["duration_weight"],
+            terminal_weight=CLEAN_PARAMETERS["terminal_weight"])
         if np.linalg.norm(primary) < 1e-8:
             raise ValueError("Zero terminal sensitivity")
         gradient.update(active=settling["active"], crossing_s=settling["crossing_s"])
     except ValueError as exc:
         gradient.update(terminal_source="reference_duration", terminal_reason=str(exc))
+        terminal = np.zeros_like(seed.intervals)
         primary = np.ones_like(seed.intervals)
     # An equal-time exchange across the last approach speed peak advances or
     # delays the local braking transition. Price it with the same C adjoint.
@@ -235,7 +262,8 @@ def clean_retime_plan(base_plan, model, *, response=None):
     except ValueError as exc:
         gradient["error_gradient_reason"] = str(exc)
         secondary = np.zeros_like(primary)
-    weights = primary + CLEAN_PARAMETERS["error_weight"] * secondary / max(1., float(np.max(np.abs(secondary))))
+    weights = primary + CLEAN_PARAMETERS["error_weight"] * secondary / max(
+        1., float(np.max(np.abs(secondary))))
     candidate = planner.trial("g4_clean", seed, weights=weights, trust=CLEAN_PARAMETERS["trust"])
     if candidate is None or not _passes_preflight(candidate):
         raise NoJointSolution(planner.log)
@@ -248,7 +276,8 @@ def clean_retime_plan(base_plan, model, *, response=None):
             predicted=predict_settling(response, decode_route(original), verify=True)))['predicted'],
         predicted=candidate["predicted"], reference_s=candidate["duration_s"],
         field=candidate["field"], planning_wall_s=perf_counter()-start,
-        parameters=CLEAN_PARAMETERS, search=planner.log))
+        parameters=CLEAN_PARAMETERS, task_key=list(_task_key(candidate)),
+        terminal_price=terminal.tolist(), search=planner.log))
 
 
 def _improve_reference(base_plan, original, model, response, start):

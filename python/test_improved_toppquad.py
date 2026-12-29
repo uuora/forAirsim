@@ -55,7 +55,7 @@ class ImprovedToppquadTests(TestCase):
 
         def trial(label, clock, *, weights, **options):
             self.assertGreater(weights[0], 0.)
-            self.assertEqual(weights[1], 1.)
+            self.assertGreater(weights[1], 0.)
             self.assertNotIn("total", options)
             log.append(dict(label=label))
             return candidates[len(log) - 1]
@@ -64,8 +64,8 @@ class ImprovedToppquadTests(TestCase):
         planner = SimpleNamespace(path=object(), forecast=SimpleNamespace(gradient=gradient),
                                   trial=trial, log=log)
         result = g4._JointPlanning.search(planner, reference(confirm=11., p95=.25))
-        self.assertEqual(result["predicted"], candidates[1]["predicted"])
-        self.assertEqual(result["selected_clock"], "joint_2")
+        self.assertEqual(result["predicted"], candidates[0]["predicted"])
+        self.assertEqual(result["selected_clock"], "joint_1")
         self.assertEqual(terminal.call_count, 4)
         self.assertEqual(gradient.call_count, 4)
         self.assertIn("rejected", log[2])
@@ -82,7 +82,7 @@ class ImprovedToppquadTests(TestCase):
         self.assertEqual(result["selected_clock"], "initial_clock")
         self.assertEqual(result["predicted"], initial["predicted"])
         weights = trial.call_args.kwargs["weights"]
-        primary = np.array([.5, 1.])
+        primary = .65 * np.ones(2) + .35 * np.array([.5, 1.])
         self.assertAlmostEqual(np.dot(weights-primary, primary), 0.)
         self.assertGreater(np.linalg.norm(weights-primary), 0.)
 

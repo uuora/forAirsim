@@ -81,9 +81,49 @@ def smooth_rotors(acceleration, jerk, snap, model):
     return np.linalg.solve(model["thrust_allocation_flu"], wrench.T).T
 
 
+def _sampled_roots01(coefficients, samples=257):
+    """Return a finite fallback grid when a polynomial root solve is unsafe.
+
+    Near-rest checks are diagnostics around a constrained export.  A dense
+    normalized-time grid is preferable to aborting the whole candidate because
+    a high-order product overflowed while constructing a companion matrix.
+    """
+    grid = np.linspace(0., 1., samples)
+    values = poly.polyval(grid, coefficients)
+    finite = np.isfinite(values)
+    if not finite.any():
+        return grid[1:-1]
+    points = []
+    for i in range(len(grid)-1):
+        if not (finite[i] and finite[i+1]):
+            continue
+        a, b = float(values[i]), float(values[i+1])
+        if a == 0.:
+            points.append(grid[i])
+        elif a*b < 0.:
+            fraction = abs(a)/(abs(a)+abs(b))
+            points.append(grid[i] + fraction*(grid[i+1]-grid[i]))
+    return np.asarray(points, dtype=float)
+
+
 def roots01(coefficients):
     # Use normalized piece time. Test the original polynomial at all returned extrema.
-    roots = poly.polyroots(coefficients)
+    coefficients = np.asarray(coefficients, dtype=float).ravel()
+    if coefficients.size <= 1:
+        return np.empty(0, dtype=float)
+    if not np.isfinite(coefficients).all():
+        return _sampled_roots01(coefficients)
+    scale = float(np.max(np.abs(coefficients)))
+    if not np.isfinite(scale) or scale == 0.:
+        return np.empty(0, dtype=float)
+    try:
+        # Roots are invariant to a common scale.  This prevents finite but huge
+        # coefficients from overflowing inside the companion matrix.
+        roots = poly.polyroots(coefficients / scale)
+    except (FloatingPointError, np.linalg.LinAlgError, ValueError):
+        return _sampled_roots01(coefficients)
+    if not np.isfinite(roots).all():
+        return _sampled_roots01(coefficients)
     return roots.real[(abs(roots.imag) < 1e-7) & (roots.real > 0.) & (roots.real < 1.)]
 
 
